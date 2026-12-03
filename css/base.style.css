@@ -230,6 +230,64 @@ form input {
   color: var(--ws-cream);
 }
 
+/* After Dark toggle (grav-plugin-afterdark) in the navigation bar */
+.ws-afterdark {
+  padding: 0 0 0 15px;
+}
+
+.ws-afterdark .afterdark-toggle {
+  gap: 10px;
+  color: var(--ws-cream-muted);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  transition: opacity var(--ws-duration) var(--ws-ease);
+}
+
+.ws-afterdark .afterdark-toggle__legend {
+  font-weight: normal;
+  white-space: nowrap;
+}
+
+/* The switch itself is the control here; the option texts stay for screen readers. */
+.ws-afterdark .afterdark-toggle__option {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.ws-afterdark .afterdark-toggle__track {
+  background-color: rgba(255, 243, 194, 0.22);
+  transition: background-color 0.3s var(--ws-ease), box-shadow 0.3s var(--ws-ease);
+}
+
+.ws-afterdark .afterdark-toggle__knob {
+  background-color: var(--ws-cream);
+  transition: transform 0.3s var(--ws-ease);
+}
+
+.ws-afterdark #afterdark-show:checked ~ .afterdark-toggle__track {
+  background-color: var(--ws-coral);
+  box-shadow: 0 0 12px rgba(255, 61, 90, 0.45);
+}
+
+.ws-afterdark .afterdark-toggle:has(#afterdark-show:checked) {
+  color: var(--ws-cream);
+}
+
+.ws-afterdark .afterdark-toggle__input:focus-visible ~ .afterdark-toggle__track {
+  outline-color: var(--ws-amber);
+}
+
+@media (max-width: 959px) {
+  .ws-afterdark {
+    padding: 0 5px;
+  }
+}
+
 /* Footer */
 .ws-footer {
   padding: 20px 0;
@@ -307,16 +365,50 @@ form input {
   pointer-events: none;
 }
 
+/* Lightbox caption: always framed; minimized while zoomed unless the caption button shows it */
+.pswp__dynamic-caption {
+  transition: opacity var(--ws-duration) var(--ws-ease), translate 0.35s var(--ws-ease), max-height 0.35s var(--ws-ease) !important;
+}
+
+.pswp__dynamic-caption--aside {
+  margin-left: 16px;
+  padding: 14px 18px;
+  border: 1px solid rgba(255, 243, 194, 0.18);
+  border-radius: 8px;
+  background: rgba(10, 10, 26, 0.68);
+  backdrop-filter: blur(6px);
+}
+
+.pswp__dynamic-caption--aside.ws-caption--minimized:not(.ws-caption--peek) {
+  translate: 48px 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .pswp__dynamic-caption--mobile {
   max-height: 40vh;
   overflow-y: auto;
-  transition: max-height 0.3s;
+  border-top: 1px solid rgba(255, 243, 194, 0.18);
+  background: rgba(10, 10, 26, 0.6);
+  backdrop-filter: blur(6px);
 }
 
-.pswp__dynamic-caption--mobile.ws-caption--minimized {
+.pswp__dynamic-caption--mobile.ws-caption--minimized:not(.ws-caption--peek) {
   max-height: 2.6em;
   overflow: hidden;
   mask-image: linear-gradient(to bottom, #000 40%, transparent);
+}
+
+.pswp__button--caption-toggle {
+  display: none;
+}
+
+.pswp__button--caption-toggle.ws-caption-toggle--visible {
+  display: block;
+}
+
+.pswp__button--caption-toggle[aria-pressed="true"] .pswp__icn {
+  fill: var(--ws-amber);
 }
 
 /* Products */
@@ -328,6 +420,16 @@ form input {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+/* Gap between slides while they move: items are widened by the gap and padded back in */
+.ws-product__carousel .uk-slideshow-items {
+  margin: 0 -12px;
+}
+
+.ws-product__carousel .uk-slideshow-items > * {
+  padding: 0 12px;
+  box-sizing: border-box;
 }
 
 .ws-product__zoom {
@@ -533,7 +635,8 @@ a:hover, .uk-link:hover {
   color: var(--ws-indigo);
 }
 
-.uk-subnav-pill > * > a {
+.uk-subnav-pill > * > a,
+.uk-subnav-pill > * > :first-child {
   color: var(--ws-text);
   border-radius: 999px;
   transition: background-color var(--ws-duration) var(--ws-ease), color var(--ws-duration) var(--ws-ease);
@@ -544,7 +647,8 @@ a:hover, .uk-link:hover {
   color: var(--ws-indigo);
 }
 
-.uk-subnav-pill > .uk-active > a {
+.uk-subnav-pill > .uk-active > a,
+.uk-subnav-pill > .uk-active > :first-child {
   background-color: var(--ws-indigo);
   color: var(--ws-cream);
 }

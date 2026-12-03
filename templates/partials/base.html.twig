@@ -22,11 +22,16 @@
             {% include 'partials/logo.html.twig' %}
           </div>
           <div class="uk-navbar-right">
-            <ul class="uk-navbar-nav uk-visible@m">
+            <ul class="uk-navbar-nav uk-visible@m" data-afterdark-region="nav">
               {% for p in nav_pages %}
                 <li class="{{ p.active or p.activeChild ? 'uk-active' }}"><a href="{{ p.url }}">{{ p.menu }}</a></li>
               {% endfor %}
             </ul>
+            {% if config.plugins.afterdark.enabled %}
+              <div class="uk-navbar-item ws-afterdark">
+                {% include 'partials/afterdark-toggle.html.twig' %}
+              </div>
+            {% endif %}
             <a class="uk-navbar-toggle ws-burger uk-hidden@m" href="#ws-mobile-nav" uk-toggle="target: #ws-mobile-nav; animation: uk-animation-slide-top-small" aria-label="{{ 'THEME_WINGSPREAD.MENU'|t }}" aria-controls="ws-mobile-nav">
               <span uk-navbar-toggle-icon></span>
             </a>
@@ -34,7 +39,7 @@
         </div>
       </nav>
       <div id="ws-mobile-nav" class="ws-mobile-nav uk-hidden@m" hidden>
-        <ul class="uk-nav uk-nav-default">
+        <ul class="uk-nav uk-nav-default" data-afterdark-region="mobile-nav">
           {% for p in nav_pages %}
             <li class="{{ p.active or p.activeChild ? 'uk-active' }}"><a href="{{ p.url }}">{{ p.menu }}</a></li>
           {% endfor %}
@@ -42,7 +47,7 @@
       </div>
     </header>
 
-    <main class="ws-main">
+    <main class="ws-main" data-afterdark-region="main">
       {% block content %}{% endblock %}
     </main>
 

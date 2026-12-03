@@ -19,7 +19,7 @@ const reset = (frame) => {
   apply(frame);
 };
 
-for (const frame of document.querySelectorAll('.ws-product__zoom')) {
+const bindZoom = (frame) => {
   reset(frame);
   frame.querySelector('img').draggable = false;
 
@@ -66,17 +66,49 @@ for (const frame of document.querySelectorAll('.ws-product__zoom')) {
   };
   frame.addEventListener('pointerup', endDrag);
   frame.addEventListener('pointercancel', endDrag);
-}
+};
 
-// Zoom resets when a slide is left or the product modal closes.
-for (const carousel of document.querySelectorAll('.ws-product__carousel')) {
+// Zoom resets when a slide is left.
+const bindCarousel = (carousel) => {
   UIkit.util.on(carousel, 'itemhidden', (event) => {
     const frame = event.target.querySelector?.('.ws-product__zoom');
     if (frame) reset(frame);
   });
-}
-for (const modal of document.querySelectorAll('.ws-product-modal')) {
-  UIkit.util.on(modal, 'hidden', (event) => {
-    if (event.target === modal) modal.querySelectorAll('.ws-product__zoom').forEach(reset);
+};
+
+// Zoom resets when the product modal closes, and the URL hash follows the open product so it can be shared.
+const bindModal = (modal) => {
+  UIkit.util.on(modal, 'show', (event) => {
+    if (event.target === modal) history.replaceState(null, '', '#' + modal.id);
   });
-}
+  UIkit.util.on(modal, 'hidden', (event) => {
+    if (event.target !== modal) return;
+    modal.querySelectorAll('.ws-product__zoom').forEach(reset);
+    if (location.hash === '#' + modal.id) history.replaceState(null, '', location.pathname + location.search);
+  });
+};
+
+const openProductFromHash = () => {
+  const modal = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+  if (modal?.classList.contains('ws-product-modal')) UIkit.modal(modal).show();
+};
+
+// Binds each element once, so it can run again on markup swapped in by After Dark.
+const bindOnce = (selector, bind) => {
+  for (const element of document.querySelectorAll(selector)) {
+    if ('wsBound' in element.dataset) continue;
+    element.dataset.wsBound = '';
+    bind(element);
+  }
+};
+
+const initProducts = () => {
+  bindOnce('.ws-product__zoom', bindZoom);
+  bindOnce('.ws-product__carousel', bindCarousel);
+  bindOnce('.ws-product-modal', bindModal);
+};
+
+initProducts();
+openProductFromHash();
+window.addEventListener('hashchange', openProductFromHash);
+document.addEventListener('afterdark:change', initProducts);

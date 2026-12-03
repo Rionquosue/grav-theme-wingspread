@@ -34,7 +34,7 @@
   </section>
 
   {% for product in products %}
-    <div id="product-{{ product.slug }}" class="ws-product-modal uk-modal-full" uk-modal>
+    <div id="product-{{ product.slug }}" class="ws-product-modal uk-modal-full" uk-modal="container: false">
       <div class="uk-modal-dialog uk-modal-body">
         <button class="uk-modal-close-full uk-close-large" type="button" uk-close aria-label="{{ 'THEME_WINGSPREAD.CLOSE'|t }}"></button>
         {% include 'partials/product-detail.html.twig' with { modal: true } %}
@@ -46,31 +46,4 @@
 {% block javascripts %}
   {{ parent() }}
   {% do assets.addJsModule('theme://js/product.js') %}
-{% endblock %}
-
-{% block bottom %}
-  <script>
-    // Keep the URL hash in sync with the open product so it can be shared.
-    for (const modal of document.querySelectorAll('.ws-product-modal')) {
-      UIkit.util.on(modal, 'show', (event) => {
-        if (event.target === modal) {
-          history.replaceState(null, '', '#' + modal.id);
-        }
-      });
-      UIkit.util.on(modal, 'hidden', (event) => {
-        if (event.target === modal && location.hash === '#' + modal.id) {
-          history.replaceState(null, '', location.pathname + location.search);
-        }
-      });
-    }
-
-    const openProductFromHash = () => {
-      const modal = location.hash ? document.getElementById(location.hash.slice(1)) : null;
-      if (modal?.classList.contains('ws-product-modal')) {
-        UIkit.modal(modal).show();
-      }
-    };
-    openProductFromHash();
-    window.addEventListener('hashchange', openProductFromHash);
-  </script>
 {% endblock %}

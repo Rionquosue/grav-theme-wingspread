@@ -4,24 +4,62 @@ import PhotoSwipeVideoPlugin from './libs/photoswipe/photoswipe-video-plugin.esm
 
 // Same width as UIkit's @m breakpoint, where the navigation bar collapses.
 const MOBILE_BREAKPOINT = 960;
+const ZOOM_DURATION = 333;
 
-// The plugin fades the caption out whenever the image is zoomed. Keep it on the
-// right on desktop, and only minimize it at the bottom on mobile.
+const isZoomedIn = (slide) => slide && slide.currZoomLevel > slide.zoomLevels.initial + 0.001;
+
+// The plugin fades the caption out whenever the image is zoomed. Instead, minimize it
+// (to the right on desktop, to one line at the bottom on mobile); the caption button
+// in the toolbar brings it back while zoomed.
 class WingspreadCaption extends PhotoSwipeDynamicCaption {
   hideCaption(slide) {
-    if (slide.dynamicCaption?.type === 'mobile') {
-      slide.dynamicCaption.element?.classList.add('ws-caption--minimized');
+    const caption = slide.dynamicCaption?.element;
+    if (caption && !slide.dynamicCaption.minimized) {
+      slide.dynamicCaption.minimized = true;
+      caption.classList.add('ws-caption--minimized');
+      caption.classList.remove('ws-caption--peek');
+      this.pswp.dispatch('wsCaptionState');
     }
   }
 
   showCaption(slide) {
-    slide.dynamicCaption?.element?.classList.remove('ws-caption--minimized');
+    const caption = slide.dynamicCaption?.element;
+    if (caption && slide.dynamicCaption.minimized) {
+      slide.dynamicCaption.minimized = false;
+      caption.classList.remove('ws-caption--minimized', 'ws-caption--peek');
+      this.pswp.dispatch('wsCaptionState');
+    }
   }
 }
 
-const gallery = document.querySelector('.ws-gallery');
+const CAPTION_ICON = {
+  isCustomSVG: true,
+  inner: '<path id="pswp__icn-caption" fill-rule="evenodd" d="M6 8h20v16H6zm2 2v12h16V10zm2 2h12v2H10zm0 4h8v2h-8z"/>',
+  outlineID: 'pswp__icn-caption',
+};
 
-if (gallery) {
+// Zoomed in: the click zooms back out. Otherwise the usual action applies.
+const zoomOutFirst = (lightbox, fallback) => (point) => {
+  const { pswp } = lightbox;
+  const slide = pswp.currSlide;
+  if (isZoomedIn(slide)) {
+    slide.zoomTo(slide.zoomLevels.initial, point, ZOOM_DURATION);
+  } else if (fallback === 'zoom-or-close' && slide?.isZoomable()) {
+    slide.toggleZoom(point);
+  } else {
+    pswp.close();
+  }
+};
+
+let lightbox = null;
+
+const initGallery = () => {
+  lightbox?.destroy();
+  lightbox = null;
+
+  const gallery = document.querySelector('.ws-gallery');
+  if (!gallery) return;
+
   // Items hidden by the category filter are left out of the lightbox.
   const filter = gallery.closest('[uk-filter]');
   if (filter) {
@@ -32,12 +70,14 @@ if (gallery) {
     });
   }
 
-  const lightbox = new PhotoSwipeLightbox({
+  lightbox = new PhotoSwipeLightbox({
     gallery,
     children: '.ws-gallery__cell:not([data-filtered-out]) > a',
     pswpModule: () => import('./libs/photoswipe/photoswipe.esm.min.js'),
     wheelToZoom: true,
   });
+  lightbox.options.imageClickAction = zoomOutFirst(lightbox, 'zoom-or-close');
+  lightbox.options.bgClickAction = zoomOutFirst(lightbox, 'close');
 
   // Video items have no thumbnail image; without this the plugin requests a poster from "undefined".
   lightbox.addFilter('itemData', (itemData) => {
@@ -47,6 +87,33 @@ if (gallery) {
     return itemData;
   });
 
+  lightbox.on('uiRegister', () => {
+    lightbox.pswp.ui.registerElement({
+      name: 'caption-toggle',
+      title: 'Caption',
+      ariaLabel: 'Show caption',
+      order: 9,   // just before the zoom button
+      isButton: true,
+      html: CAPTION_ICON,
+      onInit: (button, pswp) => {
+        const update = () => {
+          const slide = pswp.currSlide;
+          const caption = slide?.dynamicCaption;
+          const visible = Boolean(caption?.element && caption.minimized && isZoomedIn(slide));
+          button.classList.toggle('ws-caption-toggle--visible', visible);
+          button.setAttribute('aria-pressed', String(Boolean(caption?.element?.classList.contains('ws-caption--peek'))));
+        };
+        pswp.on('wsCaptionState', update);
+        pswp.on('change', update);
+        pswp.on('zoomPanUpdate', update);
+      },
+      onClick: (event, button, pswp) => {
+        pswp.currSlide?.dynamicCaption?.element?.classList.toggle('ws-caption--peek');
+        pswp.dispatch('wsCaptionState');
+      },
+    });
+  });
+
   new PhotoSwipeVideoPlugin(lightbox, {});
   new WingspreadCaption(lightbox, {
     type: 'aside',
@@ -54,4 +121,7 @@ if (gallery) {
   });
 
   lightbox.init();
-}
+};
+
+initGallery();
+document.addEventListener('afterdark:change', initGallery);

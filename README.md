@@ -13,6 +13,10 @@ Bundled libraries:
 * PhotoSwipe Dynamic Caption plugin 1.2.7
 * PhotoSwipe Video plugin 1.0.2
 
+Optional:
+
+* [After Dark](https://github.com/Rionquosue/grav-plugin-afterdark) plugin, for the After Dark toggle in the navigation bar
+
 # Installation
 
 Download this repository and unzip it under `/your/site/grav/user/themes`, then rename the folder to `wingspread`. The folder name must be `wingspread`, because Grav loads the theme class from `wingspread.php`.
@@ -47,6 +51,7 @@ cardview:
 
 * **Navigation bar:** visible top-level pages, in folder order. Below 960px it collapses into a burger button that drops the links down under the bar.
 * **Logo:** the top left renders `templates/partials/logo.html.twig`, which shows the site title. Override it with your own `partials/logo.html.twig` in an inheriting theme.
+* **After Dark toggle:** when the After Dark plugin is enabled, its switch sits right of the last navigation link. Pages with `afterdark: true` in their frontmatter are hidden until a visitor switches it on. The navigation menus and the page content are After Dark regions, so switching updates them without a page reload.
 * **Footer:** Contact Me, Terms & Conditions, Licence, configured above.
 
 # Page presets
@@ -71,7 +76,7 @@ A plain article. Use it for the about page, terms and licence. Set `visible: fal
 
 ## `gallery` and `gallery_category`
 
-The gallery page has one child folder per category. Images and videos go in the category folders. In the lightbox, the mouse wheel zooms images.
+The gallery page has one child folder per category. Images and videos go in the category folders. In the lightbox, the mouse wheel zooms images. While an image is zoomed in, its caption slides away to the right (to one line at the bottom on mobile) and a caption button appears next to the zoom button to show it again. Clicking a zoomed-in image zooms it back out before a further click closes the lightbox. Set `afterdark: true` on a category to show it only after the After Dark toggle is switched on.
 
 ```
 03.gallery/gallery.md
@@ -93,7 +98,7 @@ The gallery page has one child folder per category. Images and videos go in the 
 
 ## `products` and `product`
 
-The products page shows its visible child `product` pages as tiles. Clicking a tile opens a modal that fills the screen, with a carousel of the product's images and videos. Thumbnails under the carousel select an item; video thumbnails show a play button. The mouse wheel zooms an image towards the pointer. Details sit on the right on desktop and below on mobile. The URL hash becomes `#product-<slug>`, so a link to `/products#product-<slug>` opens that product directly.
+The products page shows its visible child `product` pages as tiles. Clicking a tile opens a modal that fills the screen, with a carousel of the product's images and videos. Thumbnails under the carousel select an item; video thumbnails show a play button. The mouse wheel zooms an image towards the pointer, and dragging pans a zoomed image. Slides keep a small gap between them as they move. Details sit on the right on desktop and below on mobile. The URL hash becomes `#product-<slug>`, so a link to `/products#product-<slug>` opens that product directly.
 
 ``` yaml
 title: 'Red Shoes'
@@ -129,7 +134,7 @@ The top `docs` page is the root of the tree. Every `docs` or `chapter` page belo
 
 # Demo content
 
-`_demo/pages` holds a sample site using every preset. Copy it to `user/pages`.
+`_demo/pages` holds a sample site using every preset. Copy it to `user/pages`. The Eclipse Print product includes an example video, and the After Dark gallery category appears once the After Dark toggle is switched on. The Eclipse Print, Starfield Lamp and After Dark images and the video were generated for the demo with ffmpeg.
 
 # Languages
 
