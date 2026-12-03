@@ -7,27 +7,15 @@ body {
 }
 
 .wrapper {
+  display: flex;
+  flex-direction: column;
   min-height: 100%;
-  height: auto !important; /* This line and the next line are not necessary unless you need IE6 support */
-  height: 100%;
-  width: 100%;
-  margin: 0 auto -42px; /* the bottom margin is the negative value of the footer's height */
-  z-index: 2 !important;
-  position: relative;
-  margin-bottom: 0px;
-  box-shadow: 0 10px 10px rgba(0,0,0,0.5);
   background: #d8e0e5;
 }
 
-.uk-dropdown-navbar {
-  z-index: 20 !important;
+.ws-main {
+  flex: 1;
 }
-
-.uk-navbar {
-  z-index: 10 !important;
-}
-
-
 
 blockquote {
   }
@@ -59,7 +47,6 @@ blockquote > blockquote > blockquote {
       position: absolute;
       top: 2px;
       color: #fff;
-      font-family: FontAwesome;
       content: '';
       left: 10px; }
     blockquote > blockquote > blockquote p:first-child:after {
@@ -117,14 +104,6 @@ pre {
     background: inherit;
     font-size: 1rem; }
 
-#tag-filter > .uk-active > * {
-  background: #8cc14c;
-}
-.tag-filter {
-  background: #8cc14c;
-  color: #FFF!important;
-}
-
 textarea, input[type="email"], input[type="number"], input[type="password"], input[type="search"], input[type="tel"], input[type="text"], input[type="url"], input[type="color"], input[type="date"], input[type="datetime"], input[type="datetime-local"], input[type="month"], input[type="time"], input[type="week"], select[multiple=multiple] {
   background-color: white;
   border: 1px solid #ddd;
@@ -152,13 +131,131 @@ form input {
   display: none
 }
 
-/* Main part of overlay fix*/
-.uk-offcanvas-page {
-  margin-left: 0px !important; 
-  margin-right: 0px !important;
-  width: 100% !important; 
+/* Navigation bar */
+.ws-header {
+  background: #f8f8f8;
 }
 
-.uk-navbar-brand, .uk-navbar-content, .uk-navbar-toggle {
-  padding: 0 10px;
+.ws-logo {
+  font-weight: bold;
 }
+
+.ws-mobile-nav {
+  padding: 10px 15px 15px;
+  background: #f8f8f8;
+  border-top: 1px solid #e5e5e5;
+}
+
+/* Footer */
+.ws-footer {
+  padding: 20px 0;
+  background: #f8f8f8;
+  border-top: 1px solid #e5e5e5;
+}
+
+/* Front page links */
+.ws-links {
+  list-style: none;
+  padding: 0;
+}
+
+.ws-link {
+  display: block;
+  padding: 15px 5px;
+  color: #333;
+  text-decoration: none;
+}
+
+.ws-link:hover {
+  color: #08c;
+  text-decoration: none;
+}
+
+.ws-link__title {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.875rem;
+}
+
+/* Gallery */
+.ws-gallery__item {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #000;
+}
+
+.ws-gallery__item img,
+.ws-gallery__item video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.ws-gallery__item:hover img,
+.ws-gallery__item:hover video {
+  opacity: 0.8;
+  transform: scale(1.05);
+}
+
+.ws-gallery__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  pointer-events: none;
+}
+
+.pswp__dynamic-caption--mobile {
+  max-height: 40vh;
+  overflow-y: auto;
+  transition: max-height 0.3s;
+}
+
+.pswp__dynamic-caption--mobile.ws-caption--minimized {
+  max-height: 2.6em;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, #000 40%, transparent);
+}
+
+/* Products */
+.ws-product__carousel {
+  background: #fff;
+}
+
+.ws-product__media {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Documentation */
+.ws-docs__nav {
+  position: sticky;
+  top: 100px;
+}
+
+.ws-docs__home {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: bold;
+  color: #333;
+}
+
+.ws-chapter {
+  padding: 2rem 0 3rem;
+  text-align: center;
+}
+
+.ws-chapter h1 {
+  font-size: 4rem;
+  border-bottom: 4px solid #e5e5e5;
+}
+
+.ws-chapter p {
+  font-size: 1.2rem;
+}
+

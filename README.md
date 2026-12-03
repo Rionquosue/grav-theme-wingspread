@@ -1,286 +1,136 @@
-## Fixes
+# Wingspread
 
-This is a modified cardstack theme with compatability added for inheritance.
-A pull request has been lodged.
-https://github.com/khanduras/grav-theme-cardstack/pull/13
+Wingspread is a server-rendered [Grav CMS](https://getgrav.org/) theme for a personal site: a front page of social and store links, an about page, a media gallery, a product catalogue and a documentation section. It is built on [UIkit 3](https://getuikit.com/) and [PhotoSwipe 5](https://photoswipe.com/), and grew out of the Cardstack theme.
 
+# Requirements
 
-# Cardstack
+* Grav 2.2.36 or later (PHP 8.3+, tested on PHP 8.5)
 
-Cardstack is a single page application page powered with [Grav CMS](https://getgrav.org/), [BackboneJS](http://backbonejs.org/) and [UI Kit](http://getuikit.com/).
+Bundled libraries:
 
-![Cardstack: Powered with Grav CMS, BackboneJS and UI Kit](screenshot.jpg)
-
-[Demo](http://demos.chiefqualakon.net/cardstack/)
+* UIkit 3.25.31
+* PhotoSwipe 5.4.4
+* PhotoSwipe Dynamic Caption plugin 1.2.7
+* PhotoSwipe Video plugin 1.0.2
 
 # Installation
 
-There are three ways to install Cardstack. The preferred method is using the Admin Panel as there are many options that can be changed with that interface. Optionally, you can use the [Grav Package Manager (GPM)](http://learn.getgrav.org/advanced/grav-gpm) and install using a CLI. Finally, you may choose to download the theme manually from Github and copy to your themes folder.
+Download this repository and unzip it under `/your/site/grav/user/themes`, then rename the folder to `wingspread`. The folder name must be `wingspread`, because Grav loads the theme class from `wingspread.php`.
 
-## Admin Panel (Preferred)
-
-Installing from the Admin Panel is the easiest if the Admin plugin is already installed.
-
-* Login to your Admin Panel
-* Select **Themes** on the left menu
-* Select the **Add** button at the top menu
-* Find and select Cardstack 
-* Install!
-
-This will install the Cardstack theme into your `/user/themes` directory within Grav. Its files can be found under `/your/site/grav/user/themes/cardstack`.
-
-Once installed you will have to go back to themes to activate it.
-
-## GPM Installation
-
-The second easiest way to install this theme is via the [Grav Package Manager (GPM)](http://learn.getgrav.org/advanced/grav-gpm) through your system's Terminal (also called the command line).  From the root of your Grav install type:
-
-``` 
-bin/gpm install cardstack
-```
-
-Exactly like the Admin Panel install, it will create a `cardstack` directory in your `/user/themes` directory.
-
-## Manual Installation
-
-To install this theme, just download the zip version of this repository and unzip it under `/your/site/grav/user/themes`. Then, rename the folder to `cardstack`. You can find these files either on [GitHub](https://github.com/getgrav/grav-theme-cardstack) or via [GetGrav.org](http://getgrav.org/downloads/themes).
-
-You should now have all the theme files under
-
-``` 
-/your/site/grav/user/themes/cardstack
-```
-
-# Updating
-
-As development for the Cardstack theme continues, new versions may become available that add additional features and functionality, improve compatibility with newer Grav releases, and generally provide a better user experience. Updating Cardstack is easy, and can be done through the Admin Panel, Grav's GPM system, as well as manually.
-
-## Admin Panel
-
-When new updates for Cardstack become available you'll be able to see the update available on the left menu. From the Dashboard you are able to update all available plugin and themes. If you select **Themes** you can see just the themes that need updating. 
-
-## GPM Update
-
-The simplest way to update this theme is via the [Grav Package Manager (GPM)](http://learn.getgrav.org/advanced/grav-gpm). You can do this with this by navigating to the root directory of your Grav install using your system's Terminal (also called command line) and typing the following:
-
-``` 
-bin/gpm update cardstack
-```
-
-This command will check your Grav install to see if your Cardstack theme is due for an update. If a newer release is found, you will be asked whether or not you wish to update. To continue, type `y` and hit enter. The theme will automatically update and clear Grav's cache.
-
-## Manual Update
-
-Manually updating Cardstack is pretty simple. Here is what you will need to do to get this done:
-
-* Delete the `your/site/user/themes/cardstack` directory.
-* Download the new version of the Cardstack theme from either [GitHub](https://github.com/getgrav/grav-plugin-cardstack) or [GetGrav.org](http://getgrav.org/downloads/themes#extras).
-* Unzip the zip file in `your/site/user/themes` and rename the resulting folder to `cardstack`.
-* Clear the Grav cache. The simplest way to do this is by going to the root Grav directory in terminal and typing `bin/grav clear-cache`.
-
-> Note: Any changes you have made to any of the files listed under this directory will also be removed and replaced by the new set. Any files located elsewhere (for example a YAML settings file placed in `user/config/themes`) will remain intact.
-
-## Features
-
-* BackboneJS theme for Grav
-* Built with UI Kit framework
-* Card-style layout pulls from Grav's pages
-* Mobile ready! Responsive layout
-* Page blueprints for Cards and Authors
-* Quick Search to filter by string 
-* Category and Tag taxonomy filtering
-* Custom navbar menu items for front page and all child pages
-* Language file for easy translation (Pull requests welcomed)
-* Languages avaialable: `en`, `fr`
-
-### Supported Page Templates
-
-* Default view template
-* CardStack view template
-* CardCategory view template
-* Card item view template
-* Author view template
-
-### Supported 3rd Party Plugins
-
-* [TaxonomyList](https://github.com/getgrav/grav-plugin-taxonomylist)
-* [Editor Buttons](https://github.com/getgrav/grav-plugin-editor-buttons)
-
-### Pages Hierarchy
-
-Cardstack uses hard coded pages to look for cards. As such, make sure you have a layout that looks like the following:
-
-``` 
-/user
-  - /front_page | default.html.twig (Home)
-  - /pages
-    - /cards | cardstack.html.twig
-      - /<category> | card_category.html.twig
-        -/card.md
-        -/card.md
-        -/card.md
-        - etc..
-      - /<category> | card_category.html.twig
-        -/card.md
-        -/card.md
-        -/card.md
-        - etc..
-    - /authors | authors.html.twig
-      - /<author>
-        - /author.md
-      - etc..
-    - /menus | menus.html.twig
-      - /navbar
-        - /menu.md
-```
-
-### Card Features
-
-##### Filter
-
-Cards can be sorted based a variety of criteria, which is defined by the BackboneJS route. These relate the the taxonomies attached to the Grav Card page. 
-
-Examples:
-
-* ```/#category/<category>``` : Filter by Category Taxonomy
-* ```/#keyword/<keyword>``` : Filter by Tag Taxonomy
-* ```/#search/<terms>``` : Filter by the following:
-  * Title
-  * Subtitle
-  * Summary
-  * Category
-  * Keywords
-  * Slug
-* ```/#author/<author>``` : Filter by Author
-* ```/#page/<page_route>``` : Loads just the one Card with full detail
-
-##### Sort
-
-By default, Cards will be sorted by `page.header.date` no matter which view you are currently on.
-
-##### Continue Link Pages
-
-Cardstack supports the ability for a page to have a `link:` header option.  This will then in turn create a **link page** where the title of the page will actually be linked to the link provided and a prefexid double angle `>>` will link to the page itself.  Simply provide the link in the page header:
-
-``` 
-link: http://getgrav.org/blog
-```
-
-This will show up on both the Card and the Card's page.
-
-##### Card Images
-
-Within card.md you can add an optional line to the YAML head information: `header_image_file`. The value for this YAML line will be the name of the image, which is stored locally with your `card.md` file.
-
-### Page View Feature
-
-Selecting a Card will bring up the route ```/#page/<page_route>```, full Page view. This view will make an AJAX call to the `card.htm.twig` template which is  customizable using both twig templating and Backbone/Underscore JS templating.
-
-### Authors Feature
-
-The route for Authors searches for a page at `/user/pages/authors/<author>` matching the author in the route `/#author/<author>`.  If found, it will load the content of that page using the same AJAX call and `author.htm.twig` template.
-
-The `/#author/<author>` route will also display a list of Cards by that author.
-
-### Menu Features
-
-##### Categories
-
-If the TaxonomyList plugin is installed you will see a drop down which shows a list of all the `category` taxonomy tags. Selecting one will only show the cards with that Category.
-
-##### Page to Navbar
-
-The top navbar menu is not created dynamically, instead create a page under `/users/pages/menus/navbar/menu.md`. Once created, you can use the Admin Panel plugin to make changes to this menu. Alternatively, you can use a text editor and copy the following:
+Set it as the active theme in `user/config/system.yaml`:
 
 ``` yaml
-items:
-    1:
-        title: News
-        subtitle: 'Company News'
-        url: '/cardstack/#company_news'
-        icon: newspaper-o
-        fore_color: ''
-        back_color: ''
-        li_class: nav_menu_front_page
-        anchor_class: ''
-    2:
-        title: Product
-        subtitle: 'Releases and Sales'
-        url: '/cardstack/#product_releases'
-        icon: shopping-basket
-        fore_color: ''
-        back_color: ''
-        li_class: nav_menu_front_page
-        anchor_class: ''
-    3:
-        title: 'Site Updates'
-        subtitle: ''
-        url: '/cardstack/#site_updates'
-        icon: puzzle-piece
-        fore_color: ''
-        back_color: ''
-        li_class: nav_menu_front_page
-        anchor_class: ''
-    4:
-        title: Back
-        subtitle: ''
-        url: '/cardstack/#'
-        icon: mail-reply
-        fore_color: ''
-        back_color: ''
-        li_class: 'nav_menu_child_menu hidden'
-        anchor_class: ''
+pages:
+  theme: wingspread
 ```
 
-# Setup
+Clear the cache with `bin/grav clear-cache`.
 
-If you want to set Cardstack as the default theme, you can do so by following these steps:
+# Configuration
 
-* Navigate to `/your/site/grav/user/config`.
-* Open the **system.yaml** file.
-* Change the `theme:` setting to `theme: cardstack`.
-* Save your changes.
-* Clear the Grav cache. The simplest way to do this is by going to the root Grav directory in Terminal and typing `bin/grav clear-cache`.
+Copy `wingspread.yaml` to `user/config/themes/wingspread.yaml`, or use the Admin Panel.
 
-Once this is done, you should be able to see the new theme on the frontend. Keep in mind any customizations made to the previous theme will not be reflected as all of the theme and templating information is now being pulled from the **cardstack** folder.
-
-## Getting Started
-
-Helpful first steps.
-
-### Card  Hierarchy
-
-Once Cardstack is your active theme you'll want to create the page hierarchy. There are templates to follow and the Card hierarchy is like this:
-
-``` 
-/pages
-  /cardstack.md
-    /card_category.md
-      - card.md
+``` yaml
+default_lang: en
+contact_email: 'me@example.com'   # footer "Contact Me" mailto link; hidden when empty
+terms_route: '/terms'             # footer "Terms & Conditions" link
+licence_route: '/licence'         # footer "Licence" link
+cardview:
+  columns:                        # product tiles per row at each UIkit breakpoint
+    small: 1
+    medium: 2
+    large: 3
+    xlarge: 3
 ```
 
-The `card_category.twig.html` is not 100% necessary, if a card is without a parent `category` then its name will be the category. Grouping Cards in these Category directories will provide a fallback Category if there are no Category taxonomies present on the Card.
+# Layout
 
-### Menu Hierarchy
+* **Navigation bar:** visible top-level pages, in folder order. Below 960px it collapses into a burger button that drops the links down under the bar.
+* **Logo:** the top left renders `templates/partials/logo.html.twig`, which shows the site title. Override it with your own `partials/logo.html.twig` in an inheriting theme.
+* **Footer:** Contact Me, Terms & Conditions, Licence, configured above.
 
-The `navbar` menu is also a Page that has to be created and configured. Menu hierarchy is like this:
+# Page presets
 
-``` 
-/pages
-  /menus.md
-    /navbar
-       - menu.md
+Pick a preset by the name of the page's markdown file (e.g. `gallery.md`) or its `template:` header.
+
+## `front`
+
+The page content, then a row of icon links.
+
+``` yaml
+links:
+  - { title: Instagram, url: 'https://instagram.com/me', icon: instagram }
+  - { title: Etsy, url: 'https://etsy.com/shop/me', icon: etsy }
 ```
 
-### Author Hierarchy
+`icon` is a [UIkit icon name](https://getuikit.com/docs/icon).
 
-When `page.header.author.name` is referenced on Cards and Pages Grav will search `{{ baseurl }}/authors/{{ author.name }}.htm` with a few twig filters to normalize the request. If there's an Author Page at that location, it will perform an AJAX request to retrieve that html and display it.
+## `default`
 
-## Report Issues
+A plain article. Use it for the about page, terms and licence. Set `visible: false` on terms and licence to keep them out of the navigation bar.
 
-I'd appreciate to know what's broken with this theme and how it can be improved.
+## `gallery` and `gallery_category`
 
+The gallery page has one child folder per category. Images and videos go in the category folders.
 
+```
+03.gallery/gallery.md
+  01.landscapes/gallery_category.md
+    tree.jpg
+    tree.jpg.meta.yaml
+    walk.mp4
+    walk.mp4.meta.yaml
+  02.events/gallery_category.md
+    ...
+```
 
+* The gallery page shows every category's media with an All / per-category filter. A category page shows only its own media.
+* Clicking an item opens it full screen in PhotoSwipe with zoom. The description sits on the right on desktop. On mobile it sits at the bottom and shrinks to one line while zoomed in.
+* `.meta.yaml` sidecar fields:
+  * `description`: caption text; line breaks are kept.
+  * `alt`: image alt text.
+  * `width`, `height`: video size in pixels (default 1920 × 1080). Image sizes are read from the file.
 
+## `products` and `product`
 
+The products page shows its visible child `product` pages as tiles. Clicking a tile opens a full-screen modal over the grid with a carousel of the product's images and videos. Details sit on the right on desktop and below on mobile. The URL hash becomes `#product-<slug>`, so a link to `/products#product-<slug>` opens that product directly.
+
+``` yaml
+title: 'Red Shoes'
+subtitle: 'Walk the brick road'
+stores:
+  - { title: Etsy, url: 'https://etsy.com/listing/1', icon: etsy }
+  - { title: 'Online Store', url: 'https://example.com/red-shoes', icon: cart }
+support: /docs/products/red-shoes
+```
+
+* The tile image is the product's first image, or `images/default_card_image.jpg`.
+* The tile text is the page summary (the content before `===`).
+* `support` is a site route or a full URL.
+
+## `docs` and `chapter`
+
+A documentation section built from folders and subfolders, ported from Learn2:
+
+* A sidebar tree of the section, numbered at the top level. A branch expands when you are on it or inside it.
+* Breadcrumbs.
+* Previous and next links in reading order (depth first, folder order).
+
+The top `docs` page is the root of the tree. Every `docs` or `chapter` page below it joins the tree, and `chapter` pages render as a centred chapter title page.
+
+```
+05.docs/docs.md
+  01.getting-started/chapter.md
+    01.installation/docs.md
+    02.configuration/docs.md
+  02.products/chapter.md
+    01.red-shoes/docs.md
+```
+
+# Demo content
+
+`_demo/pages` holds a sample site using every preset. Copy it to `user/pages`.
+
+# Languages
+
+`en`, `fr`.

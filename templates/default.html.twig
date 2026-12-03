@@ -1,8 +1,12 @@
 {% extends 'partials/base.html.twig' %}
 
 {% block content %}
-	{{ page.content }}
-	<p class="uk-clearfix">
-    	<br>
-	</p>
+  <section class="uk-section">
+    <div class="uk-container uk-container-small">
+      <article class="uk-article">
+        <h1 class="uk-article-title">{{ page.title }}</h1>
+        {{ page.content|raw }}
+      </article>
+    </div>
+  </section>
 {% endblock %}

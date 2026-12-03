@@ -1,0 +1,9 @@
+{% extends 'partials/base.html.twig' %}
+
+{% block content %}
+  <section class="uk-section">
+    <div class="uk-container">
+      {% include 'partials/product-detail.html.twig' with { product: page } %}
+    </div>
+  </section>
+{% endblock %}

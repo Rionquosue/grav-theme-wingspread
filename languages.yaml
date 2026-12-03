@@ -1,17 +1,25 @@
 en:
-  NAVBAR_CATEGORY_LABEL: Categories
-  NAVBAR_SEARCH_PLACEHOLDER: Quick Search (alt+s)
-  CARD_LAST_MODIFIED_LABEL: Last Modified:
-  CARD_AUTHOR_LABEL: Author:
-  CARD_PUBLISHED_LABEL: Published:
-  CARD_SOURCE_LABEL: Source
-  CARD_VIA_LABEL: Via:
-  
+  THEME_WINGSPREAD:
+    MENU: Menu
+    CONTACT: Contact Me
+    TERMS: Terms & Conditions
+    LICENCE: Licence
+    GALLERY_ALL: All
+    PRODUCT_SUPPORT: Support
+    CLOSE: Close
+    DOCS_CONTENTS: Contents
+    DOCS_PREVIOUS: Previous
+    DOCS_NEXT: Next
+
 fr:
-  NAVBAR_CATEGORY_LABEL: Catégories
-  NAVBAR_SEARCH_PLACEHOLDER: Recherche rapide (alt+s)
-  CARD_LAST_MODIFIED_LABEL: Dernière modification :
-  CARD_AUTHOR_LABEL: Auteur :
-  CARD_PUBLISHED_LABEL: Publié :
-  CARD_SOURCE_LABEL: Source
-  CARD_VIA_LABEL: Via :
+  THEME_WINGSPREAD:
+    MENU: Menu
+    CONTACT: Me contacter
+    TERMS: Conditions générales
+    LICENCE: Licence
+    GALLERY_ALL: Tout
+    PRODUCT_SUPPORT: Assistance
+    CLOSE: Fermer
+    DOCS_CONTENTS: Sommaire
+    DOCS_PREVIOUS: Précédent
+    DOCS_NEXT: Suivant

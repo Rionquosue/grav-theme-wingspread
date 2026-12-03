@@ -1,0 +1,35 @@
+title: Product
+'@extends':
+    type: default
+    context: blueprints://pages
+
+form:
+  fields:
+    tabs:
+      fields:
+        product:
+          type: tab
+          title: Product
+          fields:
+            header.subtitle:
+              type: text
+              label: Subtitle
+            header.stores:
+              name: stores
+              type: list
+              label: Storefront Links
+              fields:
+                .title:
+                  type: text
+                  label: Title
+                .url:
+                  type: text
+                  label: URL
+                .icon:
+                  type: text
+                  label: Icon
+                  help: UIkit icon name, see https://getuikit.com/docs/icon
+            header.support:
+              type: text
+              label: Support Page
+              help: Route of the documentation page for this product, e.g. /docs/my-product
