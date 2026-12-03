@@ -113,14 +113,90 @@ openProductFromHash();
 window.addEventListener('hashchange', openProductFromHash);
 document.addEventListener('afterdark:change', initProducts);
 
-// Category dropdown: shows only the cards in the chosen category.
-// Listens on the document, so it keeps working on markup swapped in by After Dark.
-document.addEventListener('change', (event) => {
-  if (event.target.id !== 'ws-products-category') return;
-  const grid = document.querySelector('.ws-products');
-  const category = event.target.value;
-  for (const item of grid.children) {
-    item.hidden = category !== '' && !JSON.parse(item.dataset.categories).includes(category);
-  }
-  UIkit.update(grid);
+// Store filters and sorting. Each card's wrapper carries its title, tagline, categories,
+// stores, price, sales and release date as data attributes.
+const FLOAT_MS = 100;   // cards float to their new place over this long
+
+const cardData = (item) => ({
+  text: `${item.dataset.title} ${item.dataset.tagline}`.toLowerCase(),
+  categories: JSON.parse(item.dataset.categories || '[]'),
+  stores: JSON.parse(item.dataset.stores || '[]'),
+  price: item.dataset.price === '' ? null : Number(item.dataset.price),
+  sales: Number(item.dataset.sales || 0),
+  released: Number(item.dataset.released || 0),
 });
+
+const pressed = (root, filter) =>
+  [...root.querySelectorAll(`.ws-toggle[data-filter="${filter}"][aria-pressed="true"]`)].map((b) => b.dataset.value);
+
+const number = (input) => (input.value === '' ? null : Number(input.value));
+
+// Products without a price go last whichever way prices are sorted.
+const SORTS = {
+  'price-desc': (a, b) => (b.price ?? -Infinity) - (a.price ?? -Infinity),
+  'price-asc': (a, b) => (a.price ?? Infinity) - (b.price ?? Infinity),
+  popular: (a, b) => b.sales - a.sales,
+  recent: (a, b) => b.released - a.released,
+};
+
+const applyStore = (store, animate) => {
+  const grid = store.querySelector('.ws-products');
+  const items = [...grid.children];
+  const data = new Map(items.map((item) => [item, cardData(item)]));
+  const search = store.querySelector('.ws-store__search').value.trim().toLowerCase();
+  const categories = pressed(store, 'category');
+  const stores = pressed(store, 'store');
+  const free = pressed(store, 'free').length > 0;
+  const min = number(store.querySelector('.ws-store__min'));
+  const max = number(store.querySelector('.ws-store__max'));
+  const sort = SORTS[store.querySelector('.ws-store__sort').value] ?? SORTS.recent;
+
+  // Where each visible card is now, to float it from there.
+  const before = new Map(items.filter((item) => !item.hidden).map((item) => [item, item.getBoundingClientRect()]));
+
+  for (const item of items) {
+    const d = data.get(item);
+    item.hidden = !(
+      (search === '' || d.text.includes(search))
+      && categories.every((c) => d.categories.includes(c))
+      && stores.every((s) => d.stores.includes(s))
+      && (!free || d.price === 0)
+      && (min === null || (d.price !== null && d.price >= min))
+      && (max === null || (d.price !== null && d.price <= max))
+    );
+  }
+  // A stable sort keeps the page's own order between equal cards.
+  items.sort((a, b) => sort(data.get(a), data.get(b))).forEach((item) => grid.append(item));
+
+  if (!animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (const item of items) {
+    if (item.hidden) continue;
+    const from = before.get(item);
+    const to = item.getBoundingClientRect();
+    const keyframes = from
+      ? [{ transform: `translate(${from.left - to.left}px, ${from.top - to.top}px)` }, { transform: 'none' }]
+      : [{ opacity: 0 }, { opacity: 1 }];
+    item.animate(keyframes, { duration: FLOAT_MS, easing: 'ease-out' });
+  }
+};
+
+const bindStore = (store) => {
+  store.addEventListener('click', (event) => {
+    const toggle = event.target.closest('.ws-toggle');
+    if (!toggle) return;
+    toggle.setAttribute('aria-pressed', String(toggle.getAttribute('aria-pressed') !== 'true'));
+    applyStore(store, true);
+  });
+  store.addEventListener('input', (event) => {
+    if (event.target.matches('.ws-store__search, .ws-store__min, .ws-store__max')) applyStore(store, true);
+  });
+  store.addEventListener('change', (event) => {
+    if (event.target.matches('.ws-store__sort')) applyStore(store, true);
+  });
+  applyStore(store, false);
+};
+
+const initStores = () => bindOnce('.ws-store', bindStore);
+
+initStores();
+document.addEventListener('afterdark:change', initStores);

@@ -35,6 +35,8 @@
 }
 .card__thumb img {
   width: 100%;
+  height: 100%;
+  object-fit: cover;
   display: block;
   opacity: 1;
   transition: opacity 0.35s var(--ws-ease), transform 0.35s var(--ws-ease);
@@ -78,6 +80,10 @@ opacity: 0.6;
 .card__subtitle {
   margin: 0;
   padding: 0 0 10px 0;
+  /* One line: longer taglines end in an ellipsis. */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--ws-coral-deep);
   font-size: 19px;
 }
@@ -86,38 +92,6 @@ opacity: 0.6;
           animation: subtitleBlur 0.3s;
 }
 
-.card__description {
-  position: absolute;
-  left: 20px;
-  right: 20px;
-  bottom: 20px;
-  margin: 0;
-  padding: 0;
-  color: var(--ws-text);
-  font-size: 14px;
-  line-height: 27px;
-  /* Three lines fit under the title and subtitle in the half-height hover state. */
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-  overflow: hidden;
-  opacity: 0;
-  transition: opacity 0.3s var(--ws-ease), transform 0.3s var(--ws-ease);
-  -webkit-transition-delay: 0s;
-          transition-delay: 0s;
-  -webkit-transform: translateY(25px);
-      -ms-transform: translateY(25px);
-          transform: translateY(25px);
-}
-.card:hover .card__description {
-  opacity: 1;
-  -webkit-transition-delay: 0.1s;
-          transition-delay: 0.1s;
-  -webkit-transform: translateY(0);
-      -ms-transform: translateY(0);
-          transform: translateY(0);
-}
 @-webkit-keyframes titleBlur {
   0% {
     opacity: 0.6;
@@ -158,4 +132,99 @@ opacity: 0.6;
     opacity: 1;
     text-shadow: 0px 5px 5px rgba(194, 48, 74, 0);
   }
+}
+
+/* The whole card opens the product; the store icons above it open the stores. */
+.card__link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.card:has(.card__link:focus-visible) {
+  outline: 2px solid var(--ws-coral);
+  outline-offset: 2px;
+}
+
+.card__footer {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.card__price {
+  color: var(--ws-night);
+  font-size: 18px;
+  font-weight: 600;
+}
+.card__stores {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+.card__store {
+  position: relative;
+  z-index: 2;
+  color: var(--ws-text);
+  transition: color var(--ws-duration) var(--ws-ease);
+}
+.card__store:hover,
+.card__store:focus-visible {
+  color: var(--ws-coral-deep);
+}
+
+/* Store layout: filters on the left, sort above the cards. */
+.ws-store__heading {
+  margin: 20px 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ws-night);
+}
+.ws-store__toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ws-toggle {
+  padding: 4px 12px;
+  border: 1px solid var(--ws-cream-muted);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ws-text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color var(--ws-duration) var(--ws-ease), color var(--ws-duration) var(--ws-ease), border-color var(--ws-duration) var(--ws-ease);
+}
+.ws-toggle[aria-pressed="true"] {
+  border-color: var(--ws-coral-deep);
+  background: var(--ws-coral-deep);
+  color: #fff;
+}
+.ws-toggle:focus-visible {
+  outline: 2px solid var(--ws-coral);
+  outline-offset: 2px;
+}
+.ws-store__price {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ws-store__bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+/* Rows are spaced in CSS rather than by UIkit's grid script, so cards can float between places. */
+.ws-products {
+  margin-top: -15px;
+}
+.ws-products > * {
+  margin-top: 15px;
 }

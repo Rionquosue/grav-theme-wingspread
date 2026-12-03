@@ -5,8 +5,19 @@ en:
     TERMS: Terms & Conditions
     LICENCE: Licence
     GALLERY_ALL: All
-    PRODUCTS_CATEGORY: Category
-    PRODUCTS_ALL: All
+    PRODUCTS_FILTERS: Filters
+    PRODUCTS_SEARCH: Search
+    PRODUCTS_CATEGORIES: Categories
+    PRODUCTS_STORES: Stores
+    PRODUCTS_PRICE: Price
+    PRODUCTS_MIN: Min
+    PRODUCTS_MAX: Max
+    PRODUCTS_FREE: Free only
+    PRODUCTS_SORT: Sort by
+    PRODUCTS_SORT_PRICE_DESC: 'Price: high to low'
+    PRODUCTS_SORT_PRICE_ASC: 'Price: low to high'
+    PRODUCTS_SORT_POPULAR: Popularity
+    PRODUCTS_SORT_RECENT: Recent
     PRODUCT_SUPPORT: Support
     CLOSE: Close
     DOCS_CONTENTS: Contents
@@ -32,8 +43,19 @@ fr:
     TERMS: Conditions générales
     LICENCE: Licence
     GALLERY_ALL: Tout
-    PRODUCTS_CATEGORY: Catégorie
-    PRODUCTS_ALL: Tout
+    PRODUCTS_FILTERS: Filtres
+    PRODUCTS_SEARCH: Rechercher
+    PRODUCTS_CATEGORIES: Catégories
+    PRODUCTS_STORES: Boutiques
+    PRODUCTS_PRICE: Prix
+    PRODUCTS_MIN: Min
+    PRODUCTS_MAX: Max
+    PRODUCTS_FREE: Gratuit uniquement
+    PRODUCTS_SORT: Trier par
+    PRODUCTS_SORT_PRICE_DESC: 'Prix : décroissant'
+    PRODUCTS_SORT_PRICE_ASC: 'Prix : croissant'
+    PRODUCTS_SORT_POPULAR: Popularité
+    PRODUCTS_SORT_RECENT: Récent
     PRODUCT_SUPPORT: Assistance
     CLOSE: Fermer
     DOCS_CONTENTS: Sommaire

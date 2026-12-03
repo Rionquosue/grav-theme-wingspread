@@ -98,20 +98,52 @@ The gallery page has one child folder per category. Images and videos go in the 
 
 ## `products` and `product`
 
-The products page shows its visible child `product` pages as tiles. Clicking a tile opens a modal that fills the screen, with a carousel of the product's images and videos. Thumbnails under the carousel select an item; video thumbnails show a play button. The mouse wheel zooms an image towards the pointer, and dragging pans a zoomed image. Slides keep a small gap between them as they move. Details sit on the right on desktop and below on mobile. The URL hash becomes `#product-<slug>`, so a link to `/products#product-<slug>` opens that product directly.
+The products page shows its visible child `product` pages as cards, with filters on the left and a sort menu above the cards. Clicking a card opens a modal that fills the screen, with a carousel of the product's images and videos. Thumbnails under the carousel select an item; video thumbnails show a play button. The mouse wheel zooms an image towards the pointer, and dragging pans a zoomed image. Slides keep a small gap between them as they move. Details sit on the right on desktop and below on mobile. The URL hash becomes `#product-<slug>`, so a link to `/products#product-<slug>` opens that product directly.
 
 ``` yaml
 title: 'Red Shoes'
 subtitle: 'Walk the brick road'
+jinxxy_id: 'abc123'
+itch_id: '1234567'
+taxonomy:
+  category: [shoes]
 stores:
-  - { title: Etsy, url: 'https://etsy.com/listing/1', icon: etsy }
-  - { title: 'Online Store', url: 'https://example.com/red-shoes', icon: cart }
+  - { title: Jinxxy, url: 'https://jinxxy.com/creator/red-shoes', icon: cart }
+  - { title: itch.io, url: 'https://creator.itch.io/red-shoes', icon: play }
 support: /docs/products/red-shoes
 ```
 
-* The tile image is the product's first image, or `images/default_card_image.jpg`.
-* The tile text is the page summary (the content before `===`).
+* A card shows the product's first image (or `images/default_card_image.jpg`), its title, its `subtitle` on one line, its price at the bottom left, and an icon link to each of its `stores`. On hover the text covers half of the card.
+* `icon` is a [UIkit icon](https://getuikit.com/docs/icon) name; a store without one gets the `link` icon.
 * `support` is a site route or a full URL.
+
+### Filters and sorting
+
+* **Search** matches the title and subtitle.
+* **Categories** lists each `taxonomy.category` of the shown cards as a toggle. With several on, a card must be in all of them; with none on, every card shows.
+* **Stores** lists each store `title` of the shown cards as a toggle, combined the same way.
+* **Price** keeps cards between the minimum and maximum; **Free only** keeps cards priced 0.
+* The sort menu orders cards by price (high to low or low to high), popularity (sales) or recent (release date). Cards without a price go last when sorting by price.
+* Cards float to their new places over 0.1 seconds as filters and sorting change.
+
+### Price, sales and release date
+
+With the [Store Sync](https://github.com/Rionquosue/grav-plugin-storesync) plugin, a product with a `jinxxy_id` or `itch_id` takes its price, sales and release date from Jinxxy and itch.io:
+
+* **Price:** the highest of its store prices.
+* **Popularity:** Jinxxy and itch.io sales added together.
+* **Recent:** the earliest store release date, or the page date when the stores have none.
+
+A product with neither ID uses its own `price` header. Without the plugin, every product uses its `price` header and the page date, and popularity has no sales to sort by.
+
+### After Dark categories
+
+Categories named in the products page's `afterdark_categories` header are After Dark only. While After Dark is off, their toggles are not shown and every card in them is left out.
+
+``` yaml
+title: Products
+afterdark_categories: [nsfw-base]
+```
 
 ## `docs` and `chapter`
 

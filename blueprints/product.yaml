@@ -14,6 +14,20 @@ form:
             header.subtitle:
               type: text
               label: Subtitle
+            header.price:
+              type: number
+              label: Price
+              help: Used only when the product has no Jinxxy or itch.io ID; otherwise the Store Sync plugin fills in the price.
+              validate:
+                min: 0
+            header.jinxxy_id:
+              type: text
+              label: Jinxxy Product ID
+              help: For the Store Sync plugin's price, sales and release date.
+            header.itch_id:
+              type: text
+              label: itch.io Game ID
+              help: For the Store Sync plugin's price, sales and release date.
             header.stores:
               name: stores
               type: list
