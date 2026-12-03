@@ -134,7 +134,7 @@ The top `docs` page is the root of the tree. Every `docs` or `chapter` page belo
 
 # Demo content
 
-`_demo/pages` holds a sample site using every preset. Copy it to `user/pages`. The Eclipse Print product includes an example video, and the After Dark gallery category appears once the After Dark toggle is switched on. The Eclipse Print, Starfield Lamp and After Dark images and the video were generated for the demo with ffmpeg.
+`_demo/pages` holds a sample site using every preset. Copy it to `user/pages`. The Eclipse Print product includes an example video. The Eclipse Print and Starfield Lamp products and the After Dark gallery category are flagged `afterdark: true`, so they appear once the After Dark toggle is switched on. The Eclipse Print, Starfield Lamp and After Dark images and the video were generated for the demo with ffmpeg.
 
 # Languages
 
