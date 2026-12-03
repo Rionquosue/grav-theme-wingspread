@@ -249,7 +249,8 @@ form input {
 }
 
 /* The switch itself is the control here; the option texts stay for screen readers. */
-.ws-afterdark .afterdark-toggle__option {
+.ws-afterdark .afterdark-toggle__option,
+.ws-afterdark .afterdark-toggle__sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
