@@ -1,0 +1,11 @@
+<footer class="ws-footer">
+  <div class="uk-container">
+    <ul class="uk-subnav uk-subnav-divider uk-flex-center">
+      {% if theme.contact_email %}
+        <li><a href="mailto:{{ theme.contact_email }}">{{ 'THEME_WINGSPREAD.CONTACT'|t }}</a></li>
+      {% endif %}
+      <li><a href="{{ base_url }}{{ theme.terms_route }}">{{ 'THEME_WINGSPREAD.TERMS'|t }}</a></li>
+      <li><a href="{{ base_url }}{{ theme.licence_route }}">{{ 'THEME_WINGSPREAD.LICENCE'|t }}</a></li>
+    </ul>
+  </div>
+</footer>

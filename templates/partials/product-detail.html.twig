@@ -1,0 +1,47 @@
+{# Carousel and details for one product. Expects `product`. #}
+{% set media = product.media.all|filter(m => m.get('type') in ['image', 'video']) %}
+<div class="ws-product uk-grid-large" uk-grid>
+  <div class="uk-width-1-2@m">
+    {% if media %}
+      <div class="ws-product__carousel" uk-slideshow="ratio: 4:3; animation: slide">
+        <div class="uk-position-relative uk-visible-toggle" tabindex="-1">
+          <div class="uk-slideshow-items">
+            {% for m in media %}
+              <div>
+                {% if m.get('type') == 'video' %}
+                  <video class="ws-product__media" src="{{ m.url }}" controls playsinline preload="metadata" uk-video="autoplay: false"></video>
+                {% else %}
+                  <img class="ws-product__media" src="{{ m.url }}" alt="{{ m.meta.get('alt') ?: product.title }}">
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+          {% if media|length > 1 %}
+            <a class="uk-position-center-left uk-position-small uk-hidden-hover" href uk-slidenav-previous uk-slideshow-item="previous" aria-label="{{ 'THEME_WINGSPREAD.DOCS_PREVIOUS'|t }}"></a>
+            <a class="uk-position-center-right uk-position-small uk-hidden-hover" href uk-slidenav-next uk-slideshow-item="next" aria-label="{{ 'THEME_WINGSPREAD.DOCS_NEXT'|t }}"></a>
+          {% endif %}
+        </div>
+        {% if media|length > 1 %}
+          <ul class="uk-slideshow-nav uk-dotnav uk-flex-center uk-margin"></ul>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+  <div class="uk-width-1-2@m">
+    <h2 class="uk-margin-remove-bottom">{{ product.title }}</h2>
+    {% if product.header.subtitle %}<p class="uk-text-lead uk-margin-small-top">{{ product.header.subtitle }}</p>{% endif %}
+    <div class="ws-product__details">{{ product.content|raw }}</div>
+    <div class="ws-product__links uk-margin-medium-top">
+      {% for store in product.header.stores ?? [] %}
+        <a class="uk-button uk-button-primary uk-margin-small-right uk-margin-small-bottom" href="{{ store.url }}" target="_blank" rel="noopener">
+          {% if store.icon %}<span uk-icon="icon: {{ store.icon }}"></span> {% endif %}{{ store.title }}
+        </a>
+      {% endfor %}
+      {% if product.header.support %}
+        <a class="uk-button uk-button-default uk-margin-small-bottom" href="{{ product.header.support starts with '/' ? base_url }}{{ product.header.support }}">
+          <span uk-icon="icon: lifesaver"></span> {{ 'THEME_WINGSPREAD.PRODUCT_SUPPORT'|t }}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</div>

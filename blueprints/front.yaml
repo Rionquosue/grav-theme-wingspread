@@ -1,0 +1,28 @@
+title: Front
+'@extends':
+    type: default
+    context: blueprints://pages
+
+form:
+  fields:
+    tabs:
+      fields:
+        links:
+          type: tab
+          title: Links
+          fields:
+            header.links:
+              name: links
+              type: list
+              label: Links
+              fields:
+                .title:
+                  type: text
+                  label: Title
+                .url:
+                  type: text
+                  label: URL
+                .icon:
+                  type: text
+                  label: Icon
+                  help: UIkit icon name, see https://getuikit.com/docs/icon

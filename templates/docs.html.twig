@@ -1,0 +1,67 @@
+{% extends 'partials/base.html.twig' %}
+{# Documentation preset ported from the Learn2 theme: the tree is built from this page's folder and subfolders. #}
+{% import _self as docs %}
+
+{% macro tree(parent, level) %}
+  {% import _self as docs %}
+  {% for p in parent.children.visible %}
+    <li class="{{ p.active ? 'uk-active' }}">
+      <a href="{{ p.url }}">{% if level == 0 %}{{ loop.index }}. {% endif %}{{ p.menu }}</a>
+      {% if p.children.visible|length > 0 and (p.active or p.activeChild) %}
+        <ul class="uk-nav-sub">{{ docs.tree(p, level + 1) }}</ul>
+      {% endif %}
+    </li>
+  {% endfor %}
+{% endmacro %}
+
+{% set docs_home = docs_root(page) %}
+{% set sequence = docs_sequence(docs_home) %}
+{% set position = null %}
+{% for p in sequence %}
+  {% if p.route == page.route %}{% set position = loop.index0 %}{% endif %}
+{% endfor %}
+{% set previous = position is not null and position > 0 ? sequence[position - 1] : null %}
+{% set next = position is not null and position < sequence|length - 1 ? sequence[position + 1] : null %}
+
+{% block content %}
+  <section class="uk-section ws-docs">
+    <div class="uk-container">
+      <div class="uk-grid-large" uk-grid>
+        <aside class="uk-width-1-4@m">
+          <button class="uk-button uk-button-default uk-width-1-1 uk-hidden@m" type="button" uk-toggle="target: #ws-docs-nav; cls: uk-visible@m" aria-controls="ws-docs-nav">
+            <span uk-icon="icon: list"></span> {{ 'THEME_WINGSPREAD.DOCS_CONTENTS'|t }}
+          </button>
+          <nav id="ws-docs-nav" class="ws-docs__nav uk-visible@m">
+            <a class="ws-docs__home{{ docs_home.active ? ' uk-active' }}" href="{{ docs_home.url }}">{{ docs_home.menu }}</a>
+            <ul class="uk-nav uk-nav-default">
+              {{ docs.tree(docs_home, 0) }}
+            </ul>
+          </nav>
+        </aside>
+        <div class="uk-width-3-4@m">
+          <ul class="uk-breadcrumb">
+            {% for p in docs_trail(page) %}
+              <li>{% if loop.last %}<span>{{ p.menu }}</span>{% else %}<a href="{{ p.url }}">{{ p.menu }}</a>{% endif %}</li>
+            {% endfor %}
+          </ul>
+
+          {% block docs_body %}
+            <article class="uk-article">
+              <h1 class="uk-article-title">{{ page.title }}</h1>
+              {{ page.content|raw }}
+            </article>
+          {% endblock %}
+
+          <ul class="uk-pagination uk-margin-large-top">
+            {% if previous %}
+              <li><a href="{{ previous.url }}"><span class="uk-margin-small-right" uk-pagination-previous></span> {{ previous.menu }}</a></li>
+            {% endif %}
+            {% if next %}
+              <li class="uk-margin-auto-left"><a href="{{ next.url }}">{{ next.menu }} <span class="uk-margin-small-left" uk-pagination-next></span></a></li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'partials/base.html.twig' %}
+
+{% set categories = categories ?? page.children.visible %}
+
+{% block stylesheets %}
+  {{ parent() }}
+  {% do assets.addCss('theme://css/photoswipe.css', {priority: 105}) %}
+  {% do assets.addCss('theme://css/photoswipe-dynamic-caption-plugin.css', {priority: 104}) %}
+{% endblock %}
+
+{% block content %}
+  <section class="uk-section">
+    <div class="uk-container">
+      <h1>{{ page.title }}</h1>
+      {{ page.content|raw }}
+      <div class="ws-gallery-filter" uk-filter="target: .ws-gallery">
+        {% if categories|length > 1 %}
+          <ul class="uk-subnav uk-subnav-pill">
+            <li class="uk-active" uk-filter-control><a href>{{ 'THEME_WINGSPREAD.GALLERY_ALL'|t }}</a></li>
+            {% for category in categories %}
+              <li uk-filter-control="[data-category='{{ category.slug }}']"><a href>{{ category.title }}</a></li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+        {% include 'partials/gallery-items.html.twig' %}
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block javascripts %}
+  {{ parent() }}
+  {% do assets.addJsModule('theme://js/gallery.js') %}
+{% endblock %}

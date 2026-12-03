@@ -1,0 +1,19 @@
+enabled: true
+default_lang: en
+contact_email: ''           # address used by the footer's Contact Me link
+terms_route: '/terms'       # page linked as Terms & Conditions in the footer
+licence_route: '/licence'   # page linked as Licence in the footer
+
+cardview:
+  columns:
+    small: 1
+    medium: 2
+    large: 3
+    xlarge: 3
+
+streams:
+  schemes:
+    theme:
+      type: ReadOnlyStream
+      paths:
+        - user/themes/wingspread

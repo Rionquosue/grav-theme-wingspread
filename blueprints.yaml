@@ -1,6 +1,8 @@
-name: Cardstack
+name: Wingspread
+slug: wingspread
+type: theme
 version: 1.1.3
-description: "Cardstack is a single page application theme for **Grav** CMS powered with Backbonejs and UI Kit"
+description: "Wingspread is a portfolio, gallery, product and documentation theme for **Grav** CMS built with UIkit and PhotoSwipe"
 icon: list-alt
 author:
   name: Daniel James
@@ -8,13 +10,12 @@ author:
   url: http://chiefqualakon.net
 homepage: https://github.com/khanduras/grav-theme-cardstack
 demo: http://demos.chiefqualakon.net/cardstack
-keywords: theme, backbone, uikit, jquery, cardstack, cards
+keywords: theme, uikit, photoswipe, portfolio, gallery, products, documentation
 bugs: https://github.com/khanduras/grav-theme-cardstack/issues
 license: MIT
 
 dependencies:
   - { name: grav, version: '>=2.2.36' }
-  - { name: taxonomylist, version: '>=1.4.3' }
 
 form:
   validation: loose
@@ -26,14 +27,24 @@ form:
       default: 'en'
       validate:
         type: text
-    continueLinkIcon:
+    contact_email:
+      type: email
+      size: medium
+      label: 'Contact Email'
+      help: 'Address used by the Contact Me link in the footer'
+    terms_route:
       type: text
-      size: small
-      label: 'Continue Link Icon'
-      help: 'UIkit icon name, see https://getuikit.com/docs/icon'
+      size: medium
+      label: 'Terms & Conditions Route'
+      default: '/terms'
+    licence_route:
+      type: text
+      size: medium
+      label: 'Licence Route'
+      default: '/licence'
     link_section:
       type: section
-      title: Cardview Columns
+      title: Product Tile Columns
       underline: true
     cardview.columns.small:
       type: text

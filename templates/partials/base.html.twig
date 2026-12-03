@@ -1,269 +1,59 @@
-{% import _self as nav %}
-{% macro menu_link(button, base_url) %}
-    <a class="{{ button.anchor_class }}" href="{{ button.url starts with '/' ? base_url }}{{ button.url }}"{% if button.back_color or button.fore_color %} style="{% if button.back_color %}background: {{ button.back_color }};{% endif %}{% if button.fore_color %}color: {{ button.fore_color }};{% endif %}"{% endif %}>
-        <div>
-            {% if button.icon %}<span uk-icon="icon: {{ button.icon }}"></span> {% endif %}{{ button.title }}
-            {% if button.subtitle %}<div class="uk-navbar-subtitle">{{ button.subtitle }}</div>{% endif %}
-        </div>
-    </a>
-{% endmacro %}
 {% set theme_config = theme %}
-{% set taxlist = taxonomylist.get() %}
-{% set categories = taxlist['category'] ?? [] %}
-{% set navbar_menus = (page.find('/menus/navbar').header.items ?? [])|filter(button => button.url) %}
+{% set nav_pages = pages.children.visible %}
 <!DOCTYPE html>
 <html lang="{{ grav.language.getActive ?: theme_config.default_lang }}">
   <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>{{ site.title }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if page.title and not page.home %}{{ page.title }} | {% endif %}{{ site.title }}</title>
 
     {% block stylesheets %}
         {% do assets.addCss('theme://css/uikit.min.css', {priority: 110}) %}
         {% do assets.addCss('theme://css/base.style.css', {priority: 100}) %}
-        {% do assets.addCss('theme://css/card.style.css', {priority: 99}) %}
     {% endblock %}
     {{ assets.css()|raw }}
-
-    <script>
-    'use strict';
-    const app = {};
-    app.site_title = {{ site.title|json_encode|raw }};
-    app.base_url = {{ base_url|json_encode|raw }};
-    app.admin_dash_url = {{ (base_url ~ config.plugins.admin.route)|json_encode|raw }};
-    </script>
-
   </head>
-<body>
+<body class="{% block body_classes %}{% endblock %}">
   <div class="wrapper">
-    <header class="cs-header" uk-sticky>
-      <nav class="uk-navbar-container sticky_navbar">
+    <header class="ws-header" uk-sticky>
+      <nav class="uk-navbar-container">
         <div class="uk-container" uk-navbar>
-        <div class="uk-navbar-left">
-          {% include 'partials/logo.html.twig' %}
-          <ul class="uk-navbar-nav uk-visible@m">
-            {% if categories %}
-              <li>
-                <a href="#" role="button"><span uk-icon="icon: list"></span> {{ 'NAVBAR_CATEGORY_LABEL'|t }} <span uk-drop-parent-icon></span></a>
-                <div class="uk-navbar-dropdown">
-                  <ul class="uk-nav uk-navbar-dropdown-nav">
-                    {% for tax, value in categories %}
-                      <li><a href="{{ base_url }}/#{{ tax|lower|replace({' ': '_'}) }}">{{ tax|titleize }}</a></li>
-                    {% endfor %}
-                  </ul>
-                </div>
-              </li>
-            {% endif %}
-            {% for button in navbar_menus %}
-              <li class="{{ button.li_class }}">{{ nav.menu_link(button, base_url) }}</li>
-            {% endfor %}
-          </ul>
-        </div>
-        <div class="uk-navbar-right">
-          <div class="uk-navbar-item uk-visible@m">
-            <form class="search-form uk-search uk-search-default" hidden>
-              <span uk-search-icon></span>
-              <input class="uk-search-input" type="search" placeholder="{{ 'NAVBAR_SEARCH_PLACEHOLDER'|t }}" aria-label="{{ 'NAVBAR_SEARCH_PLACEHOLDER'|t }}" data-search-input>
-            </form>
+          <div class="uk-navbar-left">
+            {% include 'partials/logo.html.twig' %}
           </div>
-          <div class="navbar-controls uk-navbar-item uk-visible@m"></div>
-          <a class="uk-navbar-toggle cs-burger uk-hidden@m" href="#cs-mobile-nav" uk-toggle="target: #cs-mobile-nav; animation: uk-animation-slide-top-small" aria-label="Menu" aria-controls="cs-mobile-nav">
-            <span uk-navbar-toggle-icon></span>
-          </a>
-        </div>
+          <div class="uk-navbar-right">
+            <ul class="uk-navbar-nav uk-visible@m">
+              {% for p in nav_pages %}
+                <li class="{{ p.active or p.activeChild ? 'uk-active' }}"><a href="{{ p.url }}">{{ p.menu }}</a></li>
+              {% endfor %}
+            </ul>
+            <a class="uk-navbar-toggle ws-burger uk-hidden@m" href="#ws-mobile-nav" uk-toggle="target: #ws-mobile-nav; animation: uk-animation-slide-top-small" aria-label="{{ 'THEME_WINGSPREAD.MENU'|t }}" aria-controls="ws-mobile-nav">
+              <span uk-navbar-toggle-icon></span>
+            </a>
+          </div>
         </div>
       </nav>
-      <div id="cs-mobile-nav" class="cs-mobile-nav uk-hidden@m" hidden>
+      <div id="ws-mobile-nav" class="ws-mobile-nav uk-hidden@m" hidden>
         <ul class="uk-nav uk-nav-default">
-          {% if categories %}
-            <li class="uk-nav-header">{{ 'NAVBAR_CATEGORY_LABEL'|t }}</li>
-            {% for tax, value in categories %}
-              <li><a href="{{ base_url }}/#{{ tax|lower|replace({' ': '_'}) }}">{{ tax|titleize }}</a></li>
-            {% endfor %}
-            <li class="uk-nav-divider"></li>
-          {% endif %}
-          {% for button in navbar_menus %}
-            <li class="{{ button.li_class }}">{{ nav.menu_link(button, base_url) }}</li>
+          {% for p in nav_pages %}
+            <li class="{{ p.active or p.activeChild ? 'uk-active' }}"><a href="{{ p.url }}">{{ p.menu }}</a></li>
           {% endfor %}
         </ul>
-        <form class="search-form-mobile uk-search uk-search-default uk-width-1-1">
-          <span uk-search-icon></span>
-          <input class="uk-search-input" type="search" placeholder="{{ 'NAVBAR_SEARCH_PLACEHOLDER'|t }}" aria-label="{{ 'NAVBAR_SEARCH_PLACEHOLDER'|t }}" data-search-input>
-        </form>
       </div>
     </header>
-    <div class="uk-container">
-      <section id="card_app">
-        <div class="filter-navbar"></div>
-        <div class="loading uk-text-center uk-margin">
-          <span uk-spinner></span> Loading...
-        </div>
-        <div id="card_page"></div>
-        <div id="card_view" class="uk-grid-small uk-child-width-1-1 uk-child-width-1-{{ theme_config.cardview.columns.small }}@s uk-child-width-1-{{ theme_config.cardview.columns.medium }}@m uk-child-width-1-{{ theme_config.cardview.columns.large }}@l uk-child-width-1-{{ theme_config.cardview.columns.xlarge }}@xl" uk-grid="masonry: true"></div>
-        <div class="uk-margin-large"></div>
-      </section>
-    </div>
+
+    <main class="ws-main">
+      {% block content %}{% endblock %}
+    </main>
+
+    {% include 'partials/footer.html.twig' %}
   </div>
 
-  <!-- ========= -->
-  <!-- Templates -->
-  <!-- ========= -->
-  <script type="text/template" id="card-template">
-  <div>
-    <article class="card">
-      <header class="card__thumb">
-        <a href="<%- link %>"><img src="<%- image %>" alt=""></a>
-      </header>
-      <div class="card__date">
-        <span class="card__date__day"><%- published_number %></span>
-        <span class="card__date__month"><%- published_month %></span>
-      </div>
-      <div class="card__body">
-        <div class="card__category"><a href="{{ base_url }}/#category/<%- category_clean %>"><%- category %></a></div>
-        <div class="card__title"><%= card_title %></div>
-        <div class="card__subtitle"><%- subtitle %></div>
-        <div class="card__description"><%= summary %></div>
-      </div>
-      <div class="card__footer">
-        <div class="card__keywords"><%= tags %></div>
-        <span><span uk-icon="icon: clock; ratio: 0.7"></span> <%- lastmodified %></span>
-        <%= author_compiled %>
-      </div>
-    </article>
-  </div>
-  </script>
-
-  <script type="text/template" id="controls-template">
-    <div class="filter-buttons uk-button-group">
-      <button class="search-button uk-button uk-button-default uk-button-small" type="button" uk-tooltip="pos: bottom" title="Search" aria-label="Search"><span uk-icon="icon: search"></span></button>
-      <button class="dash-button uk-button uk-button-default uk-button-small" type="button" uk-tooltip="pos: bottom" title="Dashboard" aria-label="Dashboard"><span uk-icon="icon: cog"></span></button>
-    </div>
-  </script>
-
-  <script type="text/template" id="filter-navbar-template">
-    <nav id="items" class="uk-navbar-container hidden" uk-navbar uk-sticky="offset: 52">
-      <div class="uk-navbar-left">
-        <span class="uk-navbar-item">Sort:</span>
-        <ul class="uk-navbar-nav">
-          <li><a id="modified-desc">Modified <span uk-icon="icon: arrow-down"></span></a></li>
-          <li><a id="modified-asc">Modified <span uk-icon="icon: arrow-up"></span></a></li>
-          <li><a id="published-desc">Published <span uk-icon="icon: arrow-down"></span></a></li>
-          <li><a id="published-asc">Published <span uk-icon="icon: arrow-up"></span></a></li>
-        </ul>
-      </div>
-    </nav>
-  </script>
-
-  {% block js_libraries %}
-      {% do assets.addJs('theme://js/libs/jquery.min.js', {priority: 120}) %}
-      {% do assets.addJs('theme://js/libs/underscore-min.js', {priority: 119}) %}
-      {% do assets.addJs('theme://js/libs/backbone-min.js', {priority: 118}) %}
+  {% block javascripts %}
       {% do assets.addJs('theme://js/libs/uikit.min.js', {priority: 117}) %}
       {% do assets.addJs('theme://js/libs/uikit-icons.min.js', {priority: 116}) %}
   {% endblock %}
-
-  {% do assets.addJs('theme://js/models/Card.js', {priority: 100}) %}
-  {% do assets.addJs('theme://js/scripts/ApplicationRouter.js', {priority: 99}) %}
-  {% do assets.addJs('theme://js/views/CardView.js', {priority: 98}) %}
-  {% do assets.addJs('theme://js/views/AppView.js', {priority: 97}) %}
-  {% do assets.addJs('theme://js/views/PageView.js', {priority: 96}) %}
-  {% do assets.addJs('theme://js/views/AuthorView.js', {priority: 95}) %}
-  {% do assets.addJs('theme://js/views/FilterView.js', {priority: 94}) %}
   {{ assets.js()|raw }}
-
-  {% set cardstack = page.collection('cards')|filter(card => card.header.publish_date) %}
-  <script>
-    app.renderTemplate = (name, el, json) => {
-      const url = app.base_url + name.replace(/_/g, '-') + '.htm';
-      $.ajax(url).done((data) => {
-        $(el).html(_.template(data)(json));
-      });
-    };
-
-    app.refreshGrid = () => {
-      UIkit.update(document.getElementById('card_view'));
-    };
-
-    //--------------
-    // Collections
-    //--------------
-    app.CardList = Backbone.Collection.extend({
-      model: app.Card,
-      sortByField(field, direction) {
-        let sorted = _.sortBy(this.models, (model) => model.get(field));
-        if (direction === 'descending') {
-          sorted = sorted.reverse();
-        }
-        this.models = sorted;
-      }
-    });
-
-    //--------------
-    // Cards
-    //--------------
-    app.cardList = new app.CardList([
-      {% for card in cardstack %}
-        new app.Card({ jurl: {{ card.url|json_encode|raw }} }){{ not loop.last ? ',' }}
-      {% endfor %}
-    ]);
-
-    //--------------
-    // Initializers
-    //--------------
-    app.eventAggregator = _.extend(app, Backbone.Events);
-
-    app.appView = new app.AppView();
-    app.filterView = new app.FilterView();
-    app.filterView.render();
-
-    app.toggleSearch = () => {
-      $('.search-form').prop('hidden', (i, hidden) => !hidden);
-      $('[data-search-input]:visible').first().trigger('focus');
-    };
-
-    app.closeMobileNav = () => {
-      if (!$('#cs-mobile-nav').prop('hidden')) {
-        UIkit.toggle('.cs-burger').toggle();
-      }
-    };
-
-    $(() => {
-      // Start routing once every card's data has loaded.
-      $.when(...app.cardList.map((card) => card.loaded)).always(() => {
-        app.router = new app.Router();
-        Backbone.history.start();
-      });
-
-      app.eventAggregator.on('domchange:title', (title) => {
-        document.title = title;
-      });
-
-      document.addEventListener('keydown', (event) => {
-        if (event.altKey && !event.ctrlKey && event.code === 'KeyS') {
-          event.preventDefault();
-          app.toggleSearch();
-        } else if (event.altKey && event.ctrlKey && event.code === 'KeyD') {
-          event.preventDefault();
-          window.open(app.admin_dash_url, '_blank')?.focus();
-        }
-      });
-
-      $('#cs-mobile-nav').on('click', 'a[href]', app.closeMobileNav);
-
-      $('[data-search-input]').on('click', function () {
-        $(this).trigger('select');
-      });
-
-      $('.search-form, .search-form-mobile').on('submit', (event) => {
-        event.preventDefault();
-      });
-
-      $('[data-search-input]').on('input', function () {
-        const value = $(this).val();
-        app.router.navigate(value === '' ? '/' : '/search/' + value, { trigger: true, replace: false });
-      });
-    });
-  </script>
-
+  {% block bottom %}{% endblock %}
 </body>
 </html>
