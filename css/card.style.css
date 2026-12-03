@@ -13,12 +13,12 @@
   position: relative;
   display: block;
   background: #fff;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
-  -webkit-transition: box-shadow 0.3s;
-          transition: box-shadow 0.3s;
+  box-shadow: 0 2px 20px var(--ws-shadow);
+  transition: box-shadow 0.35s var(--ws-ease), transform 0.35s var(--ws-ease);
 }
 .card:hover {
-  box-shadow: 0 0 50px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 12px 40px rgba(46, 26, 106, 0.25);
+  transform: translateY(-2px);
 }
 .card,
 .card:hover {
@@ -30,16 +30,14 @@
 .card__thumb {
   height: 235px;
   overflow: hidden;
-  background-color: #000;
-  -webkit-transition: height 0.3s;
-          transition: height 0.3s;
+  background-color: var(--ws-night);
+  transition: height 0.35s var(--ws-ease);
 }
 .card__thumb img {
   width: 100%;
   display: block;
   opacity: 1;
-  -webkit-transition: opacity 0.3s, -webkit-transform 0.3s;
-          transition: opacity 0.3s, transform 0.3s;
+  transition: opacity 0.35s var(--ws-ease), transform 0.35s var(--ws-ease);
   -webkit-transform: scale(1);
       -ms-transform: scale(1);
           transform: scale(1);
@@ -58,8 +56,7 @@ opacity: 0.6;
   position: relative;
   padding: 20px;
   height: 185px;
-  -webkit-transition: height 0.3s;
-          transition: height 0.3s;
+  transition: height 0.35s var(--ws-ease);
 }
 .card:hover .card__body {
   height: 330px;
@@ -70,7 +67,7 @@ opacity: 0.6;
   padding: 0 0 10px 0;
   margin: 0;
   font-size: 22px;
-  color: #000;
+  color: var(--ws-night);
   font-weight: bold;
 }
 .card:hover .card__title {
@@ -81,7 +78,7 @@ opacity: 0.6;
 .card__subtitle {
   margin: 0;
   padding: 0 0 10px 0;
-  color: #08c;
+  color: var(--ws-coral-deep);
   font-size: 19px;
 }
 .card:hover .card__subtitle {
@@ -96,12 +93,11 @@ opacity: 0.6;
   bottom: 20px;
   margin: 0;
   padding: 0;
-  color: #666c74;
+  color: var(--ws-text);
   font-size: 14px;
   line-height: 27px;
   opacity: 0;
-  -webkit-transition: opacity 0.2s, -webkit-transform 0.2s;
-          transition: opacity 0.2s, transform 0.2s;
+  transition: opacity 0.3s var(--ws-ease), transform 0.3s var(--ws-ease);
   -webkit-transition-delay: 0s;
           transition-delay: 0s;
   -webkit-transform: translateY(25px);
@@ -140,20 +136,20 @@ opacity: 0.6;
 @-webkit-keyframes subtitleBlur {
   0% {
     opacity: 0.6;
-    text-shadow: 0px 5px 5px rgba(0, 136, 204, 0.6);
+    text-shadow: 0px 5px 5px rgba(194, 48, 74, 0.6);
   }
   100% {
     opacity: 1;
-    text-shadow: 0px 5px 5px rgba(0, 136, 204, 0);
+    text-shadow: 0px 5px 5px rgba(194, 48, 74, 0);
   }
 }
 @keyframes subtitleBlur {
   0% {
     opacity: 0.6;
-    text-shadow: 0px 5px 5px rgba(0, 136, 204, 0.6);
+    text-shadow: 0px 5px 5px rgba(194, 48, 74, 0.6);
   }
   100% {
     opacity: 1;
-    text-shadow: 0px 5px 5px rgba(0, 136, 204, 0);
+    text-shadow: 0px 5px 5px rgba(194, 48, 74, 0);
   }
 }

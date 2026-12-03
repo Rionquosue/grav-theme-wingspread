@@ -1,16 +1,40 @@
+/* Eclipse palette */
+:root {
+  --ws-night: #0A0A1A;
+  --ws-indigo: #2E1A6A;
+  --ws-plum: #3A1A5A;
+  --ws-coral: #FF3D5A;
+  --ws-coral-deep: #C2304A;      /* coral darkened for text on light backgrounds */
+  --ws-amber: #FFB347;
+  --ws-cream: #FFF3C2;
+  --ws-cream-muted: #C0B2A8;     /* cream at 70% over indigo */
+  --ws-paper: #FFFAE4;           /* page background */
+  --ws-text: #54545F;
+  --ws-shadow: rgba(46, 26, 106, 0.12);
+  --ws-gradient: linear-gradient(90deg, #0A0A1A 0%, #2E1A6A 20%, #FF3D5A 40%, #FFB347 60%, #FFF3C2 80%, #3A1A5A 100%);
+  --ws-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ws-duration: 0.25s;
+}
+
 html, body {
   height: 100%;
 }
 
+html {
+  color: var(--ws-text);
+  background: var(--ws-paper);
+  scrollbar-color: rgba(58, 26, 90, 0.45) var(--ws-paper);
+}
+
 body {
-  background: #d8e0e5;
+  background: var(--ws-paper);
 }
 
 .wrapper {
   display: flex;
   flex-direction: column;
   min-height: 100%;
-  background: #d8e0e5;
+  background: var(--ws-paper);
 }
 
 .ws-main {
@@ -86,8 +110,8 @@ samp {
   font-family: "Inconsolata", monospace; }
 
 code {
-  background: #f9f2f4;
-  color: #9c1d3d;
+  background: var(--ws-cream);
+  color: var(--ws-coral-deep);
   padding: .2rem .4rem;
   border-radius: 3px; }
 
@@ -100,7 +124,7 @@ pre {
   line-height: 1.15;
   font-size: 1rem; }
   pre code {
-    color: #237794;
+    color: var(--ws-indigo);
     background: inherit;
     font-size: 1rem; }
 
@@ -112,8 +136,8 @@ textarea, input[type="email"], input[type="number"], input[type="password"], inp
   textarea:hover, input[type="email"]:hover, input[type="number"]:hover, input[type="password"]:hover, input[type="search"]:hover, input[type="tel"]:hover, input[type="text"]:hover, input[type="url"]:hover, input[type="color"]:hover, input[type="date"]:hover, input[type="datetime"]:hover, input[type="datetime-local"]:hover, input[type="month"]:hover, input[type="time"]:hover, input[type="week"]:hover, select[multiple=multiple]:hover {
     border-color: #c4c4c4; }
   textarea:focus, input[type="email"]:focus, input[type="number"]:focus, input[type="password"]:focus, input[type="search"]:focus, input[type="tel"]:focus, input[type="text"]:focus, input[type="url"]:focus, input[type="color"]:focus, input[type="date"]:focus, input[type="datetime"]:focus, input[type="datetime-local"]:focus, input[type="month"]:focus, input[type="time"]:focus, input[type="week"]:focus, select[multiple=multiple]:focus {
-    border-color: #1BB3E9;
-    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06), 0 0 5px rgba(21, 163, 214, 0.7); }
+    border-color: var(--ws-indigo);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06), 0 0 5px rgba(255, 61, 90, 0.5); }
 
 .form-field .required {
   color: #F3443F;
@@ -133,24 +157,95 @@ form input {
 
 /* Navigation bar */
 .ws-header {
-  background: #f8f8f8;
+  position: relative;
+  background: linear-gradient(180deg, var(--ws-night), var(--ws-indigo));
+}
+
+.ws-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--ws-gradient);
+}
+
+.ws-header .uk-navbar-container:not(.uk-navbar-transparent) {
+  background: transparent;
+}
+
+.ws-header .uk-logo,
+.ws-header .uk-logo:hover {
+  color: var(--ws-cream);
 }
 
 .ws-logo {
   font-weight: bold;
 }
 
+.ws-header .uk-navbar-nav > li > a,
+.ws-header .uk-navbar-toggle {
+  color: var(--ws-cream-muted);
+}
+
+.ws-header .uk-navbar-nav > li > a:hover,
+.ws-header .uk-navbar-nav > li.uk-active > a,
+.ws-header .uk-navbar-toggle:hover {
+  color: var(--ws-cream);
+}
+
+.ws-header .uk-navbar-nav > li > a::after {
+  content: '';
+  position: absolute;
+  left: 15px;
+  right: 15px;
+  bottom: 28px;
+  height: 2px;
+  background: var(--ws-coral);
+  transform: scaleX(0);
+  transition: transform var(--ws-duration) var(--ws-ease);
+}
+
+.ws-header .uk-navbar-nav > li > a {
+  position: relative;
+}
+
+.ws-header .uk-navbar-nav > li > a:hover::after,
+.ws-header .uk-navbar-nav > li.uk-active > a::after {
+  transform: scaleX(1);
+}
+
 .ws-mobile-nav {
-  padding: 10px 15px 15px;
-  background: #f8f8f8;
-  border-top: 1px solid #e5e5e5;
+  padding: 10px 15px 18px;
+  background: var(--ws-indigo);
+}
+
+.ws-mobile-nav .uk-nav-default > li > a {
+  color: var(--ws-cream-muted);
+}
+
+.ws-mobile-nav .uk-nav-default > li > a:hover,
+.ws-mobile-nav .uk-nav-default > li.uk-active > a {
+  color: var(--ws-cream);
 }
 
 /* Footer */
 .ws-footer {
   padding: 20px 0;
-  background: #f8f8f8;
-  border-top: 1px solid #e5e5e5;
+  background: var(--ws-indigo);
+}
+
+.ws-footer .uk-subnav > * > a {
+  color: var(--ws-cream-muted);
+}
+
+.ws-footer .uk-subnav > * > a:hover {
+  color: var(--ws-cream);
+}
+
+.ws-footer .uk-subnav-divider > :nth-child(n+2):not(.uk-first-column)::before {
+  border-left-color: rgba(255, 243, 194, 0.3);
 }
 
 /* Front page links */
@@ -162,13 +257,15 @@ form input {
 .ws-link {
   display: block;
   padding: 15px 5px;
-  color: #333;
+  color: var(--ws-indigo);
   text-decoration: none;
+  transition: color var(--ws-duration) var(--ws-ease), transform var(--ws-duration) var(--ws-ease);
 }
 
 .ws-link:hover {
-  color: #08c;
+  color: var(--ws-coral-deep);
   text-decoration: none;
+  transform: translateY(-3px);
 }
 
 .ws-link__title {
@@ -183,7 +280,7 @@ form input {
   display: block;
   aspect-ratio: 1;
   overflow: hidden;
-  background: #000;
+  background: var(--ws-night);
 }
 
 .ws-gallery__item img,
@@ -191,7 +288,7 @@ form input {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: opacity 0.3s, transform 0.3s;
+  transition: opacity 0.35s var(--ws-ease), transform 0.35s var(--ws-ease);
 }
 
 .ws-gallery__item:hover img,
@@ -224,7 +321,7 @@ form input {
 
 /* Products */
 .ws-product__carousel {
-  background: #fff;
+  background: transparent;
 }
 
 .ws-product__media {
@@ -241,7 +338,20 @@ form input {
 
 .ws-product__zoom img {
   transform-origin: 0 0;
-  transition: transform 0.1s;
+  transition: transform var(--ws-duration) var(--ws-ease);
+}
+
+.ws-product__zoom--active {
+  cursor: grab;
+  touch-action: none;
+}
+
+.ws-product__zoom--dragging {
+  cursor: grabbing;
+}
+
+.ws-product__zoom--dragging img {
+  transition: transform 0.08s linear;
 }
 
 .ws-product__thumbs {
@@ -255,7 +365,33 @@ form input {
   display: block;
   width: 64px;
   height: 64px;
-  background: #000;
+  background: var(--ws-night);
+}
+
+.ws-product__thumbs > * > ::after {
+  background-color: rgba(255, 250, 228, 0.45);
+  transition: opacity var(--ws-duration) var(--ws-ease);
+}
+
+.ws-product__thumbs > .uk-active > ::after,
+.ws-product__thumbs > * > :hover::after {
+  opacity: 0;
+}
+
+.ws-product__thumbs > * > ::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background: var(--ws-coral);
+  transform: scaleX(0);
+  transition: transform var(--ws-duration) var(--ws-ease);
+}
+
+.ws-product__thumbs > .uk-active > ::before {
+  transform: scaleX(1);
 }
 
 .ws-product__thumb img,
@@ -326,7 +462,7 @@ form input {
   display: block;
   margin-bottom: 10px;
   font-weight: bold;
-  color: #333;
+  color: var(--ws-night);
 }
 
 .ws-chapter {
@@ -336,10 +472,157 @@ form input {
 
 .ws-chapter h1 {
   font-size: 4rem;
-  border-bottom: 4px solid #e5e5e5;
+  border-bottom: 4px solid;
+  border-image: var(--ws-gradient) 1;
 }
 
 .ws-chapter p {
   font-size: 1.2rem;
 }
 
+/* Eclipse palette applied to UIkit components */
+h1, h2, h3, h4, h5, h6,
+.uk-h1, .uk-h2, .uk-h3, .uk-h4, .uk-h5, .uk-h6,
+.uk-article-title, .uk-text-lead {
+  color: var(--ws-night);
+}
+
+a, .uk-link {
+  color: var(--ws-indigo);
+  transition: color var(--ws-duration) var(--ws-ease);
+}
+
+a:hover, .uk-link:hover {
+  color: var(--ws-coral-deep);
+}
+
+::selection {
+  background: var(--ws-amber);
+  color: var(--ws-night);
+}
+
+:focus-visible {
+  outline-color: var(--ws-coral-deep);
+}
+
+.uk-button {
+  transition: background-color var(--ws-duration) var(--ws-ease), color var(--ws-duration) var(--ws-ease), border-color var(--ws-duration) var(--ws-ease), box-shadow var(--ws-duration) var(--ws-ease);
+}
+
+.uk-button-primary {
+  background-color: var(--ws-coral);
+  color: var(--ws-night);
+}
+
+.uk-button-primary:hover,
+.uk-button-primary:focus {
+  background-color: var(--ws-amber);
+  color: var(--ws-night);
+  box-shadow: 0 4px 14px rgba(255, 61, 90, 0.25);
+}
+
+.uk-button-default {
+  border-color: var(--ws-indigo);
+  color: var(--ws-indigo);
+}
+
+.uk-button-default:hover,
+.uk-button-default:focus {
+  background-color: var(--ws-cream);
+  border-color: var(--ws-indigo);
+  color: var(--ws-indigo);
+}
+
+.uk-subnav-pill > * > a {
+  color: var(--ws-text);
+  border-radius: 999px;
+  transition: background-color var(--ws-duration) var(--ws-ease), color var(--ws-duration) var(--ws-ease);
+}
+
+.uk-subnav-pill > * > a:hover {
+  background-color: var(--ws-cream);
+  color: var(--ws-indigo);
+}
+
+.uk-subnav-pill > .uk-active > a {
+  background-color: var(--ws-indigo);
+  color: var(--ws-cream);
+}
+
+.uk-nav-default > li > a,
+.uk-nav-default .uk-nav-sub a {
+  color: var(--ws-text);
+}
+
+.uk-nav-default > li > a:hover,
+.uk-nav-default .uk-nav-sub a:hover {
+  color: var(--ws-coral-deep);
+}
+
+.uk-nav-default > li.uk-active > a,
+.uk-nav-default .uk-nav-sub li.uk-active > a {
+  color: var(--ws-indigo);
+  font-weight: 600;
+}
+
+.uk-breadcrumb > * > * {
+  color: var(--ws-text);
+}
+
+.uk-breadcrumb > :last-child > * {
+  color: var(--ws-night);
+}
+
+.uk-pagination > * > * {
+  color: var(--ws-indigo);
+}
+
+.uk-close {
+  color: var(--ws-indigo);
+  transition: color var(--ws-duration) var(--ws-ease), transform var(--ws-duration) var(--ws-ease);
+}
+
+.uk-close:hover {
+  color: var(--ws-coral-deep);
+  transform: rotate(90deg);
+}
+
+.uk-modal {
+  transition-duration: 0.35s;
+  transition-timing-function: var(--ws-ease);
+}
+
+.ws-product-modal .uk-modal-dialog,
+.ws-product-modal .uk-modal-close-full {
+  background: var(--ws-paper);
+}
+
+.uk-slidenav {
+  transition: color var(--ws-duration) var(--ws-ease), opacity var(--ws-duration) var(--ws-ease);
+}
+
+.uk-hidden-hover {
+  transition: opacity var(--ws-duration) var(--ws-ease);
+}
+
+.pswp {
+  --pswp-bg: var(--ws-night);
+  --pswp-icon-color: var(--ws-cream);
+  --pswp-icon-color-secondary: var(--ws-plum);
+  --pswp-icon-stroke-color: var(--ws-plum);
+}
+
+.pswp__dynamic-caption {
+  color: var(--ws-cream);
+}
+
+.pswp__dynamic-caption a {
+  color: var(--ws-amber);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

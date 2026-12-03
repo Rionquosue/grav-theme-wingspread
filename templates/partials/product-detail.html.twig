@@ -3,7 +3,7 @@
 <div class="ws-product uk-grid-large" uk-grid>
   <div class="ws-product__media-column uk-width-1-2@m">
     {% if media %}
-      <div class="ws-product__carousel" uk-slideshow="{{ modal ? 'ratio: false' : 'ratio: 4:3' }}; animation: slide">
+      <div class="ws-product__carousel" uk-slideshow="{{ modal ? 'ratio: false' : 'ratio: 4:3' }}; animation: slide; easing: cubic-bezier(0.22, 0.61, 0.36, 1)">
         <div class="uk-position-relative uk-visible-toggle" tabindex="-1">
           <div class="uk-slideshow-items">
             {% for m in media %}

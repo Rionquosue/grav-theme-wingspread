@@ -1,52 +1,82 @@
 // Mouse-wheel zoom on product carousel images, centred on the pointer.
+// While zoomed, dragging pans the image instead of changing slide.
 const MAX_SCALE = 5;
-const STEP = 1.2;
+const WHEEL_SPEED = 0.002;   // scale factor per pixel of wheel delta
+const LINE_HEIGHT = 33;      // pixels per line when the browser reports wheel deltas in lines
 
 const zoomState = new WeakMap();
 
-const apply = (img, { scale, x, y }) => {
+const clampOffset = (value, size, scale) => Math.min(0, Math.max(size * (1 - scale), value));
+
+const apply = (frame) => {
+  const { img, scale, x, y } = zoomState.get(frame);
   img.style.transform = scale === 1 ? '' : `translate(${x}px, ${y}px) scale(${scale})`;
-  img.closest('.ws-product__zoom').classList.toggle('ws-product__zoom--active', scale > 1);
+  frame.classList.toggle('ws-product__zoom--active', scale > 1);
 };
 
-const reset = (img) => {
-  zoomState.set(img, { scale: 1, x: 0, y: 0 });
-  apply(img, zoomState.get(img));
+const reset = (frame) => {
+  zoomState.set(frame, { img: frame.querySelector('img'), scale: 1, x: 0, y: 0 });
+  apply(frame);
 };
 
 for (const frame of document.querySelectorAll('.ws-product__zoom')) {
-  const img = frame.querySelector('img');
-  reset(img);
+  reset(frame);
+  frame.querySelector('img').draggable = false;
 
   frame.addEventListener('wheel', (event) => {
     event.preventDefault();
-    const state = zoomState.get(img);
-    const scale = Math.min(MAX_SCALE, Math.max(1, state.scale * (event.deltaY < 0 ? STEP : 1 / STEP)));
+    const state = zoomState.get(frame);
+    const delta = event.deltaY * (event.deltaMode === 1 ? LINE_HEIGHT : 1);
+    const scale = Math.min(MAX_SCALE, Math.max(1, state.scale * Math.exp(-delta * WHEEL_SPEED)));
     const rect = frame.getBoundingClientRect();
     const px = event.clientX - rect.left;
     const py = event.clientY - rect.top;
     // Keep the point under the pointer fixed, and keep the image covering the frame.
     const ratio = scale / state.scale;
-    const clamp = (value, size) => Math.min(0, Math.max(size * (1 - scale), value));
-    const next = {
+    Object.assign(state, {
       scale,
-      x: clamp(px - (px - state.x) * ratio, rect.width),
-      y: clamp(py - (py - state.y) * ratio, rect.height),
-    };
-    zoomState.set(img, next);
-    apply(img, next);
+      x: clampOffset(px - (px - state.x) * ratio, rect.width, scale),
+      y: clampOffset(py - (py - state.y) * ratio, rect.height, scale),
+    });
+    apply(frame);
   }, { passive: false });
+
+  let drag = null;
+  frame.addEventListener('pointerdown', (event) => {
+    const state = zoomState.get(frame);
+    if (state.scale === 1 || event.button !== 0) return;
+    event.stopPropagation();   // keep the slideshow from treating this as a swipe
+    event.preventDefault();
+    frame.setPointerCapture(event.pointerId);
+    drag = { id: event.pointerId, startX: event.clientX, startY: event.clientY, x: state.x, y: state.y };
+    frame.classList.add('ws-product__zoom--dragging');
+  });
+  frame.addEventListener('pointermove', (event) => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const state = zoomState.get(frame);
+    const rect = frame.getBoundingClientRect();
+    state.x = clampOffset(drag.x + event.clientX - drag.startX, rect.width, state.scale);
+    state.y = clampOffset(drag.y + event.clientY - drag.startY, rect.height, state.scale);
+    apply(frame);
+  });
+  const endDrag = (event) => {
+    if (!drag || event.pointerId !== drag.id) return;
+    drag = null;
+    frame.classList.remove('ws-product__zoom--dragging');
+  };
+  frame.addEventListener('pointerup', endDrag);
+  frame.addEventListener('pointercancel', endDrag);
 }
 
 // Zoom resets when a slide is left or the product modal closes.
 for (const carousel of document.querySelectorAll('.ws-product__carousel')) {
   UIkit.util.on(carousel, 'itemhidden', (event) => {
-    const img = event.target.querySelector?.('.ws-product__zoom img');
-    if (img) reset(img);
+    const frame = event.target.querySelector?.('.ws-product__zoom');
+    if (frame) reset(frame);
   });
 }
 for (const modal of document.querySelectorAll('.ws-product-modal')) {
   UIkit.util.on(modal, 'hidden', (event) => {
-    if (event.target === modal) modal.querySelectorAll('.ws-product__zoom img').forEach(reset);
+    if (event.target === modal) modal.querySelectorAll('.ws-product__zoom').forEach(reset);
   });
 }
