@@ -36,6 +36,7 @@ if (gallery) {
     gallery,
     children: '.ws-gallery__cell:not([data-filtered-out]) > a',
     pswpModule: () => import('./libs/photoswipe/photoswipe.esm.min.js'),
+    wheelToZoom: true,
   });
 
   // Video items have no thumbnail image; without this the plugin requests a poster from "undefined".

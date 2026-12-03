@@ -200,7 +200,8 @@ form input {
   transform: scale(1.05);
 }
 
-.ws-gallery__play {
+.ws-gallery__play,
+.ws-product__play {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -230,6 +231,89 @@ form input {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+.ws-product__zoom {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.ws-product__zoom img {
+  transform-origin: 0 0;
+  transition: transform 0.1s;
+}
+
+.ws-product__thumbs {
+  justify-content: safe center;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.ws-product__thumb {
+  position: relative;
+  display: block;
+  width: 64px;
+  height: 64px;
+  background: #000;
+}
+
+.ws-product__thumb img,
+.ws-product__thumb video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Product modal fills the viewport */
+.ws-product-modal .uk-modal-dialog {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.ws-product-modal .ws-product {
+  flex: 1;
+  min-height: 0;
+}
+
+.ws-product-modal .uk-slideshow-items {
+  height: 55vh;
+  height: 55dvh;
+}
+
+@media (min-width: 960px) {
+  .ws-product-modal .uk-modal-dialog {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .ws-product-modal .ws-product__media-column,
+  .ws-product-modal .ws-product__carousel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .ws-product-modal .ws-product__carousel {
+    flex: 1;
+  }
+
+  .ws-product-modal .ws-product__carousel > .uk-position-relative {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .ws-product-modal .uk-slideshow-items {
+    height: 100%;
+  }
+
+  .ws-product-modal .ws-product__info {
+    max-height: 100%;
+    overflow-y: auto;
+  }
 }
 
 /* Documentation */

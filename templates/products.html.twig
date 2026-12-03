@@ -37,12 +37,15 @@
     <div id="product-{{ product.slug }}" class="ws-product-modal uk-modal-full" uk-modal>
       <div class="uk-modal-dialog uk-modal-body">
         <button class="uk-modal-close-full uk-close-large" type="button" uk-close aria-label="{{ 'THEME_WINGSPREAD.CLOSE'|t }}"></button>
-        <div class="uk-container">
-          {% include 'partials/product-detail.html.twig' %}
-        </div>
+        {% include 'partials/product-detail.html.twig' with { modal: true } %}
       </div>
     </div>
   {% endfor %}
+{% endblock %}
+
+{% block javascripts %}
+  {{ parent() }}
+  {% do assets.addJsModule('theme://js/product.js') %}
 {% endblock %}
 
 {% block bottom %}

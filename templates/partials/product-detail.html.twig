@@ -1,9 +1,9 @@
-{# Carousel and details for one product. Expects `product`. #}
+{# Carousel and details for one product. Expects `product`; `modal` fills the screen. #}
 {% set media = product.media.all|filter(m => m.get('type') in ['image', 'video']) %}
 <div class="ws-product uk-grid-large" uk-grid>
-  <div class="uk-width-1-2@m">
+  <div class="ws-product__media-column uk-width-1-2@m">
     {% if media %}
-      <div class="ws-product__carousel" uk-slideshow="ratio: 4:3; animation: slide">
+      <div class="ws-product__carousel" uk-slideshow="{{ modal ? 'ratio: false' : 'ratio: 4:3' }}; animation: slide">
         <div class="uk-position-relative uk-visible-toggle" tabindex="-1">
           <div class="uk-slideshow-items">
             {% for m in media %}
@@ -11,7 +11,9 @@
                 {% if m.get('type') == 'video' %}
                   <video class="ws-product__media" src="{{ m.url }}" controls playsinline preload="metadata" uk-video="autoplay: false"></video>
                 {% else %}
-                  <img class="ws-product__media" src="{{ m.url }}" alt="{{ m.meta.get('alt') ?: product.title }}">
+                  <div class="ws-product__zoom">
+                    <img class="ws-product__media" src="{{ m.url }}" alt="{{ m.meta.get('alt') ?: product.title }}">
+                  </div>
                 {% endif %}
               </div>
             {% endfor %}
@@ -22,12 +24,25 @@
           {% endif %}
         </div>
         {% if media|length > 1 %}
-          <ul class="uk-slideshow-nav uk-dotnav uk-flex-center uk-margin"></ul>
+          <ul class="ws-product__thumbs uk-thumbnav uk-flex-nowrap uk-margin-small-top">
+            {% for m in media %}
+              <li uk-slideshow-item="{{ loop.index0 }}">
+                <a class="ws-product__thumb" href aria-label="{{ m.meta.get('alt') ?: product.title }}">
+                  {% if m.get('type') == 'video' %}
+                    <video src="{{ m.url }}#t=0.1" muted playsinline preload="metadata" aria-hidden="true"></video>
+                    <span class="ws-product__play" uk-icon="icon: play-circle; ratio: 1.2"></span>
+                  {% else %}
+                    <img src="{{ m.cropZoom(160, 160).url }}" alt="">
+                  {% endif %}
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
         {% endif %}
       </div>
     {% endif %}
   </div>
-  <div class="uk-width-1-2@m">
+  <div class="ws-product__info uk-width-1-2@m">
     <h2 class="uk-margin-remove-bottom">{{ product.title }}</h2>
     {% if product.header.subtitle %}<p class="uk-text-lead uk-margin-small-top">{{ product.header.subtitle }}</p>{% endif %}
     <div class="ws-product__details">{{ product.content|raw }}</div>

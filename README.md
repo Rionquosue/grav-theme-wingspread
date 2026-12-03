@@ -71,7 +71,7 @@ A plain article. Use it for the about page, terms and licence. Set `visible: fal
 
 ## `gallery` and `gallery_category`
 
-The gallery page has one child folder per category. Images and videos go in the category folders.
+The gallery page has one child folder per category. Images and videos go in the category folders. In the lightbox, the mouse wheel zooms images.
 
 ```
 03.gallery/gallery.md
@@ -93,7 +93,7 @@ The gallery page has one child folder per category. Images and videos go in the 
 
 ## `products` and `product`
 
-The products page shows its visible child `product` pages as tiles. Clicking a tile opens a full-screen modal over the grid with a carousel of the product's images and videos. Details sit on the right on desktop and below on mobile. The URL hash becomes `#product-<slug>`, so a link to `/products#product-<slug>` opens that product directly.
+The products page shows its visible child `product` pages as tiles. Clicking a tile opens a modal that fills the screen, with a carousel of the product's images and videos. Thumbnails under the carousel select an item; video thumbnails show a play button. The mouse wheel zooms an image towards the pointer. Details sit on the right on desktop and below on mobile. The URL hash becomes `#product-<slug>`, so a link to `/products#product-<slug>` opens that product directly.
 
 ``` yaml
 title: 'Red Shoes'

@@ -7,3 +7,8 @@
     </div>
   </section>
 {% endblock %}
+
+{% block javascripts %}
+  {{ parent() }}
+  {% do assets.addJsModule('theme://js/product.js') %}
+{% endblock %}
