@@ -13,6 +13,27 @@ Cardstack is a single page application page powered with [Grav CMS](https://getg
 
 [Demo](http://demos.chiefqualakon.net/cardstack/)
 
+# Requirements
+
+* Grav 2.2.36 or later (PHP 8.3+, tested on PHP 8.5)
+* [Taxonomy List](https://github.com/getgrav/grav-plugin-taxonomylist) plugin 1.4.3 or later
+
+Bundled libraries: UIkit 3.25.31, jQuery 4.1.0, Backbone 1.6.1, Underscore 1.13.8.
+
+# Customizing
+
+## Logo
+
+The top left of the navigation bar renders `templates/partials/logo.html.twig`, which shows the site title by default. Override it with your own markup by placing a `partials/logo.html.twig` in an inheriting theme.
+
+## Mobile menu
+
+Below UIkit's medium breakpoint (960px) the navigation bar collapses into a burger button. Tapping it expands the categories, menu items and search vertically under the bar.
+
+## Icons
+
+Icons use [UIkit icon names](https://getuikit.com/docs/icon), for the `Continue Link Icon` theme setting, a card's `override_link_icon`, and navbar menu item `icon` values. Font Awesome names from earlier versions (e.g. `exclamation-circle`) need to be replaced with UIkit names (e.g. `warning`).
+
 # Installation
 
 There are three ways to install Cardstack. The preferred method is using the Admin Panel as there are many options that can be changed with that interface. Optionally, you can use the [Grav Package Manager (GPM)](http://learn.getgrav.org/advanced/grav-gpm) and install using a CLI. Finally, you may choose to download the theme manually from Github and copy to your themes folder.

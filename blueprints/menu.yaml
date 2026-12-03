@@ -29,6 +29,7 @@ form:
                 .icon:
                   type: text
                   label: Icon
+                  help: UIkit icon name, see https://getuikit.com/docs/icon
                 .fore_color:
                   type: text
                   label: Text Colour

@@ -38,7 +38,7 @@ app.AppView = Backbone.View.extend({
     this.$('#card_page').html('');
     app.cardList.sortByField('lastmodified_ticks','descending');
     var KeywordsFiltered = app.cardList.filter(function(model) {
-        return _.any(model.attributes, function(val, attr) {
+        return _.some(model.attributes, function(val, attr) {
             if (attr == 'tags_clean') {
               return ~val.indexOf(app.Keyword.replace(/_/g, ' '));
             }
@@ -46,14 +46,14 @@ app.AppView = Backbone.View.extend({
     });
     _.each(KeywordsFiltered, this.addOne);
     app.eventAggregator.trigger('domchange:title', app.Keyword.replace(/_/g, ' ') + ' - ' + app.site_title);
-    app.cardgrid.init();
+    app.refreshGrid();
   },
   filterCategory: function(){
     this.$('#card_view').html(''); 
     this.$('#card_page').html('');
     app.cardList.sortByField('lastmodified_ticks','descending');
     var CategoriesFiltered = app.cardList.filter(function(model) {
-        return _.any(model.attributes, function(val, attr) {
+        return _.some(model.attributes, function(val, attr) {
             if (attr == 'category_clean') {
                 if (val.toUpperCase().replace(app.Category.toUpperCase(), "").length == 0 ) {
                     return true;
@@ -63,7 +63,7 @@ app.AppView = Backbone.View.extend({
     });
     _.each(CategoriesFiltered, this.addOne);
     app.eventAggregator.trigger('domchange:title', app.Category.replace(/_/g, ' ') + ' - ' + app.site_title);
-    app.cardgrid.init();
+    app.refreshGrid();
   },
   selectPage: function(){
     this.$('#card_view').html(''); 
@@ -72,18 +72,18 @@ app.AppView = Backbone.View.extend({
     var view = new app.PageView({model: RouteToModel});
     $('#card_page').html(view.render().el);
     app.router.setActiveEntry( '/#' + RouteToModel.get('category_clean') );
-    app.cardgrid.init();
+    app.refreshGrid();
     view = '';
     $('.loading').html('<p>&nbsp;</p>');
     app.eventAggregator.trigger('domchange:title', RouteToModel.get('title') + ' - ' + app.site_title);
-    app.cardgrid.init();
+    app.refreshGrid();
   },
   searchTerm: function(){
     this.$('#card_view').html(''); 
     this.$('#card_page').html('');
     app.cardList.sortByField('lastmodified_ticks','descending');
     var TermsSearched = app.cardList.filter(function(model) {
-        return _.any(model.attributes, function(val, attr) {
+        return _.some(model.attributes, function(val, attr) {
           if ( 'slug title subtitle summary category category_clean category_slug tags tags_clean'.indexOf(attr) > -1 ) {
               return ~val.toUpperCase().indexOf(app.SearchTerm.toUpperCase());
           }
@@ -91,7 +91,7 @@ app.AppView = Backbone.View.extend({
     });
     _.each(TermsSearched, this.addOne);
     app.eventAggregator.trigger('domchange:title', app.SearchTerm + ' - ' + app.site_title);
-    app.cardgrid.init();
+    app.refreshGrid();
 
   },
   author: function(){
@@ -102,7 +102,7 @@ app.AppView = Backbone.View.extend({
     var PrettyAuthor;
     app.cardList.sortByField('lastmodified_ticks','descending');
     var AuthorCards = app.cardList.filter(function(model) {
-        return _.any(model.attributes, function(val, attr) {
+        return _.some(model.attributes, function(val, attr) {
           var Author = app.Author.toUpperCase().replace(/_/g,' ');
           if ( 'author_name'.indexOf(attr) > -1 ) {
               if ( ~val.toUpperCase().indexOf( Author ) ) {
@@ -119,6 +119,6 @@ app.AppView = Backbone.View.extend({
     });
     _.each(AuthorCards, this.addOne);
     app.eventAggregator.trigger('domchange:title', PrettyAuthor + ' - ' + app.site_title);
-    app.cardgrid.init();
+    app.refreshGrid();
   }
 });

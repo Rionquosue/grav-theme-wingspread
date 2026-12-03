@@ -1,151 +1,108 @@
-{% set theme_config = attribute(config.themes, config.system.pages.theme) %}
+{% import _self as nav %}
+{% macro menu_link(button, base_url) %}
+    <a class="{{ button.anchor_class }}" href="{{ button.url starts with '/' ? base_url }}{{ button.url }}"{% if button.back_color or button.fore_color %} style="{% if button.back_color %}background: {{ button.back_color }};{% endif %}{% if button.fore_color %}color: {{ button.fore_color }};{% endif %}"{% endif %}>
+        <div>
+            {% if button.icon %}<span uk-icon="icon: {{ button.icon }}"></span> {% endif %}{{ button.title }}
+            {% if button.subtitle %}<div class="uk-navbar-subtitle">{{ button.subtitle }}</div>{% endif %}
+        </div>
+    </a>
+{% endmacro %}
+{% set theme_config = theme %}
+{% set taxlist = taxonomylist.get() %}
+{% set categories = taxlist['category'] ?? [] %}
+{% set navbar_menus = (page.find('/menus/navbar').header.items ?? [])|filter(button => button.url) %}
 <!DOCTYPE html>
-<html class="uk-height-1-1" lang="{{ grav.language.getActive ?: theme_config.default_lang }}">
+<html lang="{{ grav.language.getActive ?: theme_config.default_lang }}">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>{{ site.title }}</title>
 
     {% block stylesheets %}
-
-        {% do assets.addCss('theme://css/style.css') %}
-        {% do assets.addCss('theme://css/uikit.min.css') %}
-        {% do assets.addCss('theme://css/uikit.gradient.min.css') %}
-        {% do assets.addCss('theme://css/components/tooltip.min.css.css') %}
-        {% do assets.addCss('theme://css/components/tooltip.gradient.min.css') %}
-        {% do assets.addCss('theme://css/base.style.css') %}
-        {% do assets.addCss('theme://css/card.style.css') %}
-        
+        {% do assets.addCss('theme://css/uikit.min.css', {priority: 110}) %}
+        {% do assets.addCss('theme://css/base.style.css', {priority: 100}) %}
+        {% do assets.addCss('theme://css/card.style.css', {priority: 99}) %}
     {% endblock %}
-    {{ assets.css() }}
+    {{ assets.css()|raw }}
 
-    <script type="text/javascript">
+    <script>
     'use strict';
-    // your JS code goes here
-    var app = {};
-    app.site_title = "{{ site.title }}";
-    app.base_url = "{{ base_url }}";
-    app.admin_dash_url = "{{ base_url }}{{ config.plugins.admin.route }}";
+    const app = {};
+    app.site_title = {{ site.title|json_encode|raw }};
+    app.base_url = {{ base_url|json_encode|raw }};
+    app.admin_dash_url = {{ (base_url ~ config.plugins.admin.route)|json_encode|raw }};
     </script>
 
   </head>
 <body>
-  <!-- ========= -->
-  <!-- Your HTML -->
-  <!-- ========= -->
-
-  <div class="uk-offcanvas" id="offcanvas-mobile">
-    <div class="uk-offcanvas-bar">
-      <ul class="uk-nav uk-nav-offcanvas uk-nav-parent-icon" data-uk-nav="">
-        <li><a href="{{ base_url }}/#"><i class="uk-icon-home"></i> {{ site.title }}</a></li>
-        {% set taxlist = taxonomylist.get() %}
-
-        {% if taxlist['category'] %}
-          {% for tax,value in taxlist['category'] %}
-            <li><a href="{{ base_url }}/#{{ tax|lower|replace(({ (' '): '_' })) }}">{{ tax|titleize }}</a></li>
-          {% endfor %}
-        {% endif %}
-
-        {% set navbar_menus = page.find('/menus/navbar').header.items %}
-        {% for button in navbar_menus %}
-            {% if button.url %} 
-                <li {% if button.li_class %}class="{{ button.li_class }}"{% endif %}><a class="{% if button.subtitle %}uk-navbar-nav-subtitle {% endif %}{% if button.anchor_class %}{{ button.anchor_class }}{% endif %}" href="{% if button.url starts with '/' %}{{ base_url }}{% endif %}{{ button.url }}" style="{% if button.back_color %}background: {{ button.back_color }};{% endif %}{% if button.fore_color %}color: {{ button.fore_color }};{% endif %}">{% if button.icon %}<i class="uk-icon-{{ button.icon }}"></i> {% endif %}{% if button.title %}{{ button.title }}{% endif %}{% if button.subtitle %}<div>{{ button.subtitle }}</div>{% endif %}</a></li>
-            {% endif %}
-        {% endfor %}
-      </ul>
-    </div>
-  </div>
   <div class="wrapper">
-    <nav class="sticky_navbar uk-navbar uk-navbar-attached">
-        <a class="uk-hidden-medium uk-hidden-large uk-navbar-toggle" data-uk-offcanvas="{target:'#offcanvas-mobile'}"></a>
-        <div class="uk-navbar-content">
-          
-          <a href="{{ base_url }}/#" class="uk-hidden-small uk-navbar-brand"><i class="uk-icon-home"></i> {{ site.title }}</a>
-          <a href="{{ base_url }}/#" class="left-navbar-zone uk-hidden-medium uk-hidden-large uk-navbar-brand"><i class="uk-icon-home"></i> {{ site.title }}</a>
-          <ul class="uk-navbar-nav">
-            {% set taxlist = taxonomylist.get() %}
-
-            {% if taxlist['category'] %}
-                <li class="uk-parent uk-hidden-small uk-hidden-medium" data-uk-dropdown="{mode:'hover'}">
-                  <a><i class="uk-icon-list-alt"></i> {{ 'NAVBAR_CATEGORY_LABEL'|t }} <i class="uk-icon-caret-down"></i></a>
-                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-top uk-dropdown-scrollable">
-                    <ul class="uk-nav uk-nav-navbar">
-                      {% for tax,value in taxlist['category'] %}
-                        <li><a href="{{ base_url }}/#{{ tax|lower|replace(({ (' '): '_' })) }}">{{ tax|titleize }}</a></li>
-                      {% endfor %}
-                    </ul>
-                  </div>
-                </li>
+    <header class="cs-header" uk-sticky>
+      <nav class="uk-navbar-container sticky_navbar">
+        <div class="uk-container" uk-navbar>
+        <div class="uk-navbar-left">
+          {% include 'partials/logo.html.twig' %}
+          <ul class="uk-navbar-nav uk-visible@m">
+            {% if categories %}
+              <li>
+                <a href="#" role="button"><span uk-icon="icon: list"></span> {{ 'NAVBAR_CATEGORY_LABEL'|t }} <span uk-drop-parent-icon></span></a>
+                <div class="uk-navbar-dropdown">
+                  <ul class="uk-nav uk-navbar-dropdown-nav">
+                    {% for tax, value in categories %}
+                      <li><a href="{{ base_url }}/#{{ tax|lower|replace({' ': '_'}) }}">{{ tax|titleize }}</a></li>
+                    {% endfor %}
+                  </ul>
+                </div>
+              </li>
             {% endif %}
-            {% if taxlist['category'] %}
-                <li class="left-navbar-zone uk-parent uk-hidden-small uk-hidden-large" data-uk-dropdown="{mode:'hover'}">
-                  <a><i class="uk-icon-list-alt"></i> {{ 'NAVBAR_CATEGORY_LABEL'|t }} <i class="uk-icon-caret-down"></i></a>
-                  <div class="uk-dropdown uk-dropdown-navbar uk-dropdown-top uk-dropdown-scrollable">
-                    <ul class="uk-nav uk-nav-navbar">
-                      {% for tax,value in taxlist['category'] %}
-                        <li><a href="{{ base_url }}/#{{ tax|lower|replace(({ (' '): '_' })) }}">{{ tax|titleize }}</a></li>
-                      {% endfor %}
-                    </ul>
-                  </div>
-                </li>
-            {% endif %}
-
-      
-        
-            {% set navbar_menus = page.find('/menus/navbar').header.items %}
             {% for button in navbar_menus %}
-                {% if button.url %} 
-                    <li {% if button.li_class %}class="uk-hidden-small uk-hidden-medium {{ button.li_class }}"{% endif %}><a class="{% if button.subtitle %}uk-navbar-nav-subtitle {% endif %}{% if button.anchor_class %}{{ button.anchor_class }}{% endif %}" href="{% if button.url starts with '/' %}{{ base_url }}{% endif %}{{ button.url }}" style="{% if button.back_color %}background: {{ button.back_color }};{% endif %}{% if button.fore_color %}color: {{ button.fore_color }};{% endif %}">{% if button.icon %}<i class="uk-icon-{{ button.icon }}"></i> {% endif %}{% if button.title %}{{ button.title }}{% endif %}{% if button.subtitle %}<div>{{ button.subtitle }}</div>{% endif %}</a></li>
-                {% endif %}
+              <li class="{{ button.li_class }}">{{ nav.menu_link(button, base_url) }}</li>
             {% endfor %}
-            {% set navbar_menus = page.find('/menus/navbar').header.items %}
-            {% for button in navbar_menus %}
-                {% if button.url %} 
-                    <li {% if button.li_class %}class="left-navbar-zone uk-hidden-large uk-hidden-small {{ button.li_class }}"{% endif %}><a class="{% if button.subtitle %}uk-navbar-nav-subtitle {% endif %}{% if button.anchor_class %}{{ button.anchor_class }}{% endif %}" href="{% if button.url starts with '/' %}{{ base_url }}{% endif %}{{ button.url }}" style="{% if button.back_color %}background: {{ button.back_color }};{% endif %}{% if button.fore_color %}color: {{ button.fore_color }};{% endif %}">{% if button.icon %}<i class="uk-icon-{{ button.icon }}"></i> {% endif %}{% if button.title %}{{ button.title }}{% endif %}{% if button.subtitle %}<div>{{ button.subtitle }}</div>{% endif %}</a></li>
-                {% endif %}
-            {% endfor %}
-
           </ul>
         </div>
-        <div class="navbar-controls uk-hidden-large uk-navbar-content uk-navbar-flip">
-          <form id="dropSource" class="search-form uk-search uk-form uk-form-icon">
-            <i class="uk-icon-search"></i> 
-            <input id="searchInput" class="uk-form-large" type="search" placeholder="{{ 'NAVBAR_SEARCH_PLACEHOLDER'|t }} " data-search-input>
-          </form> 
-
+        <div class="uk-navbar-right">
+          <div class="uk-navbar-item uk-visible@m">
+            <form class="search-form uk-search uk-search-default" hidden>
+              <span uk-search-icon></span>
+              <input class="uk-search-input" type="search" placeholder="{{ 'NAVBAR_SEARCH_PLACEHOLDER'|t }}" aria-label="{{ 'NAVBAR_SEARCH_PLACEHOLDER'|t }}" data-search-input>
+            </form>
+          </div>
+          <div class="navbar-controls uk-navbar-item uk-visible@m"></div>
+          <a class="uk-navbar-toggle cs-burger uk-hidden@m" href="#cs-mobile-nav" uk-toggle="target: #cs-mobile-nav; animation: uk-animation-slide-top-small" aria-label="Menu" aria-controls="cs-mobile-nav">
+            <span uk-navbar-toggle-icon></span>
+          </a>
         </div>
-        <div class="navbar-controls uk-hidden-small uk-hidden-medium uk-navbar-content uk-navbar-flip">
-          <form id="dropSource" class="search-form uk-search uk-form uk-form-icon">
-            <i class="uk-icon-search"></i> 
-            <input id="searchInput" class="uk-form-large" type="search" placeholder="{{ 'NAVBAR_SEARCH_PLACEHOLDER'|t }} " data-search-input>
-          </form> 
-
         </div>
-
-    </nav>
-    <div class="uk-container uk-container-center">
+      </nav>
+      <div id="cs-mobile-nav" class="cs-mobile-nav uk-hidden@m" hidden>
+        <ul class="uk-nav uk-nav-default">
+          {% if categories %}
+            <li class="uk-nav-header">{{ 'NAVBAR_CATEGORY_LABEL'|t }}</li>
+            {% for tax, value in categories %}
+              <li><a href="{{ base_url }}/#{{ tax|lower|replace({' ': '_'}) }}">{{ tax|titleize }}</a></li>
+            {% endfor %}
+            <li class="uk-nav-divider"></li>
+          {% endif %}
+          {% for button in navbar_menus %}
+            <li class="{{ button.li_class }}">{{ nav.menu_link(button, base_url) }}</li>
+          {% endfor %}
+        </ul>
+        <form class="search-form-mobile uk-search uk-search-default uk-width-1-1">
+          <span uk-search-icon></span>
+          <input class="uk-search-input" type="search" placeholder="{{ 'NAVBAR_SEARCH_PLACEHOLDER'|t }}" aria-label="{{ 'NAVBAR_SEARCH_PLACEHOLDER'|t }}" data-search-input>
+        </form>
+      </div>
+    </header>
+    <div class="uk-container">
       <section id="card_app">
         <div class="filter-navbar"></div>
-        <div class="uk-grid">
-          <div class="loading uk-width-1-1 uk-container-center uk-text-center">
-              <br>
-              <a class="uk-button uk-button-large"><i class="uk-icon-spinner uk-icon-spin"></i> Loading...</a>
-          </div>
-          <div id="card_page" class="uk-width-1-1">
-            <p>&nbsp;</p>
-          </div>
-          <div class="uk-width-1-1">
-            <div id="card_view" class="uk-grid-width-small-1-{{ theme_config.cardview.columns.small }} uk-grid-width-medium-1-{{ theme_config.cardview.columns.medium }} uk-grid-width-large-1-{{ theme_config.cardview.columns.large }} uk-grid-width-xlarge-1-{{ theme_config.cardview.columns.xlarge }}">
-
-            </div>
-          </div>
-          <div class="uk-width-1-1">
-            <p>&nbsp;</p>
-          </div>
+        <div class="loading uk-text-center uk-margin">
+          <span uk-spinner></span> Loading...
         </div>
+        <div id="card_page"></div>
+        <div id="card_view" class="uk-grid-small uk-child-width-1-1 uk-child-width-1-{{ theme_config.cardview.columns.small }}@s uk-child-width-1-{{ theme_config.cardview.columns.medium }}@m uk-child-width-1-{{ theme_config.cardview.columns.large }}@l uk-child-width-1-{{ theme_config.cardview.columns.xlarge }}@xl" uk-grid="masonry: true"></div>
+        <div class="uk-margin-large"></div>
       </section>
     </div>
-
   </div>
 
   <!-- ========= -->
@@ -155,7 +112,7 @@
   <div>
     <article class="card">
       <header class="card__thumb">
-        <a href="<%- link %>"><img src="<%- image %>" ></a>
+        <a href="<%- link %>"><img src="<%- image %>" alt=""></a>
       </header>
       <div class="card__date">
         <span class="card__date__day"><%- published_number %></span>
@@ -165,238 +122,148 @@
         <div class="card__category"><a href="{{ base_url }}/category/<%- category_clean %>"><%- category %></a></div>
         <div class="card__title"><%= card_title %></div>
         <div class="card__subtitle"><%- subtitle %></div>
-        <p class="card__description"><%= summary %></p>
+        <div class="card__description"><%= summary %></div>
       </div>
       <div class="card__footer">
         <div class="card__keywords"><%= tags %></div>
-        <span><i class="uk-icon-clock-o"></i> <%- lastmodified %></span>
+        <span><span uk-icon="icon: clock; ratio: 0.7"></span> <%- lastmodified %></span>
         <%= author_compiled %>
       </div>
-
     </article>
   </div>
-  </script>  
+  </script>
 
   <script type="text/template" id="controls-template">
-    <div class="left-navbar-zone filter-buttons uk-button-group uk-hidden-large">
-      <a class="search-button uk-button" data-uk-tooltip="{pos:'bottom'}" title="Search"><i class="uk-icon-search"></i></a>
-    <!--  <a class="sort-button uk-button" data-uk-tooltip="{pos:'bottom'}" title="Sort & Filter"><i class="uk-icon-sort"></i></a> -->
-      <a class="dash-button uk-button" data-uk-tooltip="{pos:'bottom'}" title="Dashboard"><i class="uk-icon-dashboard"></i></a>
-                            
+    <div class="filter-buttons uk-button-group">
+      <button class="search-button uk-button uk-button-default uk-button-small" type="button" uk-tooltip="pos: bottom" title="Search" aria-label="Search"><span uk-icon="icon: search"></span></button>
+      <button class="dash-button uk-button uk-button-default uk-button-small" type="button" uk-tooltip="pos: bottom" title="Dashboard" aria-label="Dashboard"><span uk-icon="icon: cog"></span></button>
     </div>
-    <div class="filter-buttons uk-button-group uk-hidden-small uk-hidden-medium">
-      <a class="search-button uk-button" data-uk-tooltip="{pos:'bottom'}" title="Search"><i class="uk-icon-search"></i></a>
-      <!--<a class="sort-button uk-button" data-uk-tooltip="{pos:'bottom'}" title="WIP" disabled><i class="uk-icon-sort"></i></a>-->
-      <a class="dash-button uk-button" data-uk-tooltip="{pos:'bottom'}" title="Dashboard"><i class="uk-icon-dashboard"></i></a>
-                            
-    </div>
-    <a class="uk-button left-navbar-zone close-search-button uk-hidden-large uk-button-mini uk-button-danger" data-uk-tooltip="{pos:'bottom'}" title="Cancel Search"><i class="uk-icon-close"></i></a>
-  </script> 
+  </script>
 
   <script type="text/template" id="filter-navbar-template">
-    <nav data-uk-sticky="{top: 52}" id="items" class="uk-navbar hidden">
-      <label class="uk-navbar-content">Sort:</label>
-      <ul class="uk-navbar-nav">
-        <li><a id="modified-desc">Modified <i class="uk-icon-sort-numeric-desc"></i></a></li>
-        <li><a id="modified-asc">Modified <i class="uk-icon-sort-numeric-asc"></i></a></li>
-        <li><a id="published-desc">Published <i class="uk-icon-sort-alpha-desc"></i></a></li>
-        <li><a id="published-asc">Published <i class="uk-icon-sort-alpha-asc"></i></a></li>
-      </ul>   
+    <nav id="items" class="uk-navbar-container hidden" uk-navbar uk-sticky="offset: 52">
+      <div class="uk-navbar-left">
+        <span class="uk-navbar-item">Sort:</span>
+        <ul class="uk-navbar-nav">
+          <li><a id="modified-desc">Modified <span uk-icon="icon: arrow-down"></span></a></li>
+          <li><a id="modified-asc">Modified <span uk-icon="icon: arrow-up"></span></a></li>
+          <li><a id="published-desc">Published <span uk-icon="icon: arrow-down"></span></a></li>
+          <li><a id="published-asc">Published <span uk-icon="icon: arrow-up"></span></a></li>
+        </ul>
+      </div>
     </nav>
   </script>
-  <!-- ========= -->
-  <!-- Libraries -->
-  <!-- ========= -->
 
   {% block js_libraries %}
-      {% do assets.addJs('jquery',101) %}
-      {% do assets.addJs('theme://js/libs/underscore-min.js',100) %}
-      {% do assets.addJs('theme://js/libs/backbone-min.js',100) %}
-      {% do assets.addJs('theme://js/libs/uikit.min.js',100) %}
-      {% do assets.addJs('theme://js/libs/components/grid.min.js',100) %}
-      {% do assets.addJs('theme://js/libs/components/sticky.min.js',100) %}
-      {% do assets.addJs('theme://js/libs/components/dropdown.min.js',100) %}
-      {% do assets.addJs('theme://js/libs/components/tooltip.min.js',100) %}
-      {% do assets.addJs('theme://js/plugins/jquery.hotkeys.js',100) %}
+      {% do assets.addJs('theme://js/libs/jquery.min.js', {priority: 120}) %}
+      {% do assets.addJs('theme://js/libs/underscore-min.js', {priority: 119}) %}
+      {% do assets.addJs('theme://js/libs/backbone-min.js', {priority: 118}) %}
+      {% do assets.addJs('theme://js/libs/uikit.min.js', {priority: 117}) %}
+      {% do assets.addJs('theme://js/libs/uikit-icons.min.js', {priority: 116}) %}
   {% endblock %}
 
+  {% do assets.addJs('theme://js/models/Card.js', {priority: 100}) %}
+  {% do assets.addJs('theme://js/scripts/ApplicationRouter.js', {priority: 99}) %}
+  {% do assets.addJs('theme://js/views/CardView.js', {priority: 98}) %}
+  {% do assets.addJs('theme://js/views/AppView.js', {priority: 97}) %}
+  {% do assets.addJs('theme://js/views/PageView.js', {priority: 96}) %}
+  {% do assets.addJs('theme://js/views/AuthorView.js', {priority: 95}) %}
+  {% do assets.addJs('theme://js/views/FilterView.js', {priority: 94}) %}
+  {{ assets.js()|raw }}
 
-
-
-  <!-- =============== -->
-  <!-- Scripts -->
-  <!-- =============== -->  
-  {% do assets.addJs('theme://js/models/Card.js',100) %}
-  {% do assets.addJs('theme://js/scripts/ApplicationRouter.js',100) %}
-  {% do assets.addJs('theme://js/views/CardView.js',100) %}
-  {% do assets.addJs('theme://js/views/AppView.js',100) %}
-  {% do assets.addJs('theme://js/views/PageView.js',100) %}
-  {% do assets.addJs('theme://js/views/AuthorView.js',100) %}
-  {% do assets.addJs('theme://js/views/FilterView.js',100) %}
-  {{ assets.js() }}
-  <!-- =============== -->
-  <!-- Javascript code -->
-  <!-- =============== -->
-  <script type="text/javascript">
-
-
-    app.renderTemplate = function(name, el, json) {
-      var url = '{{ base_url }}' + name.replace(/_/g, '-') + '.htm';
-      $.when( $.ajax(url) ).done(function (data) {
-
-          var tmpl = _.template(data);
-          $(el).html(tmpl(json));
-
+  {% set cardstack = page.collection('cards')|filter(card => card.header.publish_date) %}
+  <script>
+    app.renderTemplate = (name, el, json) => {
+      const url = app.base_url + name.replace(/_/g, '-') + '.htm';
+      $.ajax(url).done((data) => {
+        $(el).html(_.template(data)(json));
       });
-                
-    }
+    };
 
-    function cleanArray(actual) {
-      var newArray = new Array();
-      for (var i = 0; i < actual.length; i++) {
-        if (actual[i]) {
-          newArray.push(actual[i]);
-        }
-      }
-      return newArray;
-    }
-
-    app.getCardJSON = function(cardURL) {
-
-      var result="";
-      $.ajax({
-        url: cardURL + '.json',
-        method: 'GET',
-        async: false,
-        dataType: 'text',
-        success: function(data) {
-           result = data; 
-        }
-     });
-     return result;
-   }
+    app.refreshGrid = () => {
+      UIkit.update(document.getElementById('card_view'));
+    };
 
     //--------------
     // Collections
     //--------------
     app.CardList = Backbone.Collection.extend({
       model: app.Card,
-      sortByField: function(field, direction){
-        var sorted = _.sortBy(this.models, function(model){
-            return model.get(field);
-        });
-        if(direction === 'descending'){
-            sorted = sorted.reverse()
+      sortByField(field, direction) {
+        let sorted = _.sortBy(this.models, (model) => model.get(field));
+        if (direction === 'descending') {
+          sorted = sorted.reverse();
         }
         this.models = sorted;
       }
     });
 
-
-    
     //--------------
     // Cards
     //--------------
-
-    {% macro cardlistloop(stack) %}{% for card in stack %}{% if card.header.publish_date %}{{ loop.first ? ', ' }}card_{{ card.slug|replace(({ ('-'): '_' })) }}{{ not cardlistloop.last ? ', ' }}{% endif %}{% endfor %}{% endmacro %}
-
-    {% macro cardstackloop(stack) %}
-    {% for card in stack %}{% if card.header.publish_date %}var card_{{ card.slug|replace(({ ('-'): '_' })) }} = new app.Card({ jurl:'{{ card.url|e }}' });
-        {% else %}console.log("{{ card.slug }}");
-        {% endif %}
-        {% endfor %}
-    {% endmacro %}
-
-    {# set cardstack = page.find(theme_config.cardstack_route).children #}
-    {% set cardstack = page.collection('cards') %}
-    {{ _self.cardstackloop(cardstack) }}
-
-    // instance of the Collection
-    app.cardList = new app.CardList(cleanArray([{{ _self.cardlistloop(cardstack) }}])); 
+    app.cardList = new app.CardList([
+      {% for card in cardstack %}
+        new app.Card({ jurl: {{ card.url|json_encode|raw }} }){{ not loop.last ? ',' }}
+      {% endfor %}
+    ]);
 
     //--------------
     // Initializers
-    //-------------- 
+    //--------------
     app.eventAggregator = _.extend(app, Backbone.Events);
 
     app.appView = new app.AppView();
     app.filterView = new app.FilterView();
     app.filterView.render();
 
-    $(document).ready(function() {
+    app.toggleSearch = () => {
+      $('.search-form').prop('hidden', (i, hidden) => !hidden);
+      $('[data-search-input]:visible').first().trigger('focus');
+    };
 
-      
-      app.cardgrid = UIkit.grid($("#card_view"), { gutter:10, duration:0 });
+    app.closeMobileNav = () => {
+      if (!$('#cs-mobile-nav').prop('hidden')) {
+        UIkit.toggle('.cs-burger').toggle();
+      }
+    };
 
-      setTimeout(function () {
-
-        app.navbar_sticky = UIkit.sticky(".sticky_navbar", {top:0});
-        
+    $(() => {
+      // Start routing once every card's data has loaded.
+      $.when(...app.cardList.map((card) => card.loaded)).always(() => {
         app.router = new app.Router();
-
         Backbone.history.start();
-  
-      }, 850);
-      //cheap trick to make sure that the ajax models populate before we run the route
-
-
-      app.eventAggregator.on('domchange:title', function (title) {
-        $(document).attr('title', title);
-      });
-      
-
-      $(document).bind('keyup', 'alt+s', function () {
-        $('.navbar-controls.uk-hidden-large').addClass('hidden');
-        $('.left-navbar-zone').fadeToggle();
-        $('.search-form').fadeToggle();
-        setTimeout(function () {
-          $('.navbar-controls.uk-hidden-large').removeClass('hidden');
-        }, 425);
-        $('[data-search-input]').focus() 
-      });
-      $(document).bind('keydown', 'alt+ctrl+d', function (e) { 
-        e.preventDefault();
-        var win = window.open(app.admin_dash_url, '_blank');
-        win.focus();
       });
 
-      $('[data-search-input]').on("click", function () {
-         $(this).select();
+      app.eventAggregator.on('domchange:title', (title) => {
+        document.title = title;
       });
 
-      $('#dropSource').on('submit', function(event) {
+      document.addEventListener('keydown', (event) => {
+        if (event.altKey && !event.ctrlKey && event.code === 'KeyS') {
           event.preventDefault();
-      });
-
-      var search_in_use;
-
-      $('[data-search-input]').on("keydown", function (event) { 
-        if (event.keyCode == 18) {
-          search_in_use = true; 
+          app.toggleSearch();
+        } else if (event.altKey && event.ctrlKey && event.code === 'KeyD') {
+          event.preventDefault();
+          window.open(app.admin_dash_url, '_blank')?.focus();
         }
       });
 
+      $('#cs-mobile-nav').on('click', 'a[href]', app.closeMobileNav);
 
-      $('[data-search-input]').on("keyup", function (event) {
-          if (event.keyCode == 18) {
-            event.preventDefault();
-            search_in_use = false;
-          } else if (($(this).val() == '') && (/[a-zA-Z0-9-_ ]/.test(event.keyCode)) && !search_in_use) {
-            app.router.navigate('/', {trigger: true, replace: false} );
-          } else if (/[a-zA-Z0-9-_ ]/.test(event.keyCode) && !search_in_use) {
-            app.router.navigate('/search/' + $(this).val(), {trigger: true, replace: false} );
-          }
+      $('[data-search-input]').on('click', function () {
+        $(this).trigger('select');
       });
 
+      $('.search-form, .search-form-mobile').on('submit', (event) => {
+        event.preventDefault();
+      });
 
-
-
+      $('[data-search-input]').on('input', function () {
+        const value = $(this).val();
+        app.router.navigate(value === '' ? '/' : '/search/' + value, { trigger: true, replace: false });
+      });
     });
-
-    
-
-
   </script>
-  
+
 </body>
 </html>

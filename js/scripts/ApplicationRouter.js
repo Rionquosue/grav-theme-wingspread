@@ -19,7 +19,7 @@ app.Router = Backbone.Router.extend({
       $('.nav_menu_child_menu').addClass('hidden');
     }
     $('[data-search-input]').val("");
-    app.cardgrid.init();
+    app.refreshGrid();
 
   },
   page: function(slug) {
@@ -32,7 +32,7 @@ app.Router = Backbone.Router.extend({
     $('[data-search-input]').val("");
     app.Category = category;
     app.cardList.trigger('filter_category');
-    app.cardgrid.init();
+    app.refreshGrid();
     $('.nav_menu_child_menu').removeClass('hidden');
     this.setActiveEntry('/#' + category);
   },
@@ -40,7 +40,7 @@ app.Router = Backbone.Router.extend({
     $('[data-search-input]').val("");
     app.Keyword = keyword;
     app.cardList.trigger('filter_keyword');
-    app.cardgrid.init();
+    app.refreshGrid();
     this.setActiveEntry(null);
     $('.nav_menu_child_menu').removeClass('hidden');
   },

@@ -19,12 +19,23 @@ body {
   background: #d8e0e5;
 }
 
-.uk-dropdown-navbar {
-  z-index: 20 !important;
+/* Navigation bar */
+.cs-header {
+  background: #f8f8f8;
 }
 
-.uk-navbar {
-  z-index: 10 !important;
+.cs-logo {
+  font-weight: bold;
+}
+
+.cs-mobile-nav {
+  padding: 10px 15px 15px;
+  background: #f8f8f8;
+  border-top: 1px solid #e5e5e5;
+}
+
+.cs-mobile-nav .uk-search {
+  margin-top: 10px;
 }
 
 
@@ -59,7 +70,6 @@ blockquote > blockquote > blockquote {
       position: absolute;
       top: 2px;
       color: #fff;
-      font-family: FontAwesome;
       content: '';
       left: 10px; }
     blockquote > blockquote > blockquote p:first-child:after {
@@ -150,15 +160,4 @@ form input {
 
 .hidden {
   display: none
-}
-
-/* Main part of overlay fix*/
-.uk-offcanvas-page {
-  margin-left: 0px !important; 
-  margin-right: 0px !important;
-  width: 100% !important; 
-}
-
-.uk-navbar-brand, .uk-navbar-content, .uk-navbar-toggle {
-  padding: 0 10px;
 }

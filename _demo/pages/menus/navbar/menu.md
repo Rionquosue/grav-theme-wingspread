@@ -12,7 +12,7 @@ items:
         title: News
         subtitle: 'Company News'
         url: '/#company_news'
-        icon: newspaper-o
+        icon: file-text
         fore_color: ''
         back_color: ''
         li_class: nav_menu_front_page
@@ -21,7 +21,7 @@ items:
         title: Product
         subtitle: 'Releases and Sales'
         url: '/#product_releases'
-        icon: shopping-basket
+        icon: cart
         fore_color: ''
         back_color: ''
         li_class: nav_menu_front_page
@@ -30,7 +30,7 @@ items:
         title: 'Site Updates'
         subtitle: ''
         url: '/#site_updates'
-        icon: puzzle-piece
+        icon: refresh
         fore_color: ''
         back_color: ''
         li_class: nav_menu_front_page
@@ -39,7 +39,7 @@ items:
         title: Back
         subtitle: ''
         url: '/cardstack/#'
-        icon: mail-reply
+        icon: reply
         fore_color: ''
         back_color: ''
         li_class: 'nav_menu_child_menu hidden'

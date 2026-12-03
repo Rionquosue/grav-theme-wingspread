@@ -5,7 +5,7 @@ app.CardView = Backbone.View.extend({
 
     $('.loading').html('<p>&nbsp;</p>');    
     $('#card_view').append(this.$el.html(this.template(this.model.toJSON())));
-    app.cardgrid.init();
+    app.refreshGrid();
     
     return this; // enable chained calls
   },

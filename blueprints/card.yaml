@@ -77,7 +77,7 @@ form:
               type: text
               toggleable: true
               label: Override Link Icon
-              help: Change the icon in theme preferences
+              help: UIkit icon name; change the default in theme preferences
               placeholder: Continue Link Icon
 
             header_image:

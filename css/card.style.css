@@ -172,48 +172,6 @@ opacity: 0.6;
   right: 20px;
   font-size: 11px;
 }
-.card__footer .icon--comment {
-  margin-left: 10px;
-}
-
-.icon {
-  display: inline-block;
-  vertical-align: middle;
-  margin-right: 2px;
-}
-.icon:before {
-  display: inline-block;
-  text-align: center;
-  height: 14px;
-  width: 14px;
-  margin-top: -2px;
-  margin-right: 6px;
-}
-
-.icon--comment:before {
-  content: "\f0e6 ";
-  display: inline-block;
-  font: normal normal normal 16px/1 FontAwesome;
-  text-rendering: auto;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-transform: translate(0, 0);
-      -ms-transform: translate(0, 0);
-          transform: translate(0, 0);
-}
-
-.icon--time:before {
-  content: "\f017 ";
-  display: inline-block;
-  font: normal normal normal 16px/1 FontAwesome;
-  text-rendering: auto;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-transform: translate(0, 0);
-      -ms-transform: translate(0, 0);
-          transform: translate(0, 0);
-}
-
 @-webkit-keyframes titleBlur {
   0% {
     opacity: 0.6;

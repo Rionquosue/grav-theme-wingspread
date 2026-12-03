@@ -12,6 +12,10 @@ keywords: theme, backbone, uikit, jquery, cardstack, cards
 bugs: https://github.com/khanduras/grav-theme-cardstack/issues
 license: MIT
 
+dependencies:
+  - { name: grav, version: '>=2.2.36' }
+  - { name: taxonomylist, version: '>=1.4.3' }
+
 form:
   validation: loose
   fields:
@@ -26,7 +30,7 @@ form:
       type: text
       size: small
       label: 'Continue Link Icon'
-      validate:
+      help: 'UIkit icon name, see https://getuikit.com/docs/icon'
     link_section:
       type: section
       title: Cardview Columns

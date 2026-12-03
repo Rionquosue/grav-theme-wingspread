@@ -1,7 +1,7 @@
 enabled: true
 cardstack_route: '/cards'
 default_lang: en
-continueLinkIcon: 'exclamation-circle'
+continueLinkIcon: 'warning'
 
 cardview:
   columns:

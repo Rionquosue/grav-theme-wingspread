@@ -1,7 +1,7 @@
 {% extends 'partials/base.html.twig' %}
 
 {% block content %}
-	{{ page.content }}
+	{{ page.content|raw }}
 	<br>
 	<p>Some extra content!</p>
 	<p class="uk-clearfix">
