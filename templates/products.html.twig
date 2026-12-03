@@ -53,7 +53,7 @@
               <div class="card__body">
                 <div class="card__title">{{ product.title }}</div>
                 {% if product.header.subtitle %}<div class="card__subtitle">{{ product.header.subtitle }}</div>{% endif %}
-                <p class="card__description">{{ product.summary|striptags|truncate(160) }}</p>
+                <p class="card__description">{{ product.summary|striptags }}</p>
               </div>
             </a>
           </div>
