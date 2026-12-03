@@ -96,6 +96,12 @@ opacity: 0.6;
   color: var(--ws-text);
   font-size: 14px;
   line-height: 27px;
+  /* Three lines fit under the title and subtitle in the half-height hover state. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
   opacity: 0;
   transition: opacity 0.3s var(--ws-ease), transform 0.3s var(--ws-ease);
   -webkit-transition-delay: 0s;
