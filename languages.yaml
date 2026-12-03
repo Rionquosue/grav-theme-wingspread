@@ -12,6 +12,18 @@ en:
     DOCS_CONTENTS: Contents
     DOCS_PREVIOUS: Previous
     DOCS_NEXT: Next
+    ERROR: Error
+    ERRORS:
+      400: { TITLE: Bad request, TEXT: 'The request could not be understood. Check the address and try again.' }
+      401: { TITLE: Sign-in required, TEXT: 'You need to sign in to see this page.' }
+      403: { TITLE: Forbidden, TEXT: 'You do not have permission to see this page.' }
+      404: { TITLE: Page not found, TEXT: 'The page you are looking for does not exist or has moved.' }
+      405: { TITLE: Method not allowed, TEXT: 'This page cannot be used that way.' }
+      410: { TITLE: Gone, TEXT: 'This page has been removed.' }
+      429: { TITLE: Too many requests, TEXT: 'Too many requests were made in a short time. Wait a moment and try again.' }
+      500: { TITLE: Server error, TEXT: 'Something went wrong on our side. Try again later.' }
+      502: { TITLE: Bad gateway, TEXT: 'The server received an invalid response. Try again later.' }
+      503: { TITLE: Service unavailable, TEXT: 'The site is temporarily unavailable, for example for maintenance. Try again later.' }
 
 fr:
   THEME_WINGSPREAD:
@@ -27,3 +39,15 @@ fr:
     DOCS_CONTENTS: Sommaire
     DOCS_PREVIOUS: Précédent
     DOCS_NEXT: Suivant
+    ERROR: Erreur
+    ERRORS:
+      400: { TITLE: Requête incorrecte, TEXT: 'La requête n’a pas pu être comprise. Vérifiez l’adresse et réessayez.' }
+      401: { TITLE: Connexion requise, TEXT: 'Vous devez vous connecter pour voir cette page.' }
+      403: { TITLE: Accès interdit, TEXT: 'Vous n’avez pas l’autorisation de voir cette page.' }
+      404: { TITLE: Page introuvable, TEXT: 'La page que vous cherchez n’existe pas ou a été déplacée.' }
+      405: { TITLE: Méthode non autorisée, TEXT: 'Cette page ne peut pas être utilisée de cette façon.' }
+      410: { TITLE: Page supprimée, TEXT: 'Cette page a été supprimée.' }
+      429: { TITLE: Trop de requêtes, TEXT: 'Trop de requêtes ont été envoyées en peu de temps. Patientez un instant et réessayez.' }
+      500: { TITLE: Erreur du serveur, TEXT: 'Un problème est survenu de notre côté. Réessayez plus tard.' }
+      502: { TITLE: Passerelle incorrecte, TEXT: 'Le serveur a reçu une réponse invalide. Réessayez plus tard.' }
+      503: { TITLE: Service indisponible, TEXT: 'Le site est temporairement indisponible, par exemple pour maintenance. Réessayez plus tard.' }

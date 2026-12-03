@@ -1,0 +1,24 @@
+{% extends 'partials/base.html.twig' %}
+
+{# Error pages, such as the error plugin's 404. The heading reads "Error: <code>". #}
+{% set code = page.header.http_response_code ?? 404 %}
+{% set key = 'THEME_WINGSPREAD.ERRORS.' ~ code %}
+{% set name = (key ~ '.TITLE')|t %}
+{% set known = name != key ~ '.TITLE' %}
+{% do page.title('THEME_WINGSPREAD.ERROR'|t ~ ': ' ~ code) %}
+
+{% block content %}
+  <section class="uk-section">
+    <div class="uk-container uk-container-small">
+      <article class="uk-article ws-error">
+        <h1 class="uk-article-title">{{ page.title }}</h1>
+        {% if known %}
+          <p class="uk-text-lead">{{ name }}</p>
+          <p>{{ (key ~ '.TEXT')|t }}</p>
+        {% else %}
+          {{ page.content|raw }}
+        {% endif %}
+      </article>
+    </div>
+  </section>
+{% endblock %}
