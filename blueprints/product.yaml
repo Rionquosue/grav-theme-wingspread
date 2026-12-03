@@ -17,9 +17,29 @@ form:
             header.price:
               type: number
               label: Price
-              help: Used only when the product has no Jinxxy or itch.io ID; otherwise the Store Sync plugin fills in the price.
+              help: Shown when the product has no Jinxxy or itch.io ID, or when Price Mode is Manual.
               validate:
                 min: 0
+            header.price_mode:
+              type: select
+              label: Price Mode
+              help: Which price the Store Sync plugin shows for this product.
+              default: ''
+              options:
+                '': Plugin setting
+                highest: Highest store price
+                lowest: Lowest store price
+                manual: Manual (Price above)
+                source: From one store
+            header.price_source:
+              type: select
+              label: Price Store
+              help: The store whose price is shown when Price Mode is From one store. Empty uses the plugin setting.
+              default: ''
+              options:
+                '': Plugin setting
+                jinxxy: Jinxxy
+                itch: itch.io
             header.jinxxy_id:
               type: text
               label: Jinxxy Product ID

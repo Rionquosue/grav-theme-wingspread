@@ -130,7 +130,7 @@ support: /docs/products/red-shoes
 
 With the [Store Sync](https://github.com/Rionquosue/grav-plugin-storesync) plugin, a product with a `jinxxy_id` or `itch_id` takes its price, sales and release date from Jinxxy and itch.io:
 
-* **Price:** the highest of its store prices.
+* **Price:** by the plugin's price mode (highest, lowest, manual or one store), which a product page can override with `price_mode` and `price_source`.
 * **Popularity:** Jinxxy and itch.io sales added together.
 * **Recent:** the earliest store release date, or the page date when the stores have none.
 
