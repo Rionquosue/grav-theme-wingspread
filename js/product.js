@@ -112,3 +112,15 @@ initProducts();
 openProductFromHash();
 window.addEventListener('hashchange', openProductFromHash);
 document.addEventListener('afterdark:change', initProducts);
+
+// Category dropdown: shows only the cards in the chosen category.
+// Listens on the document, so it keeps working on markup swapped in by After Dark.
+document.addEventListener('change', (event) => {
+  if (event.target.id !== 'ws-products-category') return;
+  const grid = document.querySelector('.ws-products');
+  const category = event.target.value;
+  for (const item of grid.children) {
+    item.hidden = category !== '' && !JSON.parse(item.dataset.categories).includes(category);
+  }
+  UIkit.update(grid);
+});

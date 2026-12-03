@@ -1,7 +1,25 @@
 {% extends 'partials/base.html.twig' %}
 
 {% set columns = theme.cardview.columns %}
-{% set products = page.children.visible %}
+{# Categories named in this page's `afterdark_categories` are After Dark only:
+   while After Dark is off, every card in one of them is left out. #}
+{% set ad_categories = page.header.afterdark_categories ?? [] %}
+{% set ad_categories = ad_categories is iterable ? ad_categories : [ad_categories] %}
+{% set ad_shown = config.plugins.afterdark.enabled ? (afterdark_shown ?? false) : true %}
+{% set products = [] %}
+{% for product in page.children.visible %}
+  {% set product_categories = product.taxonomy.category ?? [] %}
+  {% if ad_shown or product_categories|filter(c => c in ad_categories) is empty %}
+    {% set products = products|merge([product]) %}
+  {% endif %}
+{% endfor %}
+
+{# The dropdown lists only categories that a shown card has. #}
+{% set categories = [] %}
+{% for product in products %}
+  {% set categories = categories|merge(product.taxonomy.category ?? []) %}
+{% endfor %}
+{% set categories = categories|array_unique|sort %}
 
 {% block stylesheets %}
   {{ parent() }}
@@ -13,10 +31,21 @@
     <div class="uk-container">
       <h1>{{ page.title }}</h1>
       {{ page.content|raw }}
+      {% if categories is not empty %}
+        <div class="ws-products-filter uk-margin">
+          <label class="uk-form-label" for="ws-products-category">{{ 'THEME_WINGSPREAD.PRODUCTS_CATEGORY'|t }}</label>
+          <select id="ws-products-category" class="uk-select uk-form-width-medium" autocomplete="off">
+            <option value="">{{ 'THEME_WINGSPREAD.PRODUCTS_ALL'|t }}</option>
+            {% for category in categories %}
+              <option value="{{ category }}">{{ category }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      {% endif %}
       <div class="ws-products uk-grid-small uk-child-width-1-1 uk-child-width-1-{{ columns.small }}@s uk-child-width-1-{{ columns.medium }}@m uk-child-width-1-{{ columns.large }}@l uk-child-width-1-{{ columns.xlarge }}@xl" uk-grid>
         {% for product in products %}
           {% set thumb = product.media.images|first %}
-          <div>
+          <div data-categories="{{ (product.taxonomy.category ?? [])|json_encode|e('html_attr') }}">
             <a class="card" href="#product-{{ product.slug }}" uk-toggle>
               <div class="card__thumb">
                 <img src="{{ thumb ? thumb.cropZoom(800, 600).url : url('theme://images/default_card_image.jpg') }}" alt="">

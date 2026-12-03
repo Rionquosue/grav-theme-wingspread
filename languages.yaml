@@ -5,6 +5,8 @@ en:
     TERMS: Terms & Conditions
     LICENCE: Licence
     GALLERY_ALL: All
+    PRODUCTS_CATEGORY: Category
+    PRODUCTS_ALL: All
     PRODUCT_SUPPORT: Support
     CLOSE: Close
     DOCS_CONTENTS: Contents
@@ -18,6 +20,8 @@ fr:
     TERMS: Conditions générales
     LICENCE: Licence
     GALLERY_ALL: Tout
+    PRODUCTS_CATEGORY: Catégorie
+    PRODUCTS_ALL: Tout
     PRODUCT_SUPPORT: Assistance
     CLOSE: Fermer
     DOCS_CONTENTS: Sommaire
