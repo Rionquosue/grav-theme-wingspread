@@ -49,7 +49,7 @@ opacity: 0.6;
           transform: scale(1.2);
 }
 .card:hover .card__thumb {
-  height: 90px;
+  height: 210px; /* half of the 420px card */
 }
 
 .card__body {
@@ -59,7 +59,7 @@ opacity: 0.6;
   transition: height 0.35s var(--ws-ease);
 }
 .card:hover .card__body {
-  height: 330px;
+  height: 210px; /* half of the 420px card */
 }
 
 
