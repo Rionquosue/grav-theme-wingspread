@@ -21,6 +21,13 @@ class Wingspread extends Theme
      * Font settings, in the order they are written to the page, with the elements each applies to.
      * `default` is the fallback for every other setting.
      */
+    /** Selectors for a setting's font size where they differ from FONT_TARGETS (elements that set their own size). */
+    private const array SIZE_TARGETS = [
+        'h1' => 'h1, .uk-h1, .uk-article-title, .ws-chapter h1',
+        'navbar' => '.uk-navbar-nav > li > a, .uk-navbar-toggle, .ws-mobile-nav .uk-nav > li > a, .ws-afterdark .afterdark-toggle',
+        'footer' => '.ws-footer, .ws-footer .uk-subnav > * > :first-child',
+    ];
+
     private const array FONT_TARGETS = [
         'default' => 'html',
         'body' => 'body',
@@ -67,6 +74,7 @@ class Wingspread extends Theme
         $twig->addFunction(new TwigFunction('page_media', $this->pageMedia(...)));
         $twig->addFunction(new TwigFunction('media_item', $this->mediaItem(...)));
         $twig->addFunction(new TwigFunction('theme_fonts_css', $this->fontsCss(...)));
+        $twig->addFunction(new TwigFunction('theme_colors_css', $this->colorsCss(...)));
         $twig->addFunction(new TwigFunction('site_favicon', $this->siteFavicon(...)));
     }
 
@@ -140,14 +148,38 @@ class Wingspread extends Theme
     }
 
     /**
-     * CSS for the Fonts settings: an @font-face for each picked file, and a font-family rule for each setting.
+     * CSS for the Colours settings: a :root rule setting --ws-<name> for each colour that has a value.
+     * Values with characters a CSS colour can't contain are skipped.
+     */
+    public function colorsCss(): string
+    {
+        $declarations = [];
+        foreach ((array) $this->grav['config']->get('themes.wingspread.colors', []) as $name => $value) {
+            $value = trim((string) $value);
+            if (!preg_match('/^[a-z0-9_]+$/', (string) $name) || $value === '' || !preg_match('/^[#a-zA-Z0-9(),.%\s\/-]+$/', $value)) {
+                continue;
+            }
+            if ($name === 'kb_chapter_rule') {
+                $value = "linear-gradient({$value}, {$value})";
+            }
+            $declarations[] = '--ws-' . str_replace('_', '-', $name) . ': ' . $value . ';';
+        }
+
+        return $declarations ? ':root { ' . implode(' ', $declarations) . ' }' : '';
+    }
+
+    /**
+     * CSS for the Fonts settings: an @font-face for each picked file, a font-family rule for each setting,
+     * and a font-size rule (in pt) for each setting with a size.
      * A setting with no font uses Default; with Default empty too, the only setting that has a font;
      * otherwise the theme's own font.
      */
     public function fontsCss(): string
     {
         $config = (array) $this->grav['config']->get('themes.wingspread.fonts', []);
+        $sizes = (array) $this->grav['config']->get('themes.wingspread.font_size', []);
         $faces = [];
+        $sizeRules = [];
         $set = [];
         foreach (array_keys(self::FONT_TARGETS) as $name) {
             $files = $config[$name] ?? [];
@@ -164,12 +196,15 @@ class Wingspread extends Theme
                 $set[] = $name;
             }
         }
-        if ($set === []) {
-            return '';
-        }
-
         $rules = [];
         foreach (self::FONT_TARGETS as $name => $selector) {
+            $size = $sizes[$name] ?? null;
+            if (is_numeric($size) && $size > 0 && $size <= 500) {
+                $sizeRules[] = (self::SIZE_TARGETS[$name] ?? $selector) . ' { font-size: ' . (0 + $size) . 'pt; }';
+            }
+            if ($set === []) {
+                continue;
+            }
             $font = match (true) {
                 \in_array($name, $set, true) => $name,
                 \in_array('default', $set, true) => 'default',
@@ -182,7 +217,7 @@ class Wingspread extends Theme
             }
         }
 
-        return implode("\n", $faces) . "\n" . implode("\n", $rules);
+        return trim(implode("\n", $faces) . "\n" . implode("\n", $rules) . "\n" . implode("\n", $sizeRules));
     }
 
     /**

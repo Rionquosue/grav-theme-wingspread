@@ -44,6 +44,380 @@ form:
       label: 'Default Card Image'
       sources: [site, url]
       help: 'Shown on product cards with no image, from the Media library or a URL. Empty uses the image bundled with the theme.'
+    logo:
+      type: media
+      label: 'Logo Override'
+      sources: [site, url]
+      help: 'Image shown in the navigation bar in place of the site title text, beside the site favicon. From the Media library or a URL. Empty shows the site title.'
+    logo_size:
+      type: number
+      label: 'Logo Size'
+      append: pt
+      validate:
+        type: number
+        min: 1
+        max: 500
+      help: 'Height of the Logo Override image in points. Empty uses 36pt.'
+    logo_underline:
+      type: toggle
+      label: 'Underline Logo Text'
+      highlight: 1
+      default: 1
+      options:
+        1: Enabled
+        0: Disabled
+      validate:
+        type: bool
+      help: 'Underlines the site title in the navigation bar at all times. Disabled removes the underline, including on hover.'
+    colors_section:
+      type: section
+      title: 'Colours: Palette'
+      underline: true
+      text: 'The palette every part of the theme is coloured from. The settings in the sections below override single parts; left empty they follow the palette.'
+    colors.night:
+      type: colorpicker
+      label: 'Night'
+      default: '#0A0A1A'
+      help: 'Header top, headings, dark backgrounds'
+    colors.indigo:
+      type: colorpicker
+      label: 'Indigo'
+      default: '#2E1A6A'
+      help: 'Header bottom, footer, links, outlines'
+    colors.plum:
+      type: colorpicker
+      label: 'Plum'
+      default: '#3A1A5A'
+      help: 'Lightbox icon outline, gradient end'
+    colors.coral:
+      type: colorpicker
+      label: 'Coral'
+      default: '#FF3D5A'
+      help: 'Primary buttons, active underline, focus rings'
+    colors.coral_deep:
+      type: colorpicker
+      label: 'Coral Deep'
+      default: '#C2304A'
+      help: 'Link hover, subtitles, inline code text'
+    colors.amber:
+      type: colorpicker
+      label: 'Amber'
+      default: '#FFB347'
+      help: 'Button hover, text selection, lightbox links'
+    colors.cream:
+      type: colorpicker
+      label: 'Cream'
+      default: '#FFF3C2'
+      help: 'Text on dark backgrounds, inline code background'
+    colors.cream_muted:
+      type: colorpicker
+      label: 'Cream Muted'
+      default: '#C0B2A8'
+      help: 'Navigation and footer links'
+    colors.paper:
+      type: colorpicker
+      label: 'Paper'
+      default: '#FFFAE4'
+      help: 'Page background'
+    colors.text:
+      type: colorpicker
+      label: 'Text'
+      default: '#54545F'
+      help: 'Body text'
+    colors.shadow:
+      type: colorpicker
+      label: 'Card Shadow'
+      default: 'rgba(46, 26, 106, 0.12)'
+      help: 'Card resting shadow'
+    colors_content_section:
+      type: section
+      title: 'Colours: Content'
+      underline: true
+      text: 'Left empty, a setting uses the value shown in its help.'
+    colors.blockquote_text:
+      type: colorpicker
+      default: '#999999'
+      label: 'Blockquote Text'
+      help: 'Empty uses #999.'
+    colors.blockquote_cite:
+      type: colorpicker
+      default: '#666666'
+      label: 'Blockquote Citation'
+      help: 'Empty uses #666.'
+    colors.code_bg:
+      type: colorpicker
+      default: '#FFF3C2'
+      label: 'Inline Code Background'
+      help: 'Empty uses Cream.'
+    colors.code_text:
+      type: colorpicker
+      default: '#C2304A'
+      label: 'Inline Code Text'
+      help: 'Empty uses Coral Deep.'
+    colors.pre_bg:
+      type: colorpicker
+      default: '#F6F6F6'
+      label: 'Code Block Background'
+      help: 'Empty uses #f6f6f6.'
+    colors.pre_border:
+      type: colorpicker
+      default: '#DDDDDD'
+      label: 'Code Block Border'
+      help: 'Empty uses #ddd.'
+    colors.pre_text:
+      type: colorpicker
+      default: '#2E1A6A'
+      label: 'Code Block Text'
+      help: 'Empty uses Indigo.'
+    colors_forms_section:
+      type: section
+      title: 'Colours: Forms'
+      underline: true
+      text: 'Left empty, a setting uses the value shown in its help.'
+    colors.input_bg:
+      type: colorpicker
+      default: '#FFFFFF'
+      label: 'Input Background'
+      help: 'Empty uses #fff.'
+    colors.input_border:
+      type: colorpicker
+      default: '#DDDDDD'
+      label: 'Input Border'
+      help: 'Empty uses #ddd.'
+    colors.input_border_hover:
+      type: colorpicker
+      default: '#C4C4C4'
+      label: 'Input Border Hover'
+      help: 'Empty uses #c4c4c4.'
+    colors.input_border_focus:
+      type: colorpicker
+      default: '#2E1A6A'
+      label: 'Input Border Focus'
+      help: 'Empty uses Indigo.'
+    colors.input_focus_glow:
+      type: colorpicker
+      default: '#FF3D5A80'
+      label: 'Input Focus Glow'
+      help: 'Empty uses Coral at 50%.'
+    colors.input_inset:
+      type: colorpicker
+      default: '#0000000F'
+      label: 'Input Inner Shadow'
+      help: 'Empty uses black at 6%.'
+    colors.required:
+      type: colorpicker
+      default: '#F3443F'
+      label: 'Required Marker'
+      help: 'Empty uses #F3443F.'
+    colors.button_glow:
+      type: colorpicker
+      default: '#FF3D5A40'
+      label: 'Primary Button Hover Glow'
+      help: 'Empty uses Coral at 25%.'
+    colors_header_footer_media_section:
+      type: section
+      title: 'Colours: Header, Footer and Media'
+      underline: true
+      text: 'Left empty, a setting uses the value shown in its help.'
+    colors.toggle_track:
+      type: colorpicker
+      default: '#FFF3C238'
+      label: 'After Dark Switch Track'
+      help: 'Empty uses Cream at 22%.'
+    colors.toggle_glow:
+      type: colorpicker
+      default: '#FF3D5A73'
+      label: 'After Dark Switch Glow'
+      help: 'Empty uses Coral at 45%.'
+    colors.footer_divider:
+      type: colorpicker
+      default: '#FFF3C24D'
+      label: 'Footer Divider'
+      help: 'Empty uses Cream at 30%.'
+    colors.scrollbar:
+      type: colorpicker
+      default: '#3A1A5A73'
+      label: 'Scrollbar'
+      help: 'Empty uses Plum at 45%.'
+    colors.play_icon:
+      type: colorpicker
+      default: '#FFFFFF'
+      label: 'Video Play Icon'
+      help: 'Empty uses #fff.'
+    colors.thumb_overlay:
+      type: colorpicker
+      default: '#FFFAE473'
+      label: 'Product Thumbnail Overlay'
+      help: 'Empty uses Paper at 45%.'
+    colors.caption_border:
+      type: colorpicker
+      default: '#FFF3C22E'
+      label: 'Lightbox Caption Border'
+      help: 'Empty uses Cream at 18%.'
+    colors.caption_bg:
+      type: colorpicker
+      default: '#0A0A1AAD'
+      label: 'Lightbox Caption Background'
+      help: 'Empty uses Night at 68%.'
+    colors.caption_bg_mobile:
+      type: colorpicker
+      default: '#0A0A1A99'
+      label: 'Lightbox Caption Background (Mobile)'
+      help: 'Empty uses Night at 60%.'
+    colors_product_cards_section:
+      type: section
+      title: 'Colours: Product Cards'
+      underline: true
+      text: 'Left empty, a setting uses the value shown in its help.'
+    colors.card_bg:
+      type: colorpicker
+      default: '#FFFFFF'
+      label: 'Card Background'
+      help: 'Empty uses #fff.'
+    colors.card_shadow_hover:
+      type: colorpicker
+      default: '#2E1A6A40'
+      label: 'Card Hover Shadow'
+      help: 'Empty uses Indigo at 25%.'
+    colors.card_title_blur:
+      type: colorpicker
+      default: '#00000099'
+      label: 'Card Title Hover Blur'
+      help: 'Empty uses black at 60%.'
+    colors.card_subtitle_blur:
+      type: colorpicker
+      default: '#C2304A99'
+      label: 'Card Subtitle Hover Blur'
+      help: 'Empty uses Coral Deep at 60%.'
+    colors.filter_active_text:
+      type: colorpicker
+      default: '#FFFFFF'
+      label: 'Active Filter Text'
+      help: 'Empty uses #fff.'
+    colors_knowledge_base_section:
+      type: section
+      title: 'Colours: Knowledge Base'
+      underline: true
+      text: 'Docs and chapter pages, and the Info, Warning, Note and Tip notices. Left empty, a setting uses the value shown in its help.'
+    colors.kb_bg:
+      type: colorpicker
+      default: '#00000000'
+      label: 'Background'
+      help: 'Empty uses transparent (Paper shows through).'
+    colors.kb_text:
+      type: colorpicker
+      default: '#54545F'
+      label: 'Text'
+      help: 'Empty uses Text.'
+    colors.kb_heading:
+      type: colorpicker
+      default: '#0A0A1A'
+      label: 'Headings'
+      help: 'Empty uses Night.'
+    colors.kb_link:
+      type: colorpicker
+      default: '#2E1A6A'
+      label: 'Links'
+      help: 'Empty uses Indigo.'
+    colors.kb_link_hover:
+      type: colorpicker
+      default: '#C2304A'
+      label: 'Link Hover'
+      help: 'Empty uses Coral Deep.'
+    colors.kb_home:
+      type: colorpicker
+      default: '#0A0A1A'
+      label: 'Sidebar Home Link'
+      help: 'Empty uses Night.'
+    colors.kb_nav:
+      type: colorpicker
+      default: '#54545F'
+      label: 'Sidebar Links'
+      help: 'Empty uses Text.'
+    colors.kb_nav_hover:
+      type: colorpicker
+      default: '#C2304A'
+      label: 'Sidebar Link Hover'
+      help: 'Empty uses Coral Deep.'
+    colors.kb_nav_active:
+      type: colorpicker
+      default: '#2E1A6A'
+      label: 'Sidebar Active Link'
+      help: 'Empty uses Indigo.'
+    colors.kb_breadcrumb:
+      type: colorpicker
+      default: '#54545F'
+      label: 'Breadcrumb'
+      help: 'Empty uses Text.'
+    colors.kb_breadcrumb_current:
+      type: colorpicker
+      default: '#0A0A1A'
+      label: 'Breadcrumb Current Page'
+      help: 'Empty uses Night.'
+    colors.kb_pagination:
+      type: colorpicker
+      default: '#2E1A6A'
+      label: 'Previous/Next Links'
+      help: 'Empty uses Indigo.'
+    colors.kb_chapter_title:
+      type: colorpicker
+      default: '#0A0A1A'
+      label: 'Chapter Title'
+      help: 'Empty uses Night.'
+    colors.kb_chapter_rule:
+      type: colorpicker
+      label: 'Chapter Title Underline'
+      help: 'Empty uses the palette gradient.'
+    colors.kb_notice_text:
+      type: colorpicker
+      default: '#666666'
+      label: 'Notice Text'
+      help: 'Empty uses #666.'
+    colors.kb_notice_label:
+      type: colorpicker
+      default: '#FFFFFF'
+      label: 'Notice Label'
+      help: 'Empty uses #fff.'
+    colors.kb_info_bar:
+      type: colorpicker
+      default: '#F0B37E'
+      label: 'Info Notice Bar'
+      help: 'Empty uses #F0B37E.'
+    colors.kb_info_bg:
+      type: colorpicker
+      default: '#FFF2DB'
+      label: 'Info Notice Background'
+      help: 'Empty uses #FFF2DB.'
+    colors.kb_warning_bar:
+      type: colorpicker
+      default: '#D9534FCC'
+      label: 'Warning Notice Bar'
+      help: 'Empty uses rgba(217, 83, 79, 0.8).'
+    colors.kb_warning_bg:
+      type: colorpicker
+      default: '#FAE2E2'
+      label: 'Warning Notice Background'
+      help: 'Empty uses #FAE2E2.'
+    colors.kb_note_bar:
+      type: colorpicker
+      default: '#6AB0DE'
+      label: 'Note Notice Bar'
+      help: 'Empty uses #6AB0DE.'
+    colors.kb_note_bg:
+      type: colorpicker
+      default: '#E7F2FA'
+      label: 'Note Notice Background'
+      help: 'Empty uses #E7F2FA.'
+    colors.kb_tip_bar:
+      type: colorpicker
+      default: '#5CB85CCC'
+      label: 'Tip Notice Bar'
+      help: 'Empty uses rgba(92, 184, 92, 0.8).'
+    colors.kb_tip_bg:
+      type: colorpicker
+      default: '#E6F9E6'
+      label: 'Tip Notice Background'
+      help: 'Empty uses #E6F9E6.'
     fonts_section:
       type: section
       title: Fonts
@@ -55,76 +429,202 @@ form:
       multiple: true
       sources: [site]
       help: 'Used by every setting below that has no font of its own.'
+    font_size.default:
+      type: number
+      label: 'Default Size'
+      append: pt
+      validate:
+        type: number
+        min: 1
+        max: 500
+      help: 'Font size in points. Empty uses the theme size.'
     fonts.body:
       type: media
       label: 'Body'
       multiple: true
       sources: [site]
       help: 'Body text.'
+    font_size.body:
+      type: number
+      label: 'Body Size'
+      append: pt
+      validate:
+        type: number
+        min: 1
+        max: 500
+      help: 'Font size in points. Empty uses the theme size.'
     fonts.h1:
       type: media
       label: 'Heading 1'
       multiple: true
       sources: [site]
+    font_size.h1:
+      type: number
+      label: 'Heading 1 Size'
+      append: pt
+      validate:
+        type: number
+        min: 1
+        max: 500
+      help: 'Font size in points. Empty uses the theme size.'
     fonts.h2:
       type: media
       label: 'Heading 2'
       multiple: true
       sources: [site]
+    font_size.h2:
+      type: number
+      label: 'Heading 2 Size'
+      append: pt
+      validate:
+        type: number
+        min: 1
+        max: 500
+      help: 'Font size in points. Empty uses the theme size.'
     fonts.h3:
       type: media
       label: 'Heading 3'
       multiple: true
       sources: [site]
+    font_size.h3:
+      type: number
+      label: 'Heading 3 Size'
+      append: pt
+      validate:
+        type: number
+        min: 1
+        max: 500
+      help: 'Font size in points. Empty uses the theme size.'
     fonts.h4:
       type: media
       label: 'Heading 4'
       multiple: true
       sources: [site]
+    font_size.h4:
+      type: number
+      label: 'Heading 4 Size'
+      append: pt
+      validate:
+        type: number
+        min: 1
+        max: 500
+      help: 'Font size in points. Empty uses the theme size.'
     fonts.h5:
       type: media
       label: 'Heading 5'
       multiple: true
       sources: [site]
+    font_size.h5:
+      type: number
+      label: 'Heading 5 Size'
+      append: pt
+      validate:
+        type: number
+        min: 1
+        max: 500
+      help: 'Font size in points. Empty uses the theme size.'
     fonts.h6:
       type: media
       label: 'Heading 6'
       multiple: true
       sources: [site]
+    font_size.h6:
+      type: number
+      label: 'Heading 6 Size'
+      append: pt
+      validate:
+        type: number
+        min: 1
+        max: 500
+      help: 'Font size in points. Empty uses the theme size.'
     fonts.code:
       type: media
       label: 'Code'
       multiple: true
       sources: [site]
       help: 'Code and preformatted text.'
+    font_size.code:
+      type: number
+      label: 'Code Size'
+      append: pt
+      validate:
+        type: number
+        min: 1
+        max: 500
+      help: 'Font size in points. Empty uses the theme size.'
     fonts.navbar:
       type: media
       label: 'Navigation Bar'
       multiple: true
       sources: [site]
       help: 'Navigation links and the burger menu.'
+    font_size.navbar:
+      type: number
+      label: 'Navigation Bar Size'
+      append: pt
+      validate:
+        type: number
+        min: 1
+        max: 500
+      help: 'Font size in points. Empty uses the theme size.'
     fonts.logo:
       type: media
       label: 'Logo Text'
       multiple: true
       sources: [site]
       help: 'The site title at the top left.'
+    font_size.logo:
+      type: number
+      label: 'Logo Text Size'
+      append: pt
+      validate:
+        type: number
+        min: 1
+        max: 500
+      help: 'Font size in points. Empty uses the theme size.'
     fonts.footer:
       type: media
       label: 'Footer'
       multiple: true
       sources: [site]
+    font_size.footer:
+      type: number
+      label: 'Footer Size'
+      append: pt
+      validate:
+        type: number
+        min: 1
+        max: 500
+      help: 'Font size in points. Empty uses the theme size.'
     fonts.buttons:
       type: media
       label: 'Buttons'
       multiple: true
       sources: [site]
+    font_size.buttons:
+      type: number
+      label: 'Buttons Size'
+      append: pt
+      validate:
+        type: number
+        min: 1
+        max: 500
+      help: 'Font size in points. Empty uses the theme size.'
     fonts.cards:
       type: media
       label: 'Product Cards'
       multiple: true
       sources: [site]
       help: 'Text on product cards.'
+    font_size.cards:
+      type: number
+      label: 'Product Cards Size'
+      append: pt
+      validate:
+        type: number
+        min: 1
+        max: 500
+      help: 'Base font size in points; card title, subtitle and price scale from it. Empty uses 12pt.'
     link_section:
       type: section
       title: Product Tile Columns

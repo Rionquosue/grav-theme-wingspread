@@ -12,12 +12,13 @@
 .card {
   position: relative;
   display: block;
-  background: #fff;
+  background: var(--ws-card-bg);
+  font-size: 16px;               /* card text sizes are in em of this, so the Product Cards size scales them */
   box-shadow: 0 2px 20px var(--ws-shadow);
   transition: box-shadow 0.35s var(--ws-ease), transform 0.35s var(--ws-ease);
 }
 .card:hover {
-  box-shadow: 0 12px 40px rgba(46, 26, 106, 0.25);
+  box-shadow: 0 12px 40px var(--ws-card-shadow-hover);
   transform: translateY(-2px);
 }
 .card,
@@ -68,7 +69,7 @@ opacity: 0.6;
 .card__title {
   padding: 0 0 10px 0;
   margin: 0;
-  font-size: 22px;
+  font-size: 1.375em;
   color: var(--ws-night);
   font-weight: bold;
 }
@@ -85,7 +86,7 @@ opacity: 0.6;
   overflow: hidden;
   text-overflow: ellipsis;
   color: var(--ws-coral-deep);
-  font-size: 19px;
+  font-size: 1.1875em;
 }
 .card:hover .card__subtitle {
   -webkit-animation: subtitleBlur 0.3s;
@@ -95,7 +96,7 @@ opacity: 0.6;
 @-webkit-keyframes titleBlur {
   0% {
     opacity: 0.6;
-    text-shadow: 0px 5px 5px rgba(0, 0, 0, 0.6);
+    text-shadow: 0px 5px 5px var(--ws-card-title-blur);
   }
   100% {
     opacity: 1;
@@ -106,7 +107,7 @@ opacity: 0.6;
 @keyframes titleBlur {
   0% {
     opacity: 0.6;
-    text-shadow: 0px 5px 5px rgba(0, 0, 0, 0.6);
+    text-shadow: 0px 5px 5px var(--ws-card-title-blur);
   }
   100% {
     opacity: 1;
@@ -116,21 +117,21 @@ opacity: 0.6;
 @-webkit-keyframes subtitleBlur {
   0% {
     opacity: 0.6;
-    text-shadow: 0px 5px 5px rgba(194, 48, 74, 0.6);
+    text-shadow: 0px 5px 5px var(--ws-card-subtitle-blur);
   }
   100% {
     opacity: 1;
-    text-shadow: 0px 5px 5px rgba(194, 48, 74, 0);
+    text-shadow: 0px 5px 5px transparent;
   }
 }
 @keyframes subtitleBlur {
   0% {
     opacity: 0.6;
-    text-shadow: 0px 5px 5px rgba(194, 48, 74, 0.6);
+    text-shadow: 0px 5px 5px var(--ws-card-subtitle-blur);
   }
   100% {
     opacity: 1;
-    text-shadow: 0px 5px 5px rgba(194, 48, 74, 0);
+    text-shadow: 0px 5px 5px transparent;
   }
 }
 
@@ -157,7 +158,7 @@ opacity: 0.6;
 }
 .card__price {
   color: var(--ws-night);
-  font-size: 18px;
+  font-size: 1.125em;
   font-weight: 600;
 }
 .card__stores {
@@ -204,7 +205,7 @@ opacity: 0.6;
 .ws-toggle[aria-pressed="true"] {
   border-color: var(--ws-coral-deep);
   background: var(--ws-coral-deep);
-  color: #fff;
+  color: var(--ws-filter-active-text);
 }
 .ws-toggle:focus-visible {
   outline: 2px solid var(--ws-coral);

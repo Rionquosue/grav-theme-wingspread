@@ -16,6 +16,8 @@
     {{ assets.css()|raw }}
     {% set fonts_css = theme_fonts_css() %}
     {% if fonts_css %}<style>{{ fonts_css|raw }}</style>{% endif %}
+    {% set colors_css = theme_colors_css() %}
+    {% if colors_css %}<style>{{ colors_css|raw }}</style>{% endif %}
   </head>
 <body class="{% block body_classes %}{% endblock %}">
   <div class="wrapper">
