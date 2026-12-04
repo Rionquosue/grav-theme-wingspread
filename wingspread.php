@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Grav\Theme;
 
+use Grav\Common\Data\Blueprint;
+use Grav\Common\Grav;
 use Grav\Common\Page\Interfaces\PageInterface;
 use Grav\Common\Page\Media;
 use Grav\Common\Page\Medium\Medium;
@@ -96,8 +98,51 @@ class Wingspread extends Theme
     public static function getSubscribedEvents(): array
     {
         return [
+            'onThemeInitialized' => ['onThemeInitialized', 0],
             'onTwigInitialized' => ['onTwigInitialized', 0],
         ];
+    }
+
+    /** Lets the product blueprint's Store dropdown read its options from storeOptions(). */
+    public function onThemeInitialized(): void
+    {
+        Blueprint::addAllowedDynamicCallable(self::class . '::storeOptions');
+    }
+
+    /**
+     * The Store dropdown's options: the name of each store in the theme's Stores setting.
+     *
+     * @return array<string, string>
+     */
+    public static function storeOptions(): array
+    {
+        $options = [];
+        foreach ((array) Grav::instance()['config']->get('themes.wingspread.stores', []) as $store) {
+            $name = trim((string) ($store['name'] ?? ''));
+            if ($name !== '') {
+                $options[$name] = $name;
+            }
+        }
+
+        return $options;
+    }
+
+    /**
+     * The icon set for a store in the theme's Stores setting, or null when it has none.
+     *
+     * @return array{url: string, type: string, alt: string, description: string, width: int, height: int, medium: ?Medium}|null
+     */
+    public function storeIcon(string $name): ?array
+    {
+        foreach ((array) $this->grav['config']->get('themes.wingspread.stores', []) as $store) {
+            if (trim((string) ($store['name'] ?? '')) === $name) {
+                $icon = $this->mediaItem((string) ($store['icon'] ?? ''));
+
+                return $icon !== null && \in_array($icon['type'], ['image', 'animated', 'vector'], true) ? $icon : null;
+            }
+        }
+
+        return null;
     }
 
     public function onTwigInitialized(): void
@@ -112,6 +157,7 @@ class Wingspread extends Theme
         $twig->addFunction(new TwigFunction('theme_colors_css', $this->colorsCss(...)));
         $twig->addFunction(new TwigFunction('site_favicon', $this->siteFavicon(...)));
         $twig->addFunction(new TwigFunction('theme_background_css', $this->backgroundCss(...)));
+        $twig->addFunction(new TwigFunction('store_icon', $this->storeIcon(...)));
     }
 
     /**

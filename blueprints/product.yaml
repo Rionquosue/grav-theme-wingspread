@@ -26,7 +26,7 @@ form:
             header.price:
               type: number
               label: Price
-              help: Shown when the product has no Jinxxy or itch.io ID, or when Price Mode is Manual.
+              help: Shown when no Storefront Link has a Jinxxy or itch.io Product ID, or when Price Mode is Manual.
               validate:
                 min: 0
             header.price_mode:
@@ -49,29 +49,23 @@ form:
                 '': Plugin setting
                 jinxxy: Jinxxy
                 itch: itch.io
-            header.jinxxy_id:
-              type: text
-              label: Jinxxy Product ID
-              help: For the Store Sync plugin's price, sales and release date.
-            header.itch_id:
-              type: text
-              label: Game/Asset ID
-              help: For the Store Sync plugin's price, sales and release date.
             header.stores:
               name: stores
               type: list
               label: Storefront Links
               fields:
-                .title:
-                  type: text
-                  label: Title
+                .store:
+                  type: select
+                  label: Store
+                  help: The stores and their icons are set in the theme settings (Stores).
+                  data-options@: '\Grav\Theme\Wingspread::storeOptions'
                 .url:
                   type: text
-                  label: URL
-                .icon:
+                  label: Link
+                .product_id:
                   type: text
-                  label: Icon
-                  help: UIkit icon name, see https://getuikit.com/docs/icon
+                  label: Product ID
+                  help: The Jinxxy product ID or itch.io game ID, for the Store Sync plugin's price, sales and release date.
             header.support:
               type: text
               label: Support Page

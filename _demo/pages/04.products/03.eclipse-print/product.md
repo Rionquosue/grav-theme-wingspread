@@ -2,7 +2,7 @@
 title: 'Eclipse Print'
 subtitle: 'Two bodies lining up'
 stores:
-    - { title: 'Online Store', url: 'https://example.com/', icon: cart }
+    - { store: 'Online Store', url: 'https://example.com/' }
 support: /docs
 afterdark: true
 ---

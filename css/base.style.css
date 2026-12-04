@@ -641,6 +641,12 @@ form input {
   padding-left: var(--ws-product-buffer);
 }
 
+.ws-product__store-icon {
+  width: auto;
+  height: 20px;
+  vertical-align: middle;
+}
+
 /* Keeps the title clear of the modal's close button */
 .ws-product-modal .ws-product__info > :first-child {
   padding-right: 40px;

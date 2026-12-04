@@ -19,7 +19,7 @@
 {% set stores = [] %}
 {% for product in products %}
   {% set categories = categories|merge(product.taxonomy.category ?? []) %}
-  {% set stores = stores|merge((product.header.stores ?? [])|map(s => s.title)|filter(t => t)) %}
+  {% set stores = stores|merge((product.header.stores ?? [])|map(s => s.store)|filter(t => t)) %}
 {% endfor %}
 {% set categories = categories|array_unique|sort %}
 {% set stores = stores|array_unique|sort %}
@@ -89,10 +89,10 @@
               {% set price = storesync is defined ? info.price : (product.header.price ?? null) %}
               {% set price_text = storesync is defined ? info.price_formatted : (price is not null ? '$' ~ price|number_format(2) : null) %}
               {% set released = info.released ?? product.date %}
-              {% set product_stores = (product.header.stores ?? [])|filter(s => s.title and s.url) %}
+              {% set product_stores = (product.header.stores ?? [])|filter(s => s.store and s.url) %}
               <div data-title="{{ product.title }}" data-tagline="{{ product.header.subtitle }}"
                    data-categories="{{ (product.taxonomy.category ?? [])|json_encode|e('html_attr') }}"
-                   data-stores="{{ product_stores|map(s => s.title)|json_encode|e('html_attr') }}"
+                   data-stores="{{ product_stores|map(s => s.store)|json_encode|e('html_attr') }}"
                    data-price="{{ price }}" data-sales="{{ info.sales ?? 0 }}" data-released="{{ released }}">
                 <div class="card">
                   <a class="card__link" href="#product-{{ product.slug }}" uk-toggle aria-label="{{ product.title }}"></a>
@@ -107,7 +107,10 @@
                       {% if product_stores is not empty %}
                         <span class="card__stores">
                           {% for store in product_stores %}
-                            <a class="card__store" href="{{ store.url }}" target="_blank" rel="noopener" title="{{ store.title }}" aria-label="{{ store.title }}" uk-icon="icon: {{ store.icon ?: 'link' }}; ratio: 0.9"></a>
+                            {% set icon = store_icon(store.store) %}
+                            <a class="card__store" href="{{ store.url }}" target="_blank" rel="noopener" title="{{ store.store }}" aria-label="{{ store.store }}"{% if not icon %} uk-icon="icon: link; ratio: 0.9"{% endif %}>
+                              {%- if icon %}<img class="card__store-icon" src="{{ icon.url }}" alt="">{% endif -%}
+                            </a>
                           {% endfor %}
                         </span>
                       {% endif %}

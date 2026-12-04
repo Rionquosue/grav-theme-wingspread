@@ -56,6 +56,8 @@ font_size:                  # font size in pt per Fonts setting; empty uses the 
   buttons: ''
   cards: ''
 
+stores: []
+
 cardview:
   columns:
     small: 1

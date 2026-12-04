@@ -2,8 +2,8 @@
 title: 'Red Shoes'
 subtitle: 'Walk the brick road'
 stores:
-    - { title: Etsy, url: 'https://etsy.com/', icon: etsy }
-    - { title: 'Online Store', url: 'https://example.com/', icon: cart }
+    - { store: Etsy, url: 'https://etsy.com/' }
+    - { store: 'Online Store', url: 'https://example.com/' }
 support: /docs/products/red-shoes
 ---
 

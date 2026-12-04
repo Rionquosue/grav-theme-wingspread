@@ -2,7 +2,7 @@
 title: 'Starfield Lamp'
 subtitle: 'A warm glow under a night sky'
 stores:
-    - { title: Etsy, url: 'https://etsy.com/', icon: etsy }
+    - { store: Etsy, url: 'https://etsy.com/' }
 support: /docs
 afterdark: true
 ---

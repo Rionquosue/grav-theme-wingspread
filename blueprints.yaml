@@ -747,6 +747,22 @@ form:
       default: 3
       validate:
           type: text
+    stores_section:
+      type: section
+      title: Stores
+      underline: true
+    stores:
+      type: list
+      label: Stores
+      help: 'The stores products link to, each with its icon. A product picks its store from this list on its Storefront Links.'
+      fields:
+        .name:
+          type: text
+          label: Name
+        .icon:
+          type: media
+          label: Icon
+          sources: [site, url]
 
 
 

@@ -158,13 +158,11 @@ The products page shows its visible child `product` pages as cards, with filters
 ``` yaml
 title: 'Red Shoes'
 subtitle: 'Walk the brick road'
-jinxxy_id: 'abc123'
-itch_id: '1234567'
 taxonomy:
   category: [shoes]
 stores:
-  - { title: Jinxxy, url: 'https://jinxxy.com/creator/red-shoes', icon: cart }
-  - { title: itch.io, url: 'https://creator.itch.io/red-shoes', icon: play }
+  - { store: Jinxxy, url: 'https://jinxxy.com/creator/red-shoes', product_id: 'abc123' }
+  - { store: itch.io, url: 'https://creator.itch.io/red-shoes', product_id: '1234567' }
 support: /docs/products/red-shoes
 card: 'media://products/red-shoes-card.jpg'
 carousel:
@@ -175,28 +173,29 @@ carousel:
 
 * **Carousel** (Product tab in Admin2) picks the carousel's images and videos with Admin2's media picker: files from the site Media library, the product page's own media, or a URL. Add them with **Add media…** and set the order with each item's move earlier and move later buttons. One file in the Media library can be used by any number of products and gallery categories. With the field empty, the carousel shows every image and video in the product's own folder.
 * **Card** (Product tab in Admin2) picks the card's image with the same media picker. Empty uses the first image in the carousel.
-* A card shows its **Card** image, else the first image in the carousel (or the theme's **Default Card Image** setting, picked from the Media library or a URL; empty uses `images/default_card_image.jpg`), its title, its `subtitle` on one line, its price at the bottom left, and an icon link to each of its `stores`. On hover the text covers half of the card.
-* `icon` is a [UIkit icon](https://getuikit.com/docs/icon) name; a store without one gets the `link` icon.
+* A card shows its **Card** image, else the first image in the carousel (or the theme's **Default Card Image** setting, picked from the Media library or a URL; empty uses `images/default_card_image.jpg`), its title, its `subtitle` on up to two lines, its price at the bottom left, and an icon link to each of its `stores`. On hover the text covers half of the card.
+* **Storefront Links** (Product tab in Admin2): each link picks its **Store** from a dropdown of the theme's **Stores** setting, with its **Link** (`url`) and **Product ID** (`product_id`, for Store Sync).
+* **Stores** (theme settings) lists each store's **Name** and **Icon**, picked with the media picker from the Media library or a URL. The icon shows on the card and on the store's button in the product view. A store without an icon gets the `link` icon on the card and no icon on its button.
 * `support` is a site route or a full URL.
 
 ### Filters and sorting
 
 * **Search** matches the title and subtitle.
 * **Categories** lists each `taxonomy.category` of the shown cards as a toggle. With several on, a card must be in all of them; with none on, every card shows.
-* **Stores** lists each store `title` of the shown cards as a toggle, combined the same way.
+* **Stores** lists each store of the shown cards as a toggle, combined the same way.
 * **Price** keeps cards between the minimum and maximum; **Free only** keeps cards priced 0.
 * The sort menu orders cards by price (high to low or low to high), popularity (sales) or recent (release date). Cards without a price go last when sorting by price.
 * Cards float to their new places over 0.1 seconds as filters and sorting change.
 
 ### Price, sales and release date
 
-With the [Store Sync](https://github.com/Rionquosue/grav-plugin-storesync) plugin, a product with a `jinxxy_id` or `itch_id` takes its price, sales and release date from Jinxxy and itch.io:
+With the [Store Sync](https://github.com/Rionquosue/grav-plugin-storesync) plugin, a product with a **Product ID** on a Jinxxy or itch.io storefront link takes its price, sales and release date from Jinxxy and itch.io:
 
 * **Price:** by the plugin's price mode (highest, lowest, manual or one store), which a product page can override with `price_mode` and `price_source`.
 * **Popularity:** Jinxxy and itch.io sales added together.
 * **Recent:** the earliest store release date, or the page date when the stores have none.
 
-A product with neither ID uses its own `price` header. Without the plugin, every product uses its `price` header and the page date, and popularity has no sales to sort by.
+A product with no such ID uses its own `price` header. Without the plugin, every product uses its `price` header and the page date, and popularity has no sales to sort by.
 
 ### After Dark categories
 

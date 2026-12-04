@@ -79,12 +79,14 @@ opacity: 0.6;
 }
 
 .card__subtitle {
-  margin: 0;
-  padding: 0 0 10px 0;
-  /* One line: longer taglines end in an ellipsis. */
-  white-space: nowrap;
+  margin: 0 0 10px 0;
+  padding: 0;
+  /* Two lines: longer taglines end in an ellipsis. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
   color: var(--ws-coral-deep);
   font-size: 1.1875em;
 }
@@ -175,6 +177,11 @@ opacity: 0.6;
 .card__store:hover,
 .card__store:focus-visible {
   color: var(--ws-coral-deep);
+}
+.card__store-icon {
+  display: block;
+  width: auto;
+  height: 1.125em;
 }
 
 /* Store layout: filters on the left, sort above the cards. */
