@@ -176,6 +176,11 @@ carousel:
 * A card shows its **Card** image, else the first image in the carousel (or the theme's **Default Card Image** setting, picked from the Media library or a URL; empty uses `images/default_card_image.jpg`), its title, its `subtitle` on up to two lines, its price at the bottom left, and an icon link to each of its `stores`. On hover the text covers half of the card.
 * **Storefront Links** (Product tab in Admin2): each link picks its **Store** from a dropdown of the theme's **Stores** setting, with its **Link** (`url`) and **Product ID** (`product_id`, for Store Sync).
 * **Stores** (theme settings) lists each store's **Name** and **Icon**, picked with the media picker from the Media library or a URL. The icon shows on the card and on the store's button in the product view. A store without an icon gets the `link` icon on the card and no icon on its button.
+* The card's store icons follow the order of the theme's **Stores**. A product's `order` header changes it: the stores it lists come first, in that order, and the rest follow in the theme's order.
+
+``` yaml
+order: [itch.io, Jinxxy]
+```
 * `support` is a site route or a full URL.
 
 ### Filters and sorting

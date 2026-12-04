@@ -128,6 +128,39 @@ class Wingspread extends Theme
     }
 
     /**
+     * A product's storefront links that have a store and a link, in store order: the stores named in
+     * the product's `order` header first, in that order, then the theme's Stores order. Links to a
+     * store in neither keep their own order at the end.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function storeLinks(PageInterface $page): array
+    {
+        $header = (array) $page->header();
+        $rank = [];
+        foreach ([(array) ($header['order'] ?? []), array_keys(self::storeOptions())] as $names) {
+            foreach ($names as $name) {
+                $name = trim((string) $name);
+                if ($name !== '' && !isset($rank[$name])) {
+                    $rank[$name] = \count($rank);
+                }
+            }
+        }
+
+        $sorted = [];
+        foreach (array_values((array) ($header['stores'] ?? [])) as $i => $link) {
+            $link = (array) $link;
+            $store = trim((string) ($link['store'] ?? ''));
+            if ($store !== '' && trim((string) ($link['url'] ?? '')) !== '') {
+                $sorted[] = [$rank[$store] ?? PHP_INT_MAX, $i, $link];
+            }
+        }
+        usort($sorted, static fn (array $a, array $b): int => [$a[0], $a[1]] <=> [$b[0], $b[1]]);
+
+        return array_column($sorted, 2);
+    }
+
+    /**
      * The icon set for a store in the theme's Stores setting, or null when it has none.
      *
      * @return array{url: string, type: string, alt: string, description: string, width: int, height: int, medium: ?Medium}|null
@@ -158,6 +191,7 @@ class Wingspread extends Theme
         $twig->addFunction(new TwigFunction('site_favicon', $this->siteFavicon(...)));
         $twig->addFunction(new TwigFunction('theme_background_css', $this->backgroundCss(...)));
         $twig->addFunction(new TwigFunction('store_icon', $this->storeIcon(...)));
+        $twig->addFunction(new TwigFunction('store_links', $this->storeLinks(...)));
     }
 
     /**

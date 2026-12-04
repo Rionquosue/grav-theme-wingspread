@@ -89,7 +89,7 @@
               {% set price = storesync is defined ? info.price : (product.header.price ?? null) %}
               {% set price_text = storesync is defined ? info.price_formatted : (price is not null ? '$' ~ price|number_format(2) : null) %}
               {% set released = info.released ?? product.date %}
-              {% set product_stores = (product.header.stores ?? [])|filter(s => s.store and s.url) %}
+              {% set product_stores = store_links(product) %}
               <div data-title="{{ product.title }}" data-tagline="{{ product.header.subtitle }}"
                    data-categories="{{ (product.taxonomy.category ?? [])|json_encode|e('html_attr') }}"
                    data-stores="{{ product_stores|map(s => s.store)|json_encode|e('html_attr') }}"
