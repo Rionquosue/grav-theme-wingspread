@@ -55,7 +55,7 @@ form:
               help: For the Store Sync plugin's price, sales and release date.
             header.itch_id:
               type: text
-              label: itch.io Game ID
+              label: Game/Asset ID
               help: For the Store Sync plugin's price, sales and release date.
             header.stores:
               name: stores

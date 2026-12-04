@@ -5,13 +5,10 @@ version: 0.2.2
 description: "Wingspread is a portfolio, gallery, product and documentation theme for **Grav** CMS built with UIkit and PhotoSwipe"
 icon: list-alt
 author:
-  name: Daniel James
-  email: danieljames@chiefqualakon.net
-  url: http://chiefqualakon.net
-homepage: https://github.com/khanduras/grav-theme-cardstack
-demo: http://demos.chiefqualakon.net/cardstack
+  name: Rionquosue
+  url: https://github.com/Rionquosue
+homepage: https://github.com/Rionquosue
 keywords: theme, uikit, photoswipe, portfolio, gallery, products, documentation
-bugs: https://github.com/khanduras/grav-theme-cardstack/issues
 license: MIT
 
 dependencies:
