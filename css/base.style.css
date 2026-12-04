@@ -863,6 +863,23 @@ a:hover, .uk-link:hover {
   background: var(--ws-paper);
 }
 
+/* A product's own Background Override in its product view (--ws-product-bg is set on the modal).
+   The page's background rules, when it has an image, use the same variable. */
+.ws-product-modal--bg .uk-modal-dialog {
+  background: var(--ws-product-bg) center / cover no-repeat fixed, var(--ws-paper);
+}
+
+.ws-product-modal--bg .uk-modal-close-full {
+  background: transparent;
+}
+
+.ws-product-modal--bg .ws-product-frame {
+  background: color-mix(in srgb, var(--ws-paper) var(--ws-frame-opacity, 85%), transparent);
+  border-radius: 8px;
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+
 .uk-slidenav {
   transition: color var(--ws-duration) var(--ws-ease), opacity var(--ws-duration) var(--ws-ease);
 }

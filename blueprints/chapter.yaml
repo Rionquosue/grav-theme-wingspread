@@ -2,3 +2,15 @@ title: Chapter
 '@extends':
     type: default
     context: blueprints://pages
+
+form:
+  fields:
+    tabs:
+      fields:
+        options:
+          fields:
+            header.background_override:
+              type: media
+              label: Background Override
+              sources: [page, site, url]
+              help: 'Background image for this page, from this page, the Media library or a URL. Replaces the theme''s Global Background.'

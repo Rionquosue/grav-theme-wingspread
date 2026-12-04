@@ -40,8 +40,8 @@ contact_email: 'me@example.com'   # footer "Contact Me" mailto link; hidden when
 terms_route: '/terms'             # footer "Terms & Conditions" link
 licence_route: '/licence'         # footer "Licence" link
 default_card_image: ''            # product card image when a product has none: media://… or a URL; empty uses images/default_card_image.jpg
-background_image: ''              # image shown instead of the Page Background colour; media://… or a URL
-background_frame_opacity: 85      # % opacity of the frame behind a page's text when a Background Image is set
+background_image: ''              # Global Background: image shown instead of the Page Background colour, except on docs; media://… or a URL
+background_frame_opacity: 85      # % opacity of the frame behind a page's text when a background image is shown
 logo: ''                          # Logo Override: image shown instead of the favicon, beside the site title; media://… or a URL
 logo_size: 36                     # logo height in pt (Logo Override image, or the favicon without one)
 logo_underline: true              # underline the site title in the navigation bar
@@ -86,7 +86,7 @@ Each setting also has a **Size** in points (pt). Sizes don't fall back: an empty
 
 The **Colours** sections of the theme settings use Admin2's colour picker, with an alpha slider for transparent colours.
 
-* **Background Image** (in the Palette section) replaces the Page Background colour on every page and in the product view. The image covers the window and stays still while the page scrolls. Empty uses the Page Background colour, which also shows while the image loads. With an image set, the main area of every page that has text sits in one frame of the Page Background colour, at **Background Image Frame Opacity** (0 to 100%, default 85); the product view gets the same frame. A page with no text gets no frame.
+* **Global Background** (in the Palette section) replaces the Page Background colour on every page and in the product view, except Docs and Chapter pages. Each page's **Background Override** (Options tab, on every Wingspread page template) replaces it on that page, docs included; a product's override also shows in its product view on the products page. The image covers the window and stays still while the page scrolls. Empty uses the Page Background colour, which also shows while the image loads. With a background image shown, the main area of every page that has text sits in one frame of the Page Background colour, at **Background Frame Opacity** (0 to 100%, default 85); the product view gets the same frame. A page with no text gets no frame.
 * **Palette:** Dark, Primary, Subtle Accent, Accent, Accent Text, Highlight, Light Text, Muted Light Text, Page Background, Body Text and Card Shadow, each named for what it colours (its help lists where it is used). Every other colour of the theme is set from these.
 * **Fonts:** a text colour for each kind of text in Fonts (Default, Body, Heading 1 to 6, Code, Navigation Bar, Logo Text, Footer, Buttons, Product Cards). Buttons covers the text of every button, and Product Cards the card title, subtitle and price. Navigation Bar and Footer set the resting link colour; hover and the active link keep Light Text.
 * **Content**, **Forms**, **Header, Footer and Media**, **Product Cards:** single parts of the site, such as code blocks, input borders, the After Dark switch, lightbox captions and the card background.

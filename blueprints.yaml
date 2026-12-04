@@ -124,19 +124,19 @@ form:
           help: 'Page background.'
         background_image:
           type: media
-          label: 'Background Image'
+          label: 'Global Background'
           sources: [site, url]
-          help: 'Replaces the Page Background colour on every page and in the product view, from the Media library or a URL. Empty uses the Page Background colour.'
+          help: 'Replaces the Page Background colour on every page and in the product view, except Docs and Chapter pages, from the Media library or a URL. A page''s Background Override (Options tab) replaces it on that page. Empty uses the Page Background colour.'
         background_frame_opacity:
           type: number
-          label: 'Background Image Frame Opacity'
+          label: 'Background Frame Opacity'
           append: '%'
           default: 85
           validate:
             type: number
             min: 0
             max: 100
-          help: 'With a Background Image, the main area of a page with text sits in a frame of the Page Background colour at this opacity. Pages without text get no frame. 0 hides the frame.'
+          help: 'With a background image, the main area of a page with text sits in a frame of the Page Background colour at this opacity. Pages without text get no frame. 0 hides the frame.'
         colors.text:
           type: colorpicker
           label: 'Body Text'

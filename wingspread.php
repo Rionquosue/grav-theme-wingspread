@@ -190,6 +190,7 @@ class Wingspread extends Theme
         $twig->addFunction(new TwigFunction('theme_colors_css', $this->colorsCss(...)));
         $twig->addFunction(new TwigFunction('site_favicon', $this->siteFavicon(...)));
         $twig->addFunction(new TwigFunction('theme_background_css', $this->backgroundCss(...)));
+        $twig->addFunction(new TwigFunction('background_url', $this->backgroundUrl(...)));
         $twig->addFunction(new TwigFunction('store_icon', $this->storeIcon(...)));
         $twig->addFunction(new TwigFunction('store_links', $this->storeLinks(...)));
     }
@@ -269,26 +270,55 @@ class Wingspread extends Theme
      * Values with characters a CSS colour can't contain are skipped.
      */
     /**
-     * CSS for the Background Image setting: the image covers the page behind everything, and the product view.
-     * The Page Background colour stays underneath it. A frame in the Page Background colour, at the
-     * Frame Opacity, sits behind the main area of pages that have text, and behind the product view.
-     * Empty when no image is set.
+     * URL of a page's background image: its Background Override, otherwise the Global Background,
+     * which the docs (Docs and Chapter pages) leave out. With $global false, only the override.
+     * The current page when none is given. Null without an image.
+     */
+    public function backgroundUrl(?PageInterface $page = null, bool $global = true): ?string
+    {
+        $page ??= $this->grav['page'] ?? null;
+        $override = $page ? $this->imageUrl((string) ($page->header()->background_override ?? ''), $page) : null;
+        if ($override !== null || !$global) {
+            return $override;
+        }
+        if ($page && \in_array($page->template(), self::DOCS_TEMPLATES, true)) {
+            return null;
+        }
+
+        return $this->imageUrl((string) $this->grav['config']->get('themes.wingspread.background_image', ''));
+    }
+
+    private function imageUrl(string $item, ?PageInterface $page = null): ?string
+    {
+        $image = $this->mediaItem($item, $page);
+
+        return $image !== null && \in_array($image['type'], ['image', 'animated', 'vector'], true) ? $image['url'] : null;
+    }
+
+    /**
+     * CSS for the current page's background image (see backgroundUrl): the image covers the page behind
+     * everything, and the product view. The Page Background colour stays underneath it. A frame in the
+     * Page Background colour, at the Frame Opacity, sits behind the main area of pages that have text,
+     * and behind the product view. A product's own Background Override is set on its product view as
+     * --ws-product-bg (see products.html.twig) and replaces the page's image there.
      */
     public function backgroundCss(): string
     {
-        $image = $this->mediaItem((string) $this->grav['config']->get('themes.wingspread.background_image', ''));
-        if ($image === null || !\in_array($image['type'], ['image', 'animated', 'vector'], true)) {
-            return '';
-        }
-        $url = '"' . addcslashes($image['url'], "\"\\\n\r") . '"';
         $opacity = $this->grav['config']->get('themes.wingspread.background_frame_opacity', 85);
         $opacity = is_numeric($opacity) ? max(0, min(100, 0 + $opacity)) : 85;
+        $css = ":root { --ws-frame-opacity: {$opacity}%; }";
 
-        return "body, .wrapper { background: transparent; }\n"
+        $image = $this->backgroundUrl();
+        if ($image === null) {
+            return $css;
+        }
+        $url = '"' . addcslashes($image, "\"\\\n\r") . '"';
+
+        return $css . "\nbody, .wrapper { background: transparent; }\n"
             . "body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: url({$url}) center / cover no-repeat; pointer-events: none; }\n"
-            . ".ws-product-modal .uk-modal-dialog { background: url({$url}) center / cover no-repeat fixed, var(--ws-paper); }\n"
+            . ".ws-product-modal .uk-modal-dialog { background: var(--ws-product-bg, url({$url})) center / cover no-repeat fixed, var(--ws-paper); }\n"
             . ".ws-product-modal .uk-modal-close-full { background: transparent; }\n"
-            . ".ws-main--text > .uk-section > .uk-container, .ws-product-modal .ws-product-frame { background: color-mix(in srgb, var(--ws-paper) {$opacity}%, transparent); border-radius: 8px; padding-top: 30px; padding-bottom: 30px; }";
+            . ".ws-main--text > .uk-section > .uk-container, .ws-product-modal .ws-product-frame { background: color-mix(in srgb, var(--ws-paper) var(--ws-frame-opacity), transparent); border-radius: 8px; padding-top: 30px; padding-bottom: 30px; }";
     }
 
     public function colorsCss(): string
