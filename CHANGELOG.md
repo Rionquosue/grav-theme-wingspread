@@ -1,3 +1,16 @@
+# v0.2.10
+## 12/04/2026
+
+1. [](#new)
+    * Gallery sub-categories: Gallery Category pages inside a category, shown as a row of buttons (`subcategories.display: tab`) or as sections under headings (`section`), in the order set by `subcategories.order`
+    * **Background Override** (Options tab) on every Wingspread page template replaces the global background on that page; a product's override also shows in its product view
+1. [](#improved)
+    * **Background Image** is now **Global Background** and no longer applies to Docs and Chapter pages
+    * The colour and font sections of the theme settings collapse
+    * Card store icons follow the order of the theme's Stores; a product's `order` header (a list of stores) puts those stores first
+1. [](#bugfix)
+    * Firefox's "Always underline links" setting no longer underlines the logo text
+
 # v0.2.9
 ## 12/04/2026
 
