@@ -6,6 +6,7 @@ licence_route: '/licence'   # page linked as Licence in the footer
 default_card_image: ''      # media picker value (media://… or a URL) for cards with no image; empty uses images/default_card_image.jpg
 
 logo: ''                    # media picker value (media://… or a URL) shown in the navigation bar instead of the favicon
+background_image: ''        # media picker value (media://… or a URL) shown instead of the Page Background colour
 logo_size: ''               # logo height in pt (override image, or the favicon without one); empty uses the theme size
 logo_underline: true        # underline the site title in the navigation bar
 

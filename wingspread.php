@@ -111,6 +111,7 @@ class Wingspread extends Theme
         $twig->addFunction(new TwigFunction('theme_fonts_css', $this->fontsCss(...)));
         $twig->addFunction(new TwigFunction('theme_colors_css', $this->colorsCss(...)));
         $twig->addFunction(new TwigFunction('site_favicon', $this->siteFavicon(...)));
+        $twig->addFunction(new TwigFunction('theme_background_css', $this->backgroundCss(...)));
     }
 
     /**
@@ -187,6 +188,24 @@ class Wingspread extends Theme
      * and a color rule for each Fonts kind with a font_<kind> colour.
      * Values with characters a CSS colour can't contain are skipped.
      */
+    /**
+     * CSS for the Background Image setting: the image covers the page behind everything, and the product view.
+     * The Page Background colour stays underneath it. Empty when no image is set.
+     */
+    public function backgroundCss(): string
+    {
+        $image = $this->mediaItem((string) $this->grav['config']->get('themes.wingspread.background_image', ''));
+        if ($image === null || !\in_array($image['type'], ['image', 'animated', 'vector'], true)) {
+            return '';
+        }
+        $url = '"' . addcslashes($image['url'], "\"\\\n\r") . '"';
+
+        return "body, .wrapper { background: transparent; }\n"
+            . "body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: url({$url}) center / cover no-repeat; pointer-events: none; }\n"
+            . ".ws-product-modal .uk-modal-dialog { background: url({$url}) center / cover no-repeat fixed, var(--ws-paper); }\n"
+            . '.ws-product-modal .uk-modal-close-full { background: transparent; }';
+    }
+
     public function colorsCss(): string
     {
         $declarations = [];

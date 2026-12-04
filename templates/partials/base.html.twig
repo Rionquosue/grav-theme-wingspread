@@ -16,6 +16,8 @@
     {{ assets.css()|raw }}
     {% set fonts_css = theme_fonts_css() %}
     {% if fonts_css %}<style>{{ fonts_css|raw }}</style>{% endif %}
+    {% set background_css = theme_background_css() %}
+    {% if background_css %}<style>{{ background_css|raw }}</style>{% endif %}
     {% set colors_css = theme_colors_css() %}
     {% if colors_css %}<style>{{ colors_css|raw }}</style>{% endif %}
   </head>

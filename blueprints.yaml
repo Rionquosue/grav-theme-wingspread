@@ -119,6 +119,11 @@ form:
       label: 'Page Background'
       default: '#FFFAE4'
       help: 'Page background.'
+    background_image:
+      type: media
+      label: 'Background Image'
+      sources: [site, url]
+      help: 'Replaces the Page Background colour on every page and in the product view, from the Media library or a URL. Empty uses the Page Background colour.'
     colors.text:
       type: colorpicker
       label: 'Body Text'
