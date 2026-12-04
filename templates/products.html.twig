@@ -126,7 +126,9 @@
     <div id="product-{{ product.slug }}" class="ws-product-modal uk-modal-full" uk-modal="container: false">
       <div class="uk-modal-dialog uk-modal-body">
         <button class="uk-modal-close-full uk-close-large" type="button" uk-close aria-label="{{ 'THEME_WINGSPREAD.CLOSE'|t }}"></button>
-        {% include 'partials/product-detail.html.twig' with { modal: true } %}
+        <div class="ws-product-frame">
+          {% include 'partials/product-detail.html.twig' with { modal: true } %}
+        </div>
       </div>
     </div>
   {% endfor %}

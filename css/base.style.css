@@ -611,6 +611,13 @@ form input {
   min-height: 100dvh;
 }
 
+.ws-product-modal .ws-product-frame {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
 .ws-product-modal .ws-product {
   flex: 1;
   min-height: 0;

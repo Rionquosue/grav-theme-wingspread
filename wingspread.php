@@ -190,7 +190,9 @@ class Wingspread extends Theme
      */
     /**
      * CSS for the Background Image setting: the image covers the page behind everything, and the product view.
-     * The Page Background colour stays underneath it. Empty when no image is set.
+     * The Page Background colour stays underneath it. A frame in the Page Background colour, at the
+     * Frame Opacity, sits behind the main area of pages that have text, and behind the product view.
+     * Empty when no image is set.
      */
     public function backgroundCss(): string
     {
@@ -199,11 +201,14 @@ class Wingspread extends Theme
             return '';
         }
         $url = '"' . addcslashes($image['url'], "\"\\\n\r") . '"';
+        $opacity = $this->grav['config']->get('themes.wingspread.background_frame_opacity', 85);
+        $opacity = is_numeric($opacity) ? max(0, min(100, 0 + $opacity)) : 85;
 
         return "body, .wrapper { background: transparent; }\n"
             . "body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: url({$url}) center / cover no-repeat; pointer-events: none; }\n"
             . ".ws-product-modal .uk-modal-dialog { background: url({$url}) center / cover no-repeat fixed, var(--ws-paper); }\n"
-            . '.ws-product-modal .uk-modal-close-full { background: transparent; }';
+            . ".ws-product-modal .uk-modal-close-full { background: transparent; }\n"
+            . ".ws-main--text > .uk-section > .uk-container, .ws-product-modal .ws-product-frame { background: color-mix(in srgb, var(--ws-paper) {$opacity}%, transparent); border-radius: 8px; padding-top: 30px; padding-bottom: 30px; }";
     }
 
     public function colorsCss(): string

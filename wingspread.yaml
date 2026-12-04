@@ -7,6 +7,7 @@ default_card_image: ''      # media picker value (media://… or a URL) for card
 
 logo: ''                    # media picker value (media://… or a URL) shown in the navigation bar instead of the favicon
 background_image: ''        # media picker value (media://… or a URL) shown instead of the Page Background colour
+background_frame_opacity: 85 # % opacity of the Page Background colour frame behind text when a Background Image is set
 logo_size: ''               # logo height in pt (override image, or the favicon without one); empty uses the theme size
 logo_underline: true        # underline the site title in the navigation bar
 

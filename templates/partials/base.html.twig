@@ -55,8 +55,11 @@
       </div>
     </header>
 
-    <main class="ws-main" data-afterdark-region="main">
-      {% block content %}{% endblock %}
+    {# Rendered first so the main area can be marked when it has text (the Background Image frame uses it) #}
+    {% set main_html = block('content') %}
+    <main class="ws-main{{ main_html|striptags|replace({'&nbsp;': ''})|trim ? ' ws-main--text' }}" data-afterdark-region="main">
+      {{ main_html|raw }}
+      {% if false %}{% block content %}{% endblock %}{% endif %}
     </main>
 
     {% include 'partials/footer.html.twig' %}
