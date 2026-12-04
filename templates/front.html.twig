@@ -7,7 +7,7 @@
   <section class="ws-socials uk-section">
     <div class="uk-container">
       {% if page.content %}
-        <div class="uk-text-center uk-margin-medium-bottom">{{ page.content|raw }}</div>
+        <div class="ws-socials__content uk-text-center uk-margin-medium-bottom">{{ page.content|raw }}</div>
       {% endif %}
       <ul class="ws-socials__list">
         {% for link in page.header.links ?? [] %}

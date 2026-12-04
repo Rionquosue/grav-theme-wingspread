@@ -343,7 +343,9 @@ class Wingspread extends Theme
             . "body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: url({$url}) center / cover no-repeat; pointer-events: none; }\n"
             . ".ws-product-modal .uk-modal-dialog { background: var(--ws-product-bg, url({$url})) center / cover no-repeat fixed, var(--ws-background); }\n"
             . ".ws-product-modal .uk-modal-close-full { background: transparent; }\n"
-            . ".ws-main--text > .uk-section > .uk-container, .ws-product-modal .ws-product-frame { background: color-mix(in srgb, var(--ws-background) var(--ws-frame-opacity), transparent); border-radius: 8px; padding-top: 30px; padding-bottom: 30px; }";
+            . ".ws-main--text > .uk-section:not(.ws-socials) > .uk-container, .ws-product-modal .ws-product-frame { background: color-mix(in srgb, var(--ws-background) var(--ws-frame-opacity), transparent); border-radius: 8px; padding-top: 30px; padding-bottom: 30px; }\n"
+            // Front pages get no frame: each piece of text gets its own backing instead.
+            . ".ws-socials__content > *, .ws-socials__text { background: color-mix(in srgb, var(--ws-background) var(--ws-frame-opacity), transparent); border-radius: 8px; padding: 0.25em 0.6em; }";
     }
 
     public function colorsCss(): string

@@ -118,7 +118,7 @@ The page content, then a set of icons, each a link to its destination, like a li
 * **Destination**: the URL the icon links to.
 * **Text** (optional): shown under the icon.
 
-The icons sit in a centred row and wrap onto the next row when the row is full, and the content and rows are centred vertically on the page. Links open in a new tab.
+The icons sit in a centred row and wrap onto the next row when the row is full, and the content and rows are centred vertically on the page. Links open in a new tab. With a background image shown, a Front page gets no frame: the heading, each paragraph and each icon's Text get their own backing in the Background colour at Background Frame Opacity instead.
 
 ``` yaml
 links:

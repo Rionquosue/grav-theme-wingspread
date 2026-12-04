@@ -647,6 +647,15 @@ form input {
   transform: translateY(-3px);
 }
 
+/* The page content's blocks are only as wide as their text, so a backing (with a background image) hugs it. */
+.ws-socials__content > * {
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 /* Optional text under the icon. */
 .ws-socials__text {
   margin-top: 8px;
