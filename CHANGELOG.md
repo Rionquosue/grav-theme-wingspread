@@ -1,3 +1,12 @@
+# v0.2.9
+## 12/04/2026
+
+1. [](#new)
+    * **Stores** theme setting: each store's name and icon, picked with the media picker; the icon shows on product cards and on the store's button in the product view
+1. [](#improved)
+    * Storefront Links pick their **Store** from the theme's Stores, with a **Link** and a **Product ID** (for Store Sync 0.1.1); the per-link Title and Icon and the product's Jinxxy Product ID and Game/Asset ID fields are removed
+    * Product card taglines show up to two lines
+
 # v0.2.8
 ## 12/04/2026
 
