@@ -84,12 +84,12 @@ Each setting also has a **Size** in points (pt). Sizes don't fall back: an empty
 
 The **Colours** sections of the theme settings use Admin2's colour picker, with an alpha slider for transparent colours.
 
-* **Palette:** the ten palette colours and the card shadow. Every other colour of the theme is set from these.
-* **Fonts:** a text colour for each kind of text in Fonts (Default, Body, Heading 1 to 6, Code, Navigation Bar, Logo Text, Footer, Buttons, Product Cards). Buttons covers the text of every button, and Product Cards the card title, subtitle and price. Navigation Bar and Footer set the resting link colour; hover and the active link keep their highlight.
+* **Palette:** Dark, Primary, Subtle Accent, Accent, Accent Text, Highlight, Light Text, Muted Light Text, Page Background, Body Text and Card Shadow, each named for what it colours (its help lists where it is used). Every other colour of the theme is set from these.
+* **Fonts:** a text colour for each kind of text in Fonts (Default, Body, Heading 1 to 6, Code, Navigation Bar, Logo Text, Footer, Buttons, Product Cards). Buttons covers the text of every button, and Product Cards the card title, subtitle and price. Navigation Bar and Footer set the resting link colour; hover and the active link keep Light Text.
 * **Content**, **Forms**, **Header, Footer and Media**, **Product Cards:** single parts of the site, such as code blocks, input borders, the After Dark switch, lightbox captions and the card background.
 * **Knowledge Base:** the `docs` and `chapter` pages (background, text, headings, links, sidebar, breadcrumb, previous/next links, chapter title and its underline) and the Info, Warning, Note and Tip notices. Until changed, docs pages use the site and Fonts colours; a changed Knowledge Base colour takes precedence on docs pages.
 
-Each field shows the colour in use. A field you have not changed is not saved, so a colour that follows the palette (for example the inline code background, which is Cream) keeps following it when the palette changes. A changed field has a revert arrow beside its label that returns it to its default. **Chapter Title Underline** shows black until set, as its default is the palette gradient.
+Each field shows the colour in use. A field you have not changed is not saved, so a colour that follows the palette (for example the inline code background, which is Light Text) keeps following it when the palette changes. A changed field has a revert arrow beside its label that returns it to its default. **Chapter Title Underline** shows black until set, as its default is the palette gradient.
 
 # Layout
 
