@@ -3,6 +3,7 @@ default_lang: en
 contact_email: ''           # address used by the footer's Contact Me link
 terms_route: '/terms'       # page linked as Terms & Conditions in the footer
 licence_route: '/licence'   # page linked as Licence in the footer
+default_card_image: ''      # media picker value (media://… or a URL) for cards with no image; empty uses images/default_card_image.jpg
 
 cardview:
   columns:

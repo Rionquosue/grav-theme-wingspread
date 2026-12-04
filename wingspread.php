@@ -15,6 +15,9 @@ class Wingspread extends Theme
     /** Page templates that make up a documentation tree. */
     private const array DOCS_TEMPLATES = ['docs', 'chapter'];
 
+    /** Site Media library folders already loaded, by path under `media://`. */
+    private array $mediaFolders = [];
+
     public static function getSubscribedEvents(): array
     {
         return [
@@ -29,6 +32,7 @@ class Wingspread extends Theme
         $twig->addFunction(new TwigFunction('docs_sequence', $this->docsSequence(...)));
         $twig->addFunction(new TwigFunction('docs_trail', $this->docsTrail(...)));
         $twig->addFunction(new TwigFunction('page_media', $this->pageMedia(...)));
+        $twig->addFunction(new TwigFunction('media_item', $this->mediaItem(...)));
     }
 
     /**
@@ -50,29 +54,10 @@ class Wingspread extends Theme
 
         $media = [];
         if (\is_array($items) && $items !== []) {
-            $folders = [];
             foreach ($items as $item) {
-                $item = trim((string) $item);
-                if ($item === '') {
-                    continue;
-                }
-                if (preg_match('#^(https?:)?//#i', $item)) {
-                    $media[] = $this->urlEntry($item);
-                    continue;
-                }
-                if (str_starts_with($item, 'media://')) {
-                    $path = substr($item, 8);
-                    $dir = str_contains($path, '/') ? substr($path, 0, strrpos($path, '/')) : '';
-                    if (!\array_key_exists($dir, $folders)) {
-                        $found = $this->grav['locator']->findResource('media://' . $dir, true);
-                        $folders[$dir] = \is_string($found) && is_dir($found) ? new Media($found) : null;
-                    }
-                    $medium = $folders[$dir]?->get(basename($path));
-                } else {
-                    $medium = $page->media()->get($item);
-                }
-                if ($medium instanceof Medium) {
-                    $media[] = $this->mediumEntry($medium);
+                $entry = $this->mediaItem((string) $item, $page);
+                if ($entry !== null) {
+                    $media[] = $entry;
                 }
             }
         } else {
@@ -82,6 +67,36 @@ class Wingspread extends Theme
         }
 
         return array_values(array_filter($media, static fn (array $m): bool => \in_array($m['type'], ['image', 'video'], true)));
+    }
+
+    /**
+     * One media picker value: a `media://` file from the site Media library, a URL,
+     * or, with a page, a file in that page's folder. Null when it can't be found.
+     *
+     * @return array{url: string, type: string, alt: string, description: string, width: int, height: int, medium: ?Medium}|null
+     */
+    public function mediaItem(string $item, ?PageInterface $page = null): ?array
+    {
+        $item = trim($item);
+        if ($item === '') {
+            return null;
+        }
+        if (preg_match('#^(https?:)?//#i', $item)) {
+            return $this->urlEntry($item);
+        }
+        if (str_starts_with($item, 'media://')) {
+            $path = substr($item, 8);
+            $dir = str_contains($path, '/') ? substr($path, 0, strrpos($path, '/')) : '';
+            if (!\array_key_exists($dir, $this->mediaFolders)) {
+                $found = $this->grav['locator']->findResource('media://' . $dir, true);
+                $this->mediaFolders[$dir] = \is_string($found) && is_dir($found) ? new Media($found) : null;
+            }
+            $medium = $this->mediaFolders[$dir]?->get(basename($path));
+        } else {
+            $medium = $page?->media()->get($item);
+        }
+
+        return $medium instanceof Medium ? $this->mediumEntry($medium) : null;
     }
 
     /** @return array{url: string, type: string, alt: string, description: string, width: int, height: int, medium: ?Medium} */

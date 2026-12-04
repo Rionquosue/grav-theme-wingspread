@@ -1,7 +1,7 @@
 name: Wingspread
 slug: wingspread
 type: theme
-version: 0.2.0
+version: 0.2.1
 description: "Wingspread is a portfolio, gallery, product and documentation theme for **Grav** CMS built with UIkit and PhotoSwipe"
 icon: list-alt
 author:
@@ -42,6 +42,11 @@ form:
       size: medium
       label: 'Licence Route'
       default: '/licence'
+    default_card_image:
+      type: media
+      label: 'Default Card Image'
+      sources: [site, url]
+      help: 'Shown on product cards with no image, from the Media library or a URL. Empty uses the image bundled with the theme.'
     link_section:
       type: section
       title: Product Tile Columns
