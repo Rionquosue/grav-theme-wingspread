@@ -1,3 +1,9 @@
+# v0.2.5
+## 12/04/2026
+
+1. [](#improved)
+    * Palette colours are named for what they colour: Dark, Primary, Subtle Accent, Accent, Accent Text, Highlight, Light Text, Muted Light Text, Page Background and Body Text (saved settings keep working)
+
 # v0.2.4
 ## 12/04/2026
 
