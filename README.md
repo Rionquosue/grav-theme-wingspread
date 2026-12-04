@@ -41,7 +41,7 @@ terms_route: '/terms'             # footer "Terms & Conditions" link
 licence_route: '/licence'         # footer "Licence" link
 default_card_image: ''            # product card image when a product has none: media://… or a URL; empty uses images/default_card_image.jpg
 logo: ''                          # Logo Override: image shown instead of the favicon, beside the site title; media://… or a URL
-logo_size: 36                     # Logo Override image height in pt; empty uses 36
+logo_size: 36                     # logo height in pt (Logo Override image, or the favicon without one)
 logo_underline: true              # underline the site title in the navigation bar
 colors:                           # see Colours below
   coral: '#FF3D5A'
@@ -95,7 +95,7 @@ Each field shows the colour in use. A field you have not changed is not saved, s
 
 * **Navigation bar:** visible top-level pages, in folder order. Below 960px it collapses into a burger button that drops the links down under the bar.
 * **Favicon:** the favicon set in Admin2 (Settings, Site Defaults, Branding, Favicon) is the browser tab icon and sits beside the site title in the navigation bar. With none set, neither is shown.
-* **Logo:** the top left renders `templates/partials/logo.html.twig`, which shows the favicon and the site title. The **Logo Override** setting (an image from the Media library or a URL) replaces the favicon beside the site title, sized by **Logo Size** in pt; the browser tab keeps the favicon. **Underline Logo Text** underlines the site title; disabled, it has no underline, including on hover. Override the partial with your own `partials/logo.html.twig` in an inheriting theme.
+* **Logo:** the top left renders `templates/partials/logo.html.twig`, which shows the favicon and the site title. The **Logo Override** setting (an image from the Media library or a URL) replaces the favicon beside the site title. **Logo Size** sets the logo's height in pt, for the override image or, without one, the favicon; the browser tab keeps the favicon. **Underline Logo Text** underlines the site title; disabled, it has no underline, including on hover. Override the partial with your own `partials/logo.html.twig` in an inheriting theme.
 * **After Dark toggle:** when the After Dark plugin is enabled, its switch sits right of the last navigation link. Pages with `afterdark: true` in their frontmatter are hidden until a visitor switches it on. The navigation menus and the page content are After Dark regions, so switching updates them without a page reload.
 * **Footer:** Contact Me, Terms & Conditions, Licence, configured above.
 
