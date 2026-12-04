@@ -48,7 +48,7 @@ form:
       type: media
       label: 'Logo Override'
       sources: [site, url]
-      help: 'Image shown in the navigation bar in place of the site title text, beside the site favicon. From the Media library or a URL. Empty shows the site title.'
+      help: 'Image shown in the navigation bar in place of the site favicon, beside the site title. From the Media library or a URL. Empty shows the site favicon.'
     logo_size:
       type: number
       label: 'Logo Size'

@@ -247,6 +247,7 @@ form input {
   display: block;
   width: auto;
   height: 36pt;
+  margin-right: 0.4em;
   object-fit: contain;
 }
 

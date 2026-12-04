@@ -5,7 +5,7 @@ terms_route: '/terms'       # page linked as Terms & Conditions in the footer
 licence_route: '/licence'   # page linked as Licence in the footer
 default_card_image: ''      # media picker value (media://… or a URL) for cards with no image; empty uses images/default_card_image.jpg
 
-logo: ''                    # media picker value (media://… or a URL) shown in the navigation bar instead of the site title
+logo: ''                    # media picker value (media://… or a URL) shown in the navigation bar instead of the favicon
 logo_size: ''               # logo image height in pt; empty uses 36pt
 logo_underline: true        # underline the site title in the navigation bar
 

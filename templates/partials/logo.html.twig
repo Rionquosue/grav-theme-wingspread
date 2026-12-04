@@ -1,11 +1,11 @@
 {# Logo shown at the top left of the navigation bar. Override this partial to use your own markup. #}
-{% set favicon = site_favicon() %}
 {% set logo = media_item(theme.logo ?? '') %}
+{% set favicon = site_favicon() %}
 <a class="uk-navbar-item uk-logo ws-logo{{ theme.logo_underline ? ' ws-logo--underline' }}" href="{{ base_url_absolute }}">
-  {%- if favicon %}<img class="ws-logo__icon" src="{{ favicon.url }}" alt="" width="32" height="32">{% endif -%}
   {%- if logo and logo.type in ['image', 'animated', 'vector'] -%}
-    <img class="ws-logo__image" src="{{ logo.url }}" alt="{{ site.title }}"{% if theme.logo_size and theme.logo_size > 0 %} style="height: {{ theme.logo_size }}pt"{% endif %}>
-  {%- else -%}
-    <span class="ws-logo__text">{{ site.title }}</span>
+    <img class="ws-logo__image" src="{{ logo.url }}" alt=""{% if theme.logo_size and theme.logo_size > 0 %} style="height: {{ theme.logo_size }}pt"{% endif %}>
+  {%- elseif favicon -%}
+    <img class="ws-logo__icon" src="{{ favicon.url }}" alt="" width="32" height="32">
   {%- endif -%}
+  <span class="ws-logo__text">{{ site.title }}</span>
 </a>
