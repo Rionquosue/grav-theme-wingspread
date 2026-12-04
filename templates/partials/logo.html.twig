@@ -7,5 +7,5 @@
   {%- elseif favicon -%}
     <img class="ws-logo__icon" src="{{ favicon.url }}" alt="" width="32" height="32"{% if theme.logo_size and theme.logo_size > 0 %} style="width: auto; height: {{ theme.logo_size }}pt"{% endif %}>
   {%- endif -%}
-  <span class="ws-logo__text">{{ site.title }}</span>
+  <span class="ws-logo__text"><span class="ws-logo__title">{{ site.title }}</span></span>
 </a>

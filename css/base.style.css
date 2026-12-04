@@ -238,7 +238,14 @@ form input {
   text-decoration: none;
 }
 
-.ws-logo--underline .ws-logo__text {
+/* Firefox's "Always underline links" setting forces an underline on the link that `none` can't
+   remove. A link's underline doesn't reach inside an inline-block, so the title sits in one and
+   only the Underline Logo Text option underlines it. */
+.ws-logo__title {
+  display: inline-block;
+}
+
+.ws-logo--underline .ws-logo__title {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
