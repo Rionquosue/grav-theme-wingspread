@@ -1,3 +1,13 @@
+# v0.2.3
+## 12/04/2026
+
+1. [](#new)
+    * **Fonts** theme settings pick font files from the Media library for default, body, each heading level, code, the navigation bar, logo text, footer, buttons and product cards
+    * The favicon set in Admin2's Branding settings is the browser tab icon and sits beside the site title in the navigation bar
+1. [](#improved)
+    * itch.io ID field is labelled **Game/Asset ID**
+    * Theme details link to Rionquosue's GitHub
+
 # v0.2.2
 ## 12/04/2026
 
