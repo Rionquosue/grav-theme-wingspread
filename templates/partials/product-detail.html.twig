@@ -43,21 +43,23 @@
     {% endif %}
   </div>
   <div class="ws-product__info uk-width-1-3@m">
-    <h2 class="uk-margin-remove-bottom">{{ product.title }}</h2>
-    {% if product.header.subtitle %}<p class="uk-text-lead uk-margin-small-top">{{ product.header.subtitle }}</p>{% endif %}
-    <div class="ws-product__details">{{ product.content|raw }}</div>
-    <div class="ws-product__links uk-margin-medium-top">
-      {% for store in product.header.stores ?? [] %}
-        {% set icon = store_icon(store.store ?? '') %}
-        <a class="uk-button uk-button-primary uk-margin-small-right uk-margin-small-bottom" href="{{ store.url }}" target="_blank" rel="noopener">
-          {% if icon %}<img class="ws-product__store-icon" src="{{ icon.url }}" alt=""> {% endif %}{{ store.store }}
-        </a>
-      {% endfor %}
-      {% if product.header.support %}
-        <a class="uk-button uk-button-default uk-margin-small-bottom" href="{{ product.header.support starts with '/' ? base_url }}{{ product.header.support }}">
-          <span uk-icon="icon: lifesaver"></span> {{ 'THEME_WINGSPREAD.PRODUCT_SUPPORT'|t }}
-        </a>
-      {% endif %}
+    <div class="ws-product__panel">
+      <h2 class="uk-margin-remove-bottom">{{ product.title }}</h2>
+      {% if product.header.subtitle %}<p class="uk-text-lead uk-margin-small-top">{{ product.header.subtitle }}</p>{% endif %}
+      <div class="ws-product__details">{{ product.content|raw }}</div>
+      <div class="ws-product__links uk-margin-medium-top">
+        {% for store in product.header.stores ?? [] %}
+          {% set icon = store_icon(store.store ?? '') %}
+          <a class="uk-button uk-button-primary uk-margin-small-right uk-margin-small-bottom" href="{{ store.url }}" target="_blank" rel="noopener">
+            {% if icon %}<img class="ws-product__store-icon" src="{{ icon.url }}" alt=""> {% endif %}{{ store.store }}
+          </a>
+        {% endfor %}
+        {% if product.header.support %}
+          <a class="uk-button uk-button-default uk-margin-small-bottom" href="{{ product.header.support starts with '/' ? base_url }}{{ product.header.support }}">
+            <span uk-icon="icon: lifesaver"></span> {{ 'THEME_WINGSPREAD.PRODUCT_SUPPORT'|t }}
+          </a>
+        {% endif %}
+      </div>
     </div>
   </div>
 </div>

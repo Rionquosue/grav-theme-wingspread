@@ -656,7 +656,7 @@ form input {
   padding-right: var(--ws-product-buffer);
 }
 
-.ws-product__info > * {
+.ws-product__panel > * {
   padding-left: var(--ws-product-buffer);
 }
 
@@ -667,7 +667,7 @@ form input {
 }
 
 /* Keeps the title clear of the modal's close button */
-.ws-product-modal .ws-product__info > :first-child {
+.ws-product-modal .ws-product__panel > :first-child {
   padding-right: 40px;
 }
 

@@ -382,6 +382,12 @@ class Wingspread extends Theme
         if ($declarations) {
             array_unshift($rules, ':root { ' . implode(' ', $declarations) . ' }');
         }
+        // Text Body Background: a panel behind the text of the maximized product view, at Text Body Transparency.
+        if (preg_grep('/^--ws-product-text-bg:/', $declarations)) {
+            $transparency = $this->grav['config']->get('themes.wingspread.product_text_transparency', 0);
+            $opacity = 100 - (is_numeric($transparency) ? max(0, min(100, 0 + $transparency)) : 0);
+            $rules[] = ".ws-product-modal .ws-product__panel { background: color-mix(in srgb, var(--ws-product-text-bg) {$opacity}%, transparent); border-radius: 8px; padding-top: 20px; padding-right: var(--ws-product-buffer); padding-bottom: 20px; }";
+        }
         // In KB_RULES order, so hover and active rules come after the plain ones.
         foreach (array_keys(self::KB_RULES) as $name) {
             if (isset($kbRules[$name])) {

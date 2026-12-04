@@ -402,6 +402,19 @@ form:
           default: '#FFFFFF'
           label: 'Active Filter Text'
           help: 'Default: #fff.'
+        colors.product_text_bg:
+          type: colorpicker
+          label: 'Text Body Background'
+          help: 'Background behind the text of the maximized product view (title, description and store buttons). Default: none.'
+        product_text_transparency:
+          type: number
+          label: 'Text Body Transparency'
+          append: '%'
+          default: 0
+          validate:
+            min: 0
+            max: 100
+          help: 'For the maximized product view: how see-through the Text Body Background is, from 0 (solid) to 100 (invisible).'
     colors_knowledge_base_section:
       type: section
       title: 'Colours: Knowledge Base'
