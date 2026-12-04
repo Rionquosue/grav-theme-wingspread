@@ -6,6 +6,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% if page.title and not page.home %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+    {% set favicon = site_favicon() %}
+    {% if favicon %}<link rel="icon" href="{{ favicon.url }}"{% if favicon.type %} type="{{ favicon.type }}"{% endif %}>{% endif %}
 
     {% block stylesheets %}
         {% do assets.addCss('theme://css/uikit.min.css', {priority: 110}) %}

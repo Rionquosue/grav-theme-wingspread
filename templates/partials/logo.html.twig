@@ -1,2 +1,3 @@
 {# Logo shown at the top left of the navigation bar. Override this partial to use your own markup. #}
-<a class="uk-navbar-item uk-logo ws-logo" href="{{ base_url_absolute }}">{{ site.title }}</a>
+{% set favicon = site_favicon() %}
+<a class="uk-navbar-item uk-logo ws-logo" href="{{ base_url_absolute }}">{% if favicon %}<img class="ws-logo__icon" src="{{ favicon.url }}" alt="" width="32" height="32">{% endif %}{{ site.title }}</a>

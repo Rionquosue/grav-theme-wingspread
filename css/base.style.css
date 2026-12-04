@@ -184,6 +184,13 @@ form input {
   font-weight: bold;
 }
 
+.ws-logo__icon {
+  width: 1.5em;
+  height: 1.5em;
+  margin-right: 0.4em;
+  object-fit: contain;
+}
+
 .ws-header .uk-navbar-nav > li > a,
 .ws-header .uk-navbar-toggle {
   color: var(--ws-cream-muted);

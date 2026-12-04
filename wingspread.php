@@ -8,6 +8,7 @@ use Grav\Common\Page\Interfaces\PageInterface;
 use Grav\Common\Page\Media;
 use Grav\Common\Page\Medium\Medium;
 use Grav\Common\Theme;
+use Grav\Common\File\CompiledYamlFile;
 use Grav\Common\Utils;
 use Twig\TwigFunction;
 
@@ -66,6 +67,7 @@ class Wingspread extends Theme
         $twig->addFunction(new TwigFunction('page_media', $this->pageMedia(...)));
         $twig->addFunction(new TwigFunction('media_item', $this->mediaItem(...)));
         $twig->addFunction(new TwigFunction('theme_fonts_css', $this->fontsCss(...)));
+        $twig->addFunction(new TwigFunction('site_favicon', $this->siteFavicon(...)));
     }
 
     /**
@@ -100,6 +102,41 @@ class Wingspread extends Theme
         }
 
         return array_values(array_filter($media, static fn (array $m): bool => \in_array($m['type'], ['image', 'video'], true)));
+    }
+
+    /**
+     * The favicon set in Admin2 (Settings, Site Defaults, Branding, Favicon), as its URL and MIME type.
+     * Admin2 keeps the file name in `admin-next.ui.branding.favicon` and the file in `user/media/admin-next/`.
+     * Null when no favicon is set or its file is missing.
+     *
+     * @return array{url: string, type: string}|null
+     */
+    public function siteFavicon(): ?array
+    {
+        $name = $this->grav['config']->get('admin-next.ui.branding.favicon');
+        if ($name === null) {
+            $file = $this->grav['locator']->findResource('config://admin-next.yaml', true);
+            if (\is_string($file) && is_file($file)) {
+                $name = CompiledYamlFile::instance($file)->content()['ui']['branding']['favicon'] ?? null;
+            }
+        }
+        $name = basename(trim((string) $name));
+        if ($name === '' || $name === '.') {
+            return null;
+        }
+        $path = $this->grav['locator']->findResource('user://media/admin-next/' . $name, false);
+        if (!\is_string($path) || !is_file(GRAV_ROOT . '/' . $path)) {
+            return null;
+        }
+
+        $extension = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+        $type = (string) $this->grav['config']->get("media.types.{$extension}.mime", '');
+        if ($extension === 'ico') {
+            $type = 'image/x-icon';
+        }
+        $url = rtrim((string) Utils::url('/'), '/') . '/' . implode('/', array_map('rawurlencode', explode('/', $path)));
+
+        return ['url' => $url, 'type' => $type];
     }
 
     /**

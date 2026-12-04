@@ -72,7 +72,8 @@ A setting left empty uses **Default**. With Default empty too, it uses the only 
 # Layout
 
 * **Navigation bar:** visible top-level pages, in folder order. Below 960px it collapses into a burger button that drops the links down under the bar.
-* **Logo:** the top left renders `templates/partials/logo.html.twig`, which shows the site title. Override it with your own `partials/logo.html.twig` in an inheriting theme.
+* **Favicon:** the favicon set in Admin2 (Settings, Site Defaults, Branding, Favicon) is the browser tab icon and sits beside the site title in the navigation bar. With none set, neither is shown.
+* **Logo:** the top left renders `templates/partials/logo.html.twig`, which shows the favicon and the site title. Override it with your own `partials/logo.html.twig` in an inheriting theme.
 * **After Dark toggle:** when the After Dark plugin is enabled, its switch sits right of the last navigation link. Pages with `afterdark: true` in their frontmatter are hidden until a visitor switches it on. The navigation menus and the page content are After Dark regions, so switching updates them without a page reload.
 * **Footer:** Contact Me, Terms & Conditions, Licence, configured above.
 
