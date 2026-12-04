@@ -226,6 +226,21 @@ The top `docs` page is the root of the tree. Every `docs` or `chapter` page belo
     01.red-shoes/docs.md
 ```
 
+## `socials`
+
+A page of icons, each a link to its destination, like a link-in-bio page. Add them on the page's **Socials** tab: pick each **Icon** with the media picker and enter its **Destination** URL. Up to 16 are shown.
+
+The icons sit in a centred row and wrap onto the next row when the row is full, and the rows are centred vertically on the page. Links open in a new tab. The page's own content is not shown, so no background frame is drawn.
+
+``` yaml
+title: Socials
+socials:
+  - icon: x.svg
+    url: https://x.com/example
+  - icon: bluesky.svg
+    url: https://bsky.app/profile/example
+```
+
 # Demo content
 
 `_demo/pages` holds a sample site using every preset. Copy it to `user/pages`. The Eclipse Print product includes an example video. The Eclipse Print and Starfield Lamp products and the After Dark gallery category are flagged `afterdark: true`, so they appear once the After Dark toggle is switched on. The Eclipse Print, Starfield Lamp and After Dark images and the video were generated for the demo with ffmpeg.

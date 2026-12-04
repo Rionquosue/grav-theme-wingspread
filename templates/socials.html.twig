@@ -1,0 +1,20 @@
+{% extends 'partials/base.html.twig' %}
+
+{# Icons only: each picked image links to its destination. The first 16 entries are shown. #}
+{% block content %}
+  <section class="ws-socials">
+    <ul class="ws-socials__list">
+      {% for social in (page.header.socials ?? [])|slice(0, 16) %}
+        {% set icon = media_item(social.icon ?? '', page) %}
+        {% if icon and icon.type in ['image', 'animated', 'vector'] and social.url %}
+          {% set host = (social.url|split('/'))[2] ?? social.url %}
+          <li>
+            <a class="ws-socials__link" href="{{ social.url }}" target="_blank" rel="noopener" aria-label="{{ icon.alt ?: host }}">
+              <img class="ws-socials__icon" src="{{ icon.url }}" alt="">
+            </a>
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}

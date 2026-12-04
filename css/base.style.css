@@ -579,6 +579,49 @@ form input {
   object-fit: cover;
 }
 
+/* Socials: icons wrap in rows, centred both ways in the space between the header and footer */
+.ws-main:has(> .ws-socials) {
+  display: flex;
+  flex-direction: column;
+}
+
+.ws-socials {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.ws-socials__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 4vw, 64px);
+  max-width: 1200px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ws-socials__link {
+  display: block;
+  transition: transform var(--ws-duration) var(--ws-ease);
+}
+
+.ws-socials__link:hover {
+  transform: translateY(-3px);
+}
+
+.ws-socials__icon {
+  display: block;
+  width: auto;
+  height: clamp(64px, 12vw, 160px);
+  max-width: 240px;
+  object-fit: contain;
+}
+
 /* Product view: a buffer on both sides of the carousel, thumbnails and text */
 .ws-product {
   --ws-product-buffer: clamp(12px, 2vw, 32px);
