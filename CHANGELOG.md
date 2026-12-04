@@ -1,3 +1,9 @@
+# v0.2.13
+## 12/04/2026
+
+1. [](#improved)
+    * Front pages with a background image no longer get a frame; the heading, each paragraph and each icon's Text get their own backing instead
+
 # v0.2.12
 ## 12/04/2026
 
