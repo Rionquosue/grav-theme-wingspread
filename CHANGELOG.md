@@ -1,3 +1,10 @@
+# v0.2.6
+## 12/04/2026
+
+1. [](#bugfix)
+    * The navigation bar grows with the logo and keeps space above and below it
+    * The active navigation underline stays under the link text at any bar height
+
 # v0.2.5
 ## 12/04/2026
 
