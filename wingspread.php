@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Grav\Theme;
 
 use Grav\Common\Page\Interfaces\PageInterface;
+use Grav\Common\Page\Media;
+use Grav\Common\Page\Medium\Medium;
 use Grav\Common\Theme;
 use Twig\TwigFunction;
 
@@ -26,6 +28,83 @@ class Wingspread extends Theme
         $twig->addFunction(new TwigFunction('docs_root', $this->docsRoot(...)));
         $twig->addFunction(new TwigFunction('docs_sequence', $this->docsSequence(...)));
         $twig->addFunction(new TwigFunction('docs_trail', $this->docsTrail(...)));
+        $twig->addFunction(new TwigFunction('page_media', $this->pageMedia(...)));
+    }
+
+    /**
+     * A page's images and videos, in order, from a media picker field in its header.
+     * Each item is a file in the page's own folder, a `media://` file from the site Media library,
+     * or a URL. With the field empty, every image and video in the page's folder.
+     * Items that can't be found, and files that are not images or videos, are left out.
+     * `medium` is the Grav medium, for resizing; it is null for a URL.
+     *
+     * @return list<array{url: string, type: string, alt: string, description: string, width: int, height: int, medium: ?Medium}>
+     */
+    public function pageMedia(PageInterface $page, string $field): array
+    {
+        $header = (array) $page->header();
+        $items = $header[$field] ?? null;
+        if (\is_string($items)) {
+            $items = array_map('trim', explode(',', $items));
+        }
+
+        $media = [];
+        if (\is_array($items) && $items !== []) {
+            $folders = [];
+            foreach ($items as $item) {
+                $item = trim((string) $item);
+                if ($item === '') {
+                    continue;
+                }
+                if (preg_match('#^(https?:)?//#i', $item)) {
+                    $media[] = $this->urlEntry($item);
+                    continue;
+                }
+                if (str_starts_with($item, 'media://')) {
+                    $path = substr($item, 8);
+                    $dir = str_contains($path, '/') ? substr($path, 0, strrpos($path, '/')) : '';
+                    if (!\array_key_exists($dir, $folders)) {
+                        $found = $this->grav['locator']->findResource('media://' . $dir, true);
+                        $folders[$dir] = \is_string($found) && is_dir($found) ? new Media($found) : null;
+                    }
+                    $medium = $folders[$dir]?->get(basename($path));
+                } else {
+                    $medium = $page->media()->get($item);
+                }
+                if ($medium instanceof Medium) {
+                    $media[] = $this->mediumEntry($medium);
+                }
+            }
+        } else {
+            foreach ($page->media()->all() as $medium) {
+                $media[] = $this->mediumEntry($medium);
+            }
+        }
+
+        return array_values(array_filter($media, static fn (array $m): bool => \in_array($m['type'], ['image', 'video'], true)));
+    }
+
+    /** @return array{url: string, type: string, alt: string, description: string, width: int, height: int, medium: ?Medium} */
+    private function mediumEntry(Medium $medium): array
+    {
+        return [
+            'url' => (string) $medium->url(),
+            'type' => (string) $medium->get('type'),
+            'alt' => (string) ($medium->get('alt') ?? ''),
+            'description' => (string) ($medium->get('description') ?? ''),
+            'width' => (int) ($medium->get('width') ?? 0),
+            'height' => (int) ($medium->get('height') ?? 0),
+            'medium' => $medium,
+        ];
+    }
+
+    /** @return array{url: string, type: string, alt: string, description: string, width: int, height: int, medium: ?Medium} */
+    private function urlEntry(string $url): array
+    {
+        $extension = strtolower(pathinfo((string) parse_url($url, PHP_URL_PATH), PATHINFO_EXTENSION));
+        $type = \in_array($extension, ['mp4', 'webm', 'ogv', 'mov', 'm4v'], true) ? 'video' : 'image';
+
+        return ['url' => $url, 'type' => $type, 'alt' => '', 'description' => '', 'width' => 0, 'height' => 0, 'medium' => null];
     }
 
     /**

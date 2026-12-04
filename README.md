@@ -76,7 +76,14 @@ A plain article. Use it for the about page, terms and licence. Set `visible: fal
 
 ## `gallery` and `gallery_category`
 
-The gallery page has one child folder per category. Images and videos go in the category folders. In the lightbox, the mouse wheel zooms images. While an image is zoomed in, its caption slides away to the right (to one line at the bottom on mobile) and a caption button appears next to the zoom button to show it again. Clicking a zoomed-in image zooms it back out before a further click closes the lightbox. Set `afterdark: true` on a category to show it only after the After Dark toggle is switched on.
+The gallery page has one child folder per category. Each category picks its images and videos in its **Gallery Media** field (Gallery tab in Admin2), which uses Admin2's media picker: files from the site Media library, the category page's own media, or a URL, in the order listed. One file in the Media library can be used by any number of categories and products. With the field empty, a category shows every image and video in its own folder. In the lightbox, the mouse wheel zooms images. While an image is zoomed in, its caption slides away to the right (to one line at the bottom on mobile) and a caption button appears next to the zoom button to show it again. Clicking a zoomed-in image zooms it back out before a further click closes the lightbox. Set `afterdark: true` on a category to show it only after the After Dark toggle is switched on.
+
+``` yaml
+gallery:
+  - 'media://gallery/tree.jpg'
+  - 'media://gallery/walk.mp4'
+  - local.jpg
+```
 
 ```
 03.gallery/gallery.md
@@ -91,7 +98,7 @@ The gallery page has one child folder per category. Images and videos go in the 
 
 * The gallery page shows every category's media with an All / per-category filter. A category page shows only its own media.
 * Clicking an item opens it full screen in PhotoSwipe with zoom. The description sits on the right on desktop. On mobile it sits at the bottom and shrinks to one line while zoomed in.
-* `.meta.yaml` sidecar fields:
+* `.meta.yaml` sidecar fields (the Media manager and the page media panel edit these):
   * `description`: caption text; line breaks are kept.
   * `alt`: image alt text.
   * `width`, `height`: video size in pixels (default 1920 × 1080). Image sizes are read from the file.
@@ -111,9 +118,14 @@ stores:
   - { title: Jinxxy, url: 'https://jinxxy.com/creator/red-shoes', icon: cart }
   - { title: itch.io, url: 'https://creator.itch.io/red-shoes', icon: play }
 support: /docs/products/red-shoes
+carousel:
+  - 'media://products/red-shoes-front.jpg'
+  - 'media://products/red-shoes-side.jpg'
+  - 'media://products/red-shoes.mp4'
 ```
 
-* A card shows the product's first image (or `images/default_card_image.jpg`), its title, its `subtitle` on one line, its price at the bottom left, and an icon link to each of its `stores`. On hover the text covers half of the card.
+* **Carousel** (Product tab in Admin2) picks the carousel's images and videos with Admin2's media picker: files from the site Media library, the product page's own media, or a URL. Add them with **Add media…** and set the order with each item's move earlier and move later buttons. One file in the Media library can be used by any number of products and gallery categories. With the field empty, the carousel shows every image and video in the product's own folder.
+* A card shows the first image in the carousel (or `images/default_card_image.jpg`), its title, its `subtitle` on one line, its price at the bottom left, and an icon link to each of its `stores`. On hover the text covers half of the card.
 * `icon` is a [UIkit icon](https://getuikit.com/docs/icon) name; a store without one gets the `link` icon.
 * `support` is a site route or a full URL.
 

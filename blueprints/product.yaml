@@ -14,6 +14,11 @@ form:
             header.subtitle:
               type: text
               label: Subtitle
+            header.carousel:
+              type: media
+              label: Carousel
+              multiple: true
+              help: Images and videos for the carousel, in order, from the Media library, this page's media or a URL. The first image is the card image. Empty uses every image and video in this page's media.
             header.price:
               type: number
               label: Price

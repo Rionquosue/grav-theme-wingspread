@@ -1,5 +1,5 @@
 {# Carousel and details for one product. Expects `product`; `modal` fills the screen. #}
-{% set media = product.media.all|filter(m => m.get('type') in ['image', 'video']) %}
+{% set media = page_media(product, 'carousel') %}
 <div class="ws-product uk-grid-large" uk-grid>
   <div class="ws-product__media-column uk-width-1-2@m">
     {% if media %}
@@ -8,11 +8,11 @@
           <div class="uk-slideshow-items">
             {% for m in media %}
               <div>
-                {% if m.get('type') == 'video' %}
+                {% if m.type == 'video' %}
                   <video class="ws-product__media" src="{{ m.url }}" controls playsinline preload="metadata" uk-video="autoplay: false"></video>
                 {% else %}
                   <div class="ws-product__zoom">
-                    <img class="ws-product__media" src="{{ m.url }}" alt="{{ m.meta.get('alt') ?: product.title }}">
+                    <img class="ws-product__media" src="{{ m.url }}" alt="{{ m.alt ?: product.title }}">
                   </div>
                 {% endif %}
               </div>
@@ -27,12 +27,12 @@
           <ul class="ws-product__thumbs uk-thumbnav uk-flex-nowrap uk-margin-small-top">
             {% for m in media %}
               <li uk-slideshow-item="{{ loop.index0 }}">
-                <a class="ws-product__thumb" href aria-label="{{ m.meta.get('alt') ?: product.title }}">
-                  {% if m.get('type') == 'video' %}
+                <a class="ws-product__thumb" href aria-label="{{ m.alt ?: product.title }}">
+                  {% if m.type == 'video' %}
                     <video src="{{ m.url }}#t=0.1" muted playsinline preload="metadata" aria-hidden="true"></video>
                     <span class="ws-product__play" uk-icon="icon: play-circle; ratio: 1.2"></span>
                   {% else %}
-                    <img src="{{ m.cropZoom(160, 160).url }}" alt="">
+                    <img src="{{ m.medium ? m.medium.cropZoom(160, 160).url : m.url }}" alt="">
                   {% endif %}
                 </a>
               </li>

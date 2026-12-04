@@ -1,0 +1,18 @@
+title: Gallery Category
+'@extends':
+    type: default
+    context: blueprints://pages
+
+form:
+  fields:
+    tabs:
+      fields:
+        gallery:
+          type: tab
+          title: Gallery
+          fields:
+            header.gallery:
+              type: media
+              label: Gallery Media
+              multiple: true
+              help: Images and videos for this category, in order, from the Media library, this page's media or a URL. Empty uses every image and video in this page's media.
