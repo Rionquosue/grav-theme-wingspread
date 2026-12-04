@@ -37,7 +37,7 @@ class Wingspread extends Theme
     private const array TEXT_RULES = [
         'default_text' => 'html',
         'code_text' => 'code, kbd, samp, pre, pre code',
-        'navbar_text' => '.ws-header .uk-navbar-nav > li > a, .ws-header .uk-navbar-toggle, .ws-mobile-nav .uk-nav-default > li > a, .ws-afterdark .afterdark-toggle',
+        'navbar_text' => '.ws-header .uk-navbar-nav > li > a, .ws-mobile-nav .uk-nav-default > li > a, .ws-afterdark .afterdark-toggle',
         'footer_text' => '.ws-footer, .ws-footer .uk-subnav > * > a',
         'button_text' => '.uk-button, .uk-button:hover, .uk-button:focus, .uk-button-primary, .uk-button-primary:hover, .uk-button-primary:focus, .uk-button-default, .uk-button-default:hover, .uk-button-default:focus',
         'card_text' => '.card__title, .card__subtitle, .card__price',

@@ -178,6 +178,14 @@ opacity: 0.6;
 .card__store:focus-visible {
   color: var(--ws-highlight-text);
 }
+/* A store without an icon image shows a link icon. */
+.card__store[uk-icon] {
+  color: var(--ws-button-primary);
+}
+.card__store[uk-icon]:hover,
+.card__store[uk-icon]:focus-visible {
+  color: var(--ws-button-highlight);
+}
 .card__store-icon {
   display: block;
   width: auto;

@@ -117,6 +117,21 @@ form:
           label: 'Subtle Accent'
           default: '#3A1A5A'
           help: 'Scrollbar, lightbox icon outlines and the end of the gradient.'
+        colors.button_primary:
+          type: colorpicker
+          label: 'Button Primary'
+          default: '#2E1A6A'
+          help: 'Icons on light backgrounds: the close buttons, the docs previous/next arrows, icons in buttons, card store link icons and Front page UIkit icons. Default: Primary.'
+        colors.button_secondary:
+          type: colorpicker
+          label: 'Button Secondary'
+          default: '#FFF3C2'
+          help: 'Icons on dark backgrounds: the mobile menu button. Default: Subtle Highlight.'
+        colors.button_highlight:
+          type: colorpicker
+          label: 'Button Highlight'
+          default: '#FF3D5A'
+          help: 'Hovered icons. Default: Accent.'
         background_image:
           type: media
           label: 'Global Background'
@@ -149,7 +164,7 @@ form:
           type: colorpicker
           label: 'Secondary Text'
           default: '#C0B2A8'
-          help: 'Navigation, mobile menu and footer links, the menu button and the After Dark label.'
+          help: 'Navigation, mobile menu and footer links, and the After Dark label.'
         colors.branding_text:
           type: colorpicker
           label: 'Branding Text'
@@ -220,7 +235,7 @@ form:
           type: colorpicker
           label: 'Navigation Bar Text'
           default: '#C0B2A8'
-          help: 'Override: navigation links, the mobile menu and the After Dark label. Hover and the active link stay Primary Text. Default: Secondary Text.'
+          help: 'Override: navigation links, the mobile menu links and the After Dark label. Hover and the active link stay Primary Text. Default: Secondary Text.'
         colors.footer_text:
           type: colorpicker
           label: 'Footer Text'

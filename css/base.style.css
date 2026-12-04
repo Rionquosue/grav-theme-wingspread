@@ -25,6 +25,11 @@
   --ws-highlight-text: #C2304A;    /* link hover, subtitles, inline code */
   --ws-link-text: #2E1A6A;
 
+  /* Icon colours (theme colours): each follows a palette colour until set */
+  --ws-button-primary: var(--ws-primary);              /* icons on light backgrounds */
+  --ws-button-secondary: var(--ws-subtle-highlight);   /* icons on dark backgrounds */
+  --ws-button-highlight: var(--ws-accent);             /* hovered icons */
+
   /* Site colours; the theme settings page writes overrides for these after this file */
   --ws-scrollbar: color-mix(in srgb, var(--ws-subtle-accent) 45%, transparent);
   --ws-blockquote-text: #999;
@@ -281,15 +286,22 @@ form input {
   object-fit: contain;
 }
 
-.ws-header .uk-navbar-nav > li > a,
-.ws-header .uk-navbar-toggle {
+.ws-header .uk-navbar-nav > li > a {
   color: var(--ws-secondary-text);
 }
 
 .ws-header .uk-navbar-nav > li > a:hover,
-.ws-header .uk-navbar-nav > li.uk-active > a,
-.ws-header .uk-navbar-toggle:hover {
+.ws-header .uk-navbar-nav > li.uk-active > a {
   color: var(--ws-primary-text);
+}
+
+/* The mobile menu button: an icon on the navigation bar */
+.ws-header .uk-navbar-toggle {
+  color: var(--ws-button-secondary);
+}
+
+.ws-header .uk-navbar-toggle:hover {
+  color: var(--ws-button-highlight);
 }
 
 .ws-header .uk-navbar-nav > li > a::after {
@@ -651,6 +663,15 @@ form input {
 }
 
 /* A UIkit icon name instead of an image: drawn at the same height. */
+.ws-socials__icon--uikit {
+  color: var(--ws-button-primary);
+  transition: color var(--ws-duration) var(--ws-ease);
+}
+
+.ws-socials__link:hover .ws-socials__icon--uikit {
+  color: var(--ws-button-highlight);
+}
+
 .ws-socials__icon--uikit svg {
   display: block;
   width: auto;
@@ -891,12 +912,12 @@ a:hover, .uk-link:hover {
 }
 
 .uk-close {
-  color: var(--ws-link-text);
+  color: var(--ws-button-primary);
   transition: color var(--ws-duration) var(--ws-ease), transform var(--ws-duration) var(--ws-ease);
 }
 
 .uk-close:hover {
-  color: var(--ws-highlight-text);
+  color: var(--ws-button-highlight);
   transform: rotate(90deg);
 }
 
@@ -955,4 +976,16 @@ a:hover, .uk-link:hover {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+/* Icons beside text in links and buttons (docs previous/next arrows, the Contents and Support buttons) */
+.uk-pagination .uk-icon,
+.uk-button .uk-icon {
+  color: var(--ws-button-primary);
+  transition: color var(--ws-duration) var(--ws-ease);
+}
+
+.uk-pagination a:hover .uk-icon,
+.uk-button:hover .uk-icon {
+  color: var(--ws-button-highlight);
 }
