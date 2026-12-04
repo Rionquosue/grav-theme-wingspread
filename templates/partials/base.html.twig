@@ -12,6 +12,8 @@
         {% do assets.addCss('theme://css/base.style.css', {priority: 100}) %}
     {% endblock %}
     {{ assets.css()|raw }}
+    {% set fonts_css = theme_fonts_css() %}
+    {% if fonts_css %}<style>{{ fonts_css|raw }}</style>{% endif %}
   </head>
 <body class="{% block body_classes %}{% endblock %}">
   <div class="wrapper">

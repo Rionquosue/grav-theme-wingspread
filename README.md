@@ -40,6 +40,9 @@ contact_email: 'me@example.com'   # footer "Contact Me" mailto link; hidden when
 terms_route: '/terms'             # footer "Terms & Conditions" link
 licence_route: '/licence'         # footer "Licence" link
 default_card_image: ''            # product card image when a product has none: media://… or a URL; empty uses images/default_card_image.jpg
+fonts:                            # font files from the Media library; see Fonts below
+  body: ['media://fonts/Inter-Regular.woff2', 'media://fonts/Inter-Bold.woff2']
+  h1: ['media://fonts/Display-Black.woff2']
 cardview:
   columns:                        # product tiles per row at each UIkit breakpoint
     small: 1
@@ -47,6 +50,24 @@ cardview:
     large: 3
     xlarge: 3
 ```
+
+## Fonts
+
+The **Fonts** section of the theme settings picks font files (WOFF2, WOFF, TTF or OTF) from the Media library with Admin2's media picker. Upload them on the Media screen first. There is one setting for each kind of text:
+
+* **Default**
+* **Body**
+* **Heading 1** to **Heading 6**
+* **Code**
+* **Navigation Bar** (links, the After Dark toggle and the mobile menu)
+* **Logo Text**
+* **Footer**
+* **Buttons**
+* **Product Cards**
+
+Add one file per weight and style. The weight and style come from the file name: `Thin` 100, `ExtraLight` 200, `Light` 300, `Regular` 400, `Medium` 500, `SemiBold` 600, `Bold` 700, `ExtraBold` 800, `Black` 900, and `Italic` for italics (for example `Inter-SemiBoldItalic.woff2`). A name with `Variable` or `[wght` covers weights 100 to 900. Other names are read as regular weight.
+
+A setting left empty uses **Default**. With Default empty too, it uses the only setting that has a font, and with more than one set it keeps the theme's own font.
 
 # Layout
 

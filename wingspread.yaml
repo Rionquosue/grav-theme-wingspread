@@ -5,6 +5,22 @@ terms_route: '/terms'       # page linked as Terms & Conditions in the footer
 licence_route: '/licence'   # page linked as Licence in the footer
 default_card_image: ''      # media picker value (media://… or a URL) for cards with no image; empty uses images/default_card_image.jpg
 
+fonts:                      # media:// font files per setting; see README
+  default: []
+  body: []
+  h1: []
+  h2: []
+  h3: []
+  h4: []
+  h5: []
+  h6: []
+  code: []
+  navbar: []
+  logo: []
+  footer: []
+  buttons: []
+  cards: []
+
 cardview:
   columns:
     small: 1

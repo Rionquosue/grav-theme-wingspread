@@ -44,6 +44,87 @@ form:
       label: 'Default Card Image'
       sources: [site, url]
       help: 'Shown on product cards with no image, from the Media library or a URL. Empty uses the image bundled with the theme.'
+    fonts_section:
+      type: section
+      title: Fonts
+      underline: true
+      text: 'Font files (WOFF2, WOFF, TTF or OTF) from the Media library. Add one file per weight and style; the weight and style are read from the file name, such as Inter-Bold.woff2 or Inter-Italic.woff2. A setting left empty uses Default; with Default empty too, it uses the only setting that has a font, otherwise the theme font.'
+    fonts.default:
+      type: media
+      label: 'Default'
+      multiple: true
+      sources: [site]
+      help: 'Used by every setting below that has no font of its own.'
+    fonts.body:
+      type: media
+      label: 'Body'
+      multiple: true
+      sources: [site]
+      help: 'Body text.'
+    fonts.h1:
+      type: media
+      label: 'Heading 1'
+      multiple: true
+      sources: [site]
+    fonts.h2:
+      type: media
+      label: 'Heading 2'
+      multiple: true
+      sources: [site]
+    fonts.h3:
+      type: media
+      label: 'Heading 3'
+      multiple: true
+      sources: [site]
+    fonts.h4:
+      type: media
+      label: 'Heading 4'
+      multiple: true
+      sources: [site]
+    fonts.h5:
+      type: media
+      label: 'Heading 5'
+      multiple: true
+      sources: [site]
+    fonts.h6:
+      type: media
+      label: 'Heading 6'
+      multiple: true
+      sources: [site]
+    fonts.code:
+      type: media
+      label: 'Code'
+      multiple: true
+      sources: [site]
+      help: 'Code and preformatted text.'
+    fonts.navbar:
+      type: media
+      label: 'Navigation Bar'
+      multiple: true
+      sources: [site]
+      help: 'Navigation links and the burger menu.'
+    fonts.logo:
+      type: media
+      label: 'Logo Text'
+      multiple: true
+      sources: [site]
+      help: 'The site title at the top left.'
+    fonts.footer:
+      type: media
+      label: 'Footer'
+      multiple: true
+      sources: [site]
+    fonts.buttons:
+      type: media
+      label: 'Buttons'
+      multiple: true
+      sources: [site]
+    fonts.cards:
+      type: media
+      label: 'Product Cards'
+      multiple: true
+      sources: [site]
+      help: 'Text on product cards.'
     link_section:
       type: section
       title: Product Tile Columns

@@ -1,0 +1,32 @@
+# v0.2.2
+## 12/04/2026
+
+1. [](#new)
+    * **Card** media picker on a product's Product tab chooses the image on its card
+
+# v0.2.1
+## 12/04/2026
+
+1. [](#new)
+    * Product **Carousel** and gallery category **Gallery Media** fields pick images and videos with Admin2's media picker, from the site Media library, the page's own media or a URL, in a set order. One Media library file can be used by any number of pages
+    * **Default Card Image** theme setting for cards with no image
+1. [](#bugfix)
+    * Alt text from a media file's metadata now reaches the carousel and gallery
+
+# v0.2.0
+## 12/03/2026
+
+1. [](#new)
+    * Products page as a store: search, category and store toggles, price range and Free only filters, and a sort menu (price, popularity, recent). Cards float into place when filters change
+    * Cards show the title, tagline, price and store icon links
+    * Price, sales and release dates from the Store Sync plugin, with a price mode and price store per product
+    * After Dark categories on the products page
+    * Error page template for 404 and other errors
+1. [](#improved)
+    * Card details cover half of the card on hover
+
+# v0.1.0
+## 12/03/2026
+
+1. [](#new)
+    * First release of Wingspread, reworked from Cardstack: UIkit 3 page presets (front, about, gallery, products, docs), PhotoSwipe gallery with captions, full-screen product modal with a zoomable carousel, After Dark toggle support, Learn2-style documentation pages
