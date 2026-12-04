@@ -1,3 +1,11 @@
+# v0.2.8
+## 12/04/2026
+
+1. [](#new)
+    * **Background Image** setting (Colours, Palette) replaces the page background colour with an image from the Media library or a URL; without one the page background colour is used
+    * Pages with text get one frame behind the text in the page background colour when a background image is set, with its opacity set by **Background Frame Opacity**
+    * `socials` page preset: up to 16 icons, each a link to its destination, centred and wrapping onto new rows
+
 # v0.2.7
 ## 12/04/2026
 
