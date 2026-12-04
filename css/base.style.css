@@ -226,6 +226,9 @@ form input {
 
 .ws-logo {
   font-weight: bold;
+  /* The bar grows with the logo and keeps this space above and below it */
+  padding-top: 16px;
+  padding-bottom: 19px;
 }
 
 .ws-header .ws-logo,
@@ -270,7 +273,7 @@ form input {
   position: absolute;
   left: 15px;
   right: 15px;
-  bottom: 28px;
+  top: calc(50% + 0.8em);
   height: 2px;
   background: var(--ws-coral);
   transform: scaleX(0);
