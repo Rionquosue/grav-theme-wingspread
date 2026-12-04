@@ -11,7 +11,51 @@
   --ws-paper: #FFFAE4;           /* page background */
   --ws-text: #54545F;
   --ws-shadow: rgba(46, 26, 106, 0.12);
-  --ws-gradient: linear-gradient(90deg, #0A0A1A 0%, #2E1A6A 20%, #FF3D5A 40%, #FFB347 60%, #FFF3C2 80%, #3A1A5A 100%);
+  --ws-gradient: linear-gradient(90deg, var(--ws-night) 0%, var(--ws-indigo) 20%, var(--ws-coral) 40%, var(--ws-amber) 60%, var(--ws-cream) 80%, var(--ws-plum) 100%);
+
+  /* Site colours; the theme settings page writes overrides for these after this file */
+  --ws-scrollbar: color-mix(in srgb, var(--ws-plum) 45%, transparent);
+  --ws-blockquote-text: #999;
+  --ws-blockquote-cite: #666;
+  --ws-code-bg: var(--ws-cream);
+  --ws-code-text: var(--ws-coral-deep);
+  --ws-pre-bg: #f6f6f6;
+  --ws-pre-border: #ddd;
+  --ws-pre-text: var(--ws-indigo);
+  --ws-input-bg: #fff;
+  --ws-input-border: #ddd;
+  --ws-input-inset: rgba(0, 0, 0, 0.06);
+  --ws-input-border-hover: #c4c4c4;
+  --ws-input-border-focus: var(--ws-indigo);
+  --ws-input-focus-glow: color-mix(in srgb, var(--ws-coral) 50%, transparent);
+  --ws-required: #F3443F;
+  --ws-button-glow: color-mix(in srgb, var(--ws-coral) 25%, transparent);
+  --ws-toggle-track: color-mix(in srgb, var(--ws-cream) 22%, transparent);
+  --ws-toggle-glow: color-mix(in srgb, var(--ws-coral) 45%, transparent);
+  --ws-footer-divider: color-mix(in srgb, var(--ws-cream) 30%, transparent);
+  --ws-play-icon: #fff;
+  --ws-thumb-overlay: color-mix(in srgb, var(--ws-paper) 45%, transparent);
+  --ws-caption-border: color-mix(in srgb, var(--ws-cream) 18%, transparent);
+  --ws-caption-bg: color-mix(in srgb, var(--ws-night) 68%, transparent);
+  --ws-caption-bg-mobile: color-mix(in srgb, var(--ws-night) 60%, transparent);
+  --ws-card-bg: #fff;
+  --ws-card-shadow-hover: color-mix(in srgb, var(--ws-indigo) 25%, transparent);
+  --ws-card-title-blur: rgba(0, 0, 0, 0.6);
+  --ws-card-subtitle-blur: color-mix(in srgb, var(--ws-coral-deep) 60%, transparent);
+  --ws-filter-active-text: #fff;
+
+  /* Knowledge base: chapter underline and notices (other knowledge base colours are written as rules when set) */
+  --ws-kb-chapter-rule: var(--ws-gradient);
+  --ws-kb-notice-text: #666;
+  --ws-kb-notice-label: #fff;
+  --ws-kb-info-bar: #F0B37E;
+  --ws-kb-info-bg: #FFF2DB;
+  --ws-kb-warning-bar: rgba(217, 83, 79, 0.8);
+  --ws-kb-warning-bg: #FAE2E2;
+  --ws-kb-note-bar: #6AB0DE;
+  --ws-kb-note-bg: #E7F2FA;
+  --ws-kb-tip-bar: rgba(92, 184, 92, 0.8);
+  --ws-kb-tip-bg: #E6F9E6;
   --ws-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ws-duration: 0.25s;
 }
@@ -23,7 +67,7 @@ html, body {
 html {
   color: var(--ws-text);
   background: var(--ws-paper);
-  scrollbar-color: rgba(58, 26, 90, 0.45) var(--ws-paper);
+  scrollbar-color: var(--ws-scrollbar) var(--ws-paper);
 }
 
 body {
@@ -45,11 +89,11 @@ blockquote {
   }
   blockquote p {
     font-size: 1.1rem;
-    color: #999; }
+    color: var(--ws-blockquote-text); }
   blockquote cite {
     display: block;
     text-align: right;
-    color: #666;
+    color: var(--ws-blockquote-cite);
     font-size: 1.2rem; }
 
 blockquote {
@@ -66,40 +110,40 @@ blockquote > blockquote > blockquote {
     font-size: 1rem;
     margin-top: 0rem;
     margin-bottom: 0rem;
-    color: #666; }
+    color: var(--ws-kb-notice-text); }
     blockquote > blockquote > blockquote p:first-child:before {
       position: absolute;
       top: 2px;
-      color: #fff;
+      color: var(--ws-kb-notice-label);
       content: '';
       left: 10px; }
     blockquote > blockquote > blockquote p:first-child:after {
       position: absolute;
       top: 2px;
-      color: #fff;
+      color: var(--ws-kb-notice-label);
       left: 2rem;
       font-weight: bold;
       content: 'Info'; }
   blockquote > blockquote > blockquote > p {
     margin-left: -61px;
-    border-top: 30px solid #F0B37E;
-    background: #FFF2DB; }
+    border-top: 30px solid var(--ws-kb-info-bar);
+    background: var(--ws-kb-info-bg); }
   blockquote > blockquote > blockquote > blockquote > p {
     margin-left: -84px;
-    border-top: 30px solid rgba(217, 83, 79, 0.8);
-    background: #FAE2E2; }
+    border-top: 30px solid var(--ws-kb-warning-bar);
+    background: var(--ws-kb-warning-bg); }
     blockquote > blockquote > blockquote > blockquote > p:first-child:after {
       content: 'Warning'; }
   blockquote > blockquote > blockquote > blockquote > blockquote > p {
     margin-left: -108px;
-    border-top: 30px solid #6AB0DE;
-    background: #E7F2FA; }
+    border-top: 30px solid var(--ws-kb-note-bar);
+    background: var(--ws-kb-note-bg); }
     blockquote > blockquote > blockquote > blockquote > blockquote > p:first-child:after {
       content: 'Note'; }
   blockquote > blockquote > blockquote > blockquote > blockquote > blockquote > p {
     margin-left: -132px;
-    border-top: 30px solid rgba(92, 184, 92, 0.8);
-    background: #E6F9E6; }
+    border-top: 30px solid var(--ws-kb-tip-bar);
+    background: var(--ws-kb-tip-bg); }
     blockquote > blockquote > blockquote > blockquote > blockquote > blockquote > p:first-child:after {
       content: 'Tip'; }
 
@@ -110,37 +154,37 @@ samp {
   font-family: "Inconsolata", monospace; }
 
 code {
-  background: var(--ws-cream);
-  color: var(--ws-coral-deep);
+  background: var(--ws-code-bg);
+  color: var(--ws-code-text);
   padding: .2rem .4rem;
   border-radius: 3px; }
 
 pre {
   padding: 1rem;
   margin: 2rem 0;
-  background: #f6f6f6;
-  border: 1px solid #ddd;
+  background: var(--ws-pre-bg);
+  border: 1px solid var(--ws-pre-border);
   border-radius: 2px;
   line-height: 1.15;
   font-size: 1rem; }
   pre code {
-    color: var(--ws-indigo);
+    color: var(--ws-pre-text);
     background: inherit;
     font-size: 1rem; }
 
 textarea, input[type="email"], input[type="number"], input[type="password"], input[type="search"], input[type="tel"], input[type="text"], input[type="url"], input[type="color"], input[type="date"], input[type="datetime"], input[type="datetime-local"], input[type="month"], input[type="time"], input[type="week"], select[multiple=multiple] {
-  background-color: white;
-  border: 1px solid #ddd;
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06); 
+  background-color: var(--ws-input-bg);
+  border: 1px solid var(--ws-input-border);
+  box-shadow: inset 0 1px 3px var(--ws-input-inset); 
   width: 100%}
   textarea:hover, input[type="email"]:hover, input[type="number"]:hover, input[type="password"]:hover, input[type="search"]:hover, input[type="tel"]:hover, input[type="text"]:hover, input[type="url"]:hover, input[type="color"]:hover, input[type="date"]:hover, input[type="datetime"]:hover, input[type="datetime-local"]:hover, input[type="month"]:hover, input[type="time"]:hover, input[type="week"]:hover, select[multiple=multiple]:hover {
-    border-color: #c4c4c4; }
+    border-color: var(--ws-input-border-hover); }
   textarea:focus, input[type="email"]:focus, input[type="number"]:focus, input[type="password"]:focus, input[type="search"]:focus, input[type="tel"]:focus, input[type="text"]:focus, input[type="url"]:focus, input[type="color"]:focus, input[type="date"]:focus, input[type="datetime"]:focus, input[type="datetime-local"]:focus, input[type="month"]:focus, input[type="time"]:focus, input[type="week"]:focus, select[multiple=multiple]:focus {
-    border-color: var(--ws-indigo);
-    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06), 0 0 5px rgba(255, 61, 90, 0.5); }
+    border-color: var(--ws-input-border-focus);
+    box-shadow: inset 0 1px 3px var(--ws-input-inset), 0 0 5px var(--ws-input-focus-glow); }
 
 .form-field .required {
-  color: #F3443F;
+  color: var(--ws-required);
   font-size: 3rem;
   line-height: 3rem;
   vertical-align: top;
@@ -182,6 +226,25 @@ form input {
 
 .ws-logo {
   font-weight: bold;
+}
+
+.ws-header .ws-logo,
+.ws-header .ws-logo:hover,
+.ws-header .ws-logo:focus,
+.ws-logo__text {
+  text-decoration: none;
+}
+
+.ws-logo--underline .ws-logo__text {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.ws-logo__image {
+  display: block;
+  width: auto;
+  height: 36pt;
+  object-fit: contain;
 }
 
 .ws-logo__icon {
@@ -268,7 +331,7 @@ form input {
 }
 
 .ws-afterdark .afterdark-toggle__track {
-  background-color: rgba(255, 243, 194, 0.22);
+  background-color: var(--ws-toggle-track);
   transition: background-color 0.3s var(--ws-ease), box-shadow 0.3s var(--ws-ease);
 }
 
@@ -279,7 +342,7 @@ form input {
 
 .ws-afterdark #afterdark-show:checked ~ .afterdark-toggle__track {
   background-color: var(--ws-coral);
-  box-shadow: 0 0 12px rgba(255, 61, 90, 0.45);
+  box-shadow: 0 0 12px var(--ws-toggle-glow);
 }
 
 .ws-afterdark .afterdark-toggle:has(#afterdark-show:checked) {
@@ -311,7 +374,7 @@ form input {
 }
 
 .ws-footer .uk-subnav-divider > :nth-child(n+2):not(.uk-first-column)::before {
-  border-left-color: rgba(255, 243, 194, 0.3);
+  border-left-color: var(--ws-footer-divider);
 }
 
 /* Front page links */
@@ -369,7 +432,7 @@ form input {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  color: #fff;
+  color: var(--ws-play-icon);
   pointer-events: none;
 }
 
@@ -381,9 +444,9 @@ form input {
 .pswp__dynamic-caption--aside {
   margin-left: 16px;
   padding: 14px 18px;
-  border: 1px solid rgba(255, 243, 194, 0.18);
+  border: 1px solid var(--ws-caption-border);
   border-radius: 8px;
-  background: rgba(10, 10, 26, 0.68);
+  background: var(--ws-caption-bg);
   backdrop-filter: blur(6px);
 }
 
@@ -396,8 +459,8 @@ form input {
 .pswp__dynamic-caption--mobile {
   max-height: 40vh;
   overflow-y: auto;
-  border-top: 1px solid rgba(255, 243, 194, 0.18);
-  background: rgba(10, 10, 26, 0.6);
+  border-top: 1px solid var(--ws-caption-border);
+  background: var(--ws-caption-bg-mobile);
   backdrop-filter: blur(6px);
 }
 
@@ -479,7 +542,7 @@ form input {
 }
 
 .ws-product__thumbs > * > ::after {
-  background-color: rgba(255, 250, 228, 0.45);
+  background-color: var(--ws-thumb-overlay);
   transition: opacity var(--ws-duration) var(--ws-ease);
 }
 
@@ -510,6 +573,30 @@ form input {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* Product view: a buffer on both sides of the carousel, thumbnails and text */
+.ws-product {
+  --ws-product-buffer: clamp(12px, 2vw, 32px);
+}
+
+.ws-product__carousel,
+.ws-product__thumbs {
+  margin-left: var(--ws-product-buffer);
+  margin-right: var(--ws-product-buffer);
+}
+
+.ws-product__info {
+  padding-right: var(--ws-product-buffer);
+}
+
+.ws-product__info > * {
+  padding-left: var(--ws-product-buffer);
+}
+
+/* Keeps the title clear of the modal's close button */
+.ws-product-modal .ws-product__info > :first-child {
+  padding-right: 40px;
 }
 
 /* Product modal fills the viewport */
@@ -583,7 +670,7 @@ form input {
 .ws-chapter h1 {
   font-size: 4rem;
   border-bottom: 4px solid;
-  border-image: var(--ws-gradient) 1;
+  border-image: var(--ws-kb-chapter-rule) 1;
 }
 
 .ws-chapter p {
@@ -628,7 +715,7 @@ a:hover, .uk-link:hover {
 .uk-button-primary:focus {
   background-color: var(--ws-amber);
   color: var(--ws-night);
-  box-shadow: 0 4px 14px rgba(255, 61, 90, 0.25);
+  box-shadow: 0 4px 14px var(--ws-button-glow);
 }
 
 .uk-button-default {

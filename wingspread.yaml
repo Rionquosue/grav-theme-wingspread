@@ -5,6 +5,23 @@ terms_route: '/terms'       # page linked as Terms & Conditions in the footer
 licence_route: '/licence'   # page linked as Licence in the footer
 default_card_image: ''      # media picker value (media://… or a URL) for cards with no image; empty uses images/default_card_image.jpg
 
+logo: ''                    # media picker value (media://… or a URL) shown in the navigation bar instead of the site title
+logo_size: ''               # logo image height in pt; empty uses 36pt
+logo_underline: true        # underline the site title in the navigation bar
+
+colors:                     # CSS colours; empty values use the theme stylesheet, see README
+  night: '#0A0A1A'
+  indigo: '#2E1A6A'
+  plum: '#3A1A5A'
+  coral: '#FF3D5A'
+  coral_deep: '#C2304A'
+  amber: '#FFB347'
+  cream: '#FFF3C2'
+  cream_muted: '#C0B2A8'
+  paper: '#FFFAE4'
+  text: '#54545F'
+  shadow: 'rgba(46, 26, 106, 0.12)'
+
 fonts:                      # media:// font files per setting; see README
   default: []
   body: []
@@ -20,6 +37,22 @@ fonts:                      # media:// font files per setting; see README
   footer: []
   buttons: []
   cards: []
+
+font_size:                  # font size in pt per Fonts setting; empty uses the theme size
+  default: ''
+  body: ''
+  h1: ''
+  h2: ''
+  h3: ''
+  h4: ''
+  h5: ''
+  h6: ''
+  code: ''
+  navbar: ''
+  logo: ''
+  footer: ''
+  buttons: ''
+  cards: ''
 
 cardview:
   columns:

@@ -40,9 +40,18 @@ contact_email: 'me@example.com'   # footer "Contact Me" mailto link; hidden when
 terms_route: '/terms'             # footer "Terms & Conditions" link
 licence_route: '/licence'         # footer "Licence" link
 default_card_image: ''            # product card image when a product has none: media://… or a URL; empty uses images/default_card_image.jpg
+logo: ''                          # Logo Override: image shown instead of the site title, media://… or a URL
+logo_size: 36                     # Logo Override image height in pt; empty uses 36
+logo_underline: true              # underline the site title in the navigation bar
+colors:                           # see Colours below
+  coral: '#FF3D5A'
+  kb_link: '#2E1A6A'
 fonts:                            # font files from the Media library; see Fonts below
   body: ['media://fonts/Inter-Regular.woff2', 'media://fonts/Inter-Bold.woff2']
   h1: ['media://fonts/Display-Black.woff2']
+font_size:                        # font sizes in pt; see Fonts below
+  body: 12
+  h1: 30
 cardview:
   columns:                        # product tiles per row at each UIkit breakpoint
     small: 1
@@ -69,11 +78,24 @@ Add one file per weight and style. The weight and style come from the file name:
 
 A setting left empty uses **Default**. With Default empty too, it uses the only setting that has a font, and with more than one set it keeps the theme's own font.
 
+Each setting also has a **Size** in points (pt). Sizes don't fall back: an empty size keeps the theme's size for that kind of text. **Default Size** sets the root size, which every size given in `rem` scales from. **Heading 1 Size** also covers page titles and chapter titles. **Product Cards Size** is the card's base size; the card title, subtitle and price scale from it.
+
+## Colours
+
+The **Colours** sections of the theme settings use Admin2's colour picker, with an alpha slider for transparent colours.
+
+* **Palette:** the ten palette colours and the card shadow. Every other colour of the theme is set from these.
+* **Fonts:** a text colour for each kind of text in Fonts (Default, Body, Heading 1 to 6, Code, Navigation Bar, Logo Text, Footer, Buttons, Product Cards). Buttons covers the text of every button, and Product Cards the card title, subtitle and price. Navigation Bar and Footer set the resting link colour; hover and the active link keep their highlight.
+* **Content**, **Forms**, **Header, Footer and Media**, **Product Cards:** single parts of the site, such as code blocks, input borders, the After Dark switch, lightbox captions and the card background.
+* **Knowledge Base:** the `docs` and `chapter` pages (background, text, headings, links, sidebar, breadcrumb, previous/next links, chapter title and its underline) and the Info, Warning, Note and Tip notices. Until changed, docs pages use the site and Fonts colours; a changed Knowledge Base colour takes precedence on docs pages.
+
+Each field shows the colour in use. A field you have not changed is not saved, so a colour that follows the palette (for example the inline code background, which is Cream) keeps following it when the palette changes. A changed field has a revert arrow beside its label that returns it to its default. **Chapter Title Underline** shows black until set, as its default is the palette gradient.
+
 # Layout
 
 * **Navigation bar:** visible top-level pages, in folder order. Below 960px it collapses into a burger button that drops the links down under the bar.
 * **Favicon:** the favicon set in Admin2 (Settings, Site Defaults, Branding, Favicon) is the browser tab icon and sits beside the site title in the navigation bar. With none set, neither is shown.
-* **Logo:** the top left renders `templates/partials/logo.html.twig`, which shows the favicon and the site title. Override it with your own `partials/logo.html.twig` in an inheriting theme.
+* **Logo:** the top left renders `templates/partials/logo.html.twig`, which shows the favicon and the site title. The **Logo Override** setting (an image from the Media library or a URL) replaces the site title, sized by **Logo Size** in pt. **Underline Logo Text** underlines the site title; disabled, it has no underline, including on hover. Override the partial with your own `partials/logo.html.twig` in an inheriting theme.
 * **After Dark toggle:** when the After Dark plugin is enabled, its switch sits right of the last navigation link. Pages with `afterdark: true` in their frontmatter are hidden until a visitor switches it on. The navigation menus and the page content are After Dark regions, so switching updates them without a page reload.
 * **Footer:** Contact Me, Terms & Conditions, Licence, configured above.
 
@@ -128,7 +150,7 @@ gallery:
 
 ## `products` and `product`
 
-The products page shows its visible child `product` pages as cards, with filters on the left and a sort menu above the cards. Clicking a card opens a modal that fills the screen, with a carousel of the product's images and videos. Thumbnails under the carousel select an item; video thumbnails show a play button. The mouse wheel zooms an image towards the pointer, and dragging pans a zoomed image. Slides keep a small gap between them as they move. Details sit on the right on desktop and below on mobile. The URL hash becomes `#product-<slug>`, so a link to `/products#product-<slug>` opens that product directly.
+The products page shows its visible child `product` pages as cards, with filters on the left and a sort menu above the cards. Clicking a card opens a modal that fills the screen, with a carousel of the product's images and videos. Thumbnails under the carousel select an item; video thumbnails show a play button. The mouse wheel zooms an image towards the pointer, and dragging pans a zoomed image. Slides keep a small gap between them as they move. On desktop the carousel takes two thirds of the width and the details sit in the right third; on mobile the details sit below. The carousel, thumbnails and text keep a small margin on both sides. The URL hash becomes `#product-<slug>`, so a link to `/products#product-<slug>` opens that product directly.
 
 ``` yaml
 title: 'Red Shoes'
