@@ -1,3 +1,14 @@
+# v0.2.4
+## 12/04/2026
+
+1. [](#new)
+    * **Colours** theme settings for the palette, each kind of text (Fonts), content, forms, header, footer, media, product cards and the knowledge base, with Admin2's colour picker
+    * **Logo Override** setting replaces the site title in the navigation bar with an image from the Media library or a URL, sized by **Logo Size** in pt
+    * **Underline Logo Text** setting turns the site title's underline on or off
+    * A size in pt for each Fonts setting
+1. [](#improved)
+    * The product view gives the carousel two thirds of the width, with a margin on both sides of the carousel, thumbnails and text
+
 # v0.2.3
 ## 12/04/2026
 
