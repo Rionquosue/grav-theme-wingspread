@@ -81,7 +81,9 @@
           {% set default_card_url = default_card ? (default_card.medium ? default_card.medium.cropZoom(800, 600).url : default_card.url) : url('theme://images/default_card_image.jpg') %}
           <div class="ws-products uk-grid uk-grid-small uk-child-width-1-1 uk-child-width-1-{{ columns.small }}@s uk-child-width-1-{{ columns.medium }}@m uk-child-width-1-{{ columns.large }}@l uk-child-width-1-{{ columns.xlarge }}@xl">
             {% for product in products %}
-              {% set thumb = page_media(product, 'carousel')|filter(m => m.type == 'image')|first %}
+              {# The Card field's image, else the first image in the carousel. #}
+              {% set card = media_item(product.header.card ?? '', product) %}
+              {% set thumb = card and card.type == 'image' ? card : page_media(product, 'carousel')|filter(m => m.type == 'image')|first %}
               {# Price, sales and release date come from the Store Sync plugin when it is installed. #}
               {% set info = storesync is defined ? storesync.product(product) : {} %}
               {% set price = storesync is defined ? info.price : (product.header.price ?? null) %}

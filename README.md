@@ -119,6 +119,7 @@ stores:
   - { title: Jinxxy, url: 'https://jinxxy.com/creator/red-shoes', icon: cart }
   - { title: itch.io, url: 'https://creator.itch.io/red-shoes', icon: play }
 support: /docs/products/red-shoes
+card: 'media://products/red-shoes-card.jpg'
 carousel:
   - 'media://products/red-shoes-front.jpg'
   - 'media://products/red-shoes-side.jpg'
@@ -126,7 +127,8 @@ carousel:
 ```
 
 * **Carousel** (Product tab in Admin2) picks the carousel's images and videos with Admin2's media picker: files from the site Media library, the product page's own media, or a URL. Add them with **Add media…** and set the order with each item's move earlier and move later buttons. One file in the Media library can be used by any number of products and gallery categories. With the field empty, the carousel shows every image and video in the product's own folder.
-* A card shows the first image in the carousel (or the theme's **Default Card Image** setting, picked from the Media library or a URL; empty uses `images/default_card_image.jpg`), its title, its `subtitle` on one line, its price at the bottom left, and an icon link to each of its `stores`. On hover the text covers half of the card.
+* **Card** (Product tab in Admin2) picks the card's image with the same media picker. Empty uses the first image in the carousel.
+* A card shows its **Card** image, else the first image in the carousel (or the theme's **Default Card Image** setting, picked from the Media library or a URL; empty uses `images/default_card_image.jpg`), its title, its `subtitle` on one line, its price at the bottom left, and an icon link to each of its `stores`. On hover the text covers half of the card.
 * `icon` is a [UIkit icon](https://getuikit.com/docs/icon) name; a store without one gets the `link` icon.
 * `support` is a site route or a full URL.
 
