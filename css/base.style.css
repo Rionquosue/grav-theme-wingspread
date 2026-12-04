@@ -44,20 +44,7 @@
   --ws-card-subtitle-blur: color-mix(in srgb, var(--ws-coral-deep) 60%, transparent);
   --ws-filter-active-text: #fff;
 
-  /* Knowledge base (docs and chapter pages, notices) */
-  --ws-kb-bg: transparent;
-  --ws-kb-text: var(--ws-text);
-  --ws-kb-heading: var(--ws-night);
-  --ws-kb-link: var(--ws-indigo);
-  --ws-kb-link-hover: var(--ws-coral-deep);
-  --ws-kb-home: var(--ws-night);
-  --ws-kb-nav: var(--ws-text);
-  --ws-kb-nav-hover: var(--ws-coral-deep);
-  --ws-kb-nav-active: var(--ws-indigo);
-  --ws-kb-breadcrumb: var(--ws-text);
-  --ws-kb-breadcrumb-current: var(--ws-night);
-  --ws-kb-pagination: var(--ws-indigo);
-  --ws-kb-chapter-title: var(--ws-night);
+  /* Knowledge base: chapter underline and notices (other knowledge base colours are written as rules when set) */
   --ws-kb-chapter-rule: var(--ws-gradient);
   --ws-kb-notice-text: #666;
   --ws-kb-notice-label: #fff;
@@ -588,6 +575,30 @@ form input {
   object-fit: cover;
 }
 
+/* Product view: a buffer on both sides of the carousel, thumbnails and text */
+.ws-product {
+  --ws-product-buffer: clamp(12px, 2vw, 32px);
+}
+
+.ws-product__carousel,
+.ws-product__thumbs {
+  margin-left: var(--ws-product-buffer);
+  margin-right: var(--ws-product-buffer);
+}
+
+.ws-product__info {
+  padding-right: var(--ws-product-buffer);
+}
+
+.ws-product__info > * {
+  padding-left: var(--ws-product-buffer);
+}
+
+/* Keeps the title clear of the modal's close button */
+.ws-product-modal .ws-product__info > :first-child {
+  padding-right: 40px;
+}
+
 /* Product modal fills the viewport */
 .ws-product-modal .uk-modal-dialog {
   display: flex;
@@ -648,6 +659,7 @@ form input {
   display: block;
   margin-bottom: 10px;
   font-weight: bold;
+  color: var(--ws-night);
 }
 
 .ws-chapter {
@@ -663,60 +675,6 @@ form input {
 
 .ws-chapter p {
   font-size: 1.2rem;
-}
-
-/* Knowledge base colours */
-.ws-docs {
-  background: var(--ws-kb-bg);
-  color: var(--ws-kb-text);
-}
-
-.ws-docs h1, .ws-docs h2, .ws-docs h3, .ws-docs h4, .ws-docs h5, .ws-docs h6,
-.ws-docs .uk-article-title {
-  color: var(--ws-kb-heading);
-}
-
-.ws-docs .ws-chapter h1 {
-  color: var(--ws-kb-chapter-title);
-}
-
-.ws-docs a {
-  color: var(--ws-kb-link);
-}
-
-.ws-docs a:hover {
-  color: var(--ws-kb-link-hover);
-}
-
-.ws-docs .ws-docs__home {
-  color: var(--ws-kb-home);
-}
-
-.ws-docs .uk-nav-default > li > a,
-.ws-docs .uk-nav-default .uk-nav-sub a {
-  color: var(--ws-kb-nav);
-}
-
-.ws-docs .uk-nav-default > li > a:hover,
-.ws-docs .uk-nav-default .uk-nav-sub a:hover {
-  color: var(--ws-kb-nav-hover);
-}
-
-.ws-docs .uk-nav-default > li.uk-active > a,
-.ws-docs .uk-nav-default .uk-nav-sub li.uk-active > a {
-  color: var(--ws-kb-nav-active);
-}
-
-.ws-docs .uk-breadcrumb > * > * {
-  color: var(--ws-kb-breadcrumb);
-}
-
-.ws-docs .uk-breadcrumb > :last-child > * {
-  color: var(--ws-kb-breadcrumb-current);
-}
-
-.ws-docs .uk-pagination > * > * {
-  color: var(--ws-kb-pagination);
 }
 
 /* Eclipse palette applied to UIkit components */

@@ -28,6 +28,41 @@ class Wingspread extends Theme
         'footer' => '.ws-footer, .ws-footer .uk-subnav > * > :first-child',
     ];
 
+    /** Selectors for each Fonts kind's text colour (Colours: Fonts, `colors.font_<kind>`). */
+    private const array FONT_COLOR_TARGETS = [
+        'default' => 'html',
+        'body' => 'body',
+        'h1' => 'h1, .uk-h1, .uk-article-title',
+        'h2' => 'h2, .uk-h2',
+        'h3' => 'h3, .uk-h3',
+        'h4' => 'h4, .uk-h4',
+        'h5' => 'h5, .uk-h5',
+        'h6' => 'h6, .uk-h6',
+        'code' => 'code, kbd, samp, pre, pre code',
+        'navbar' => '.ws-header .uk-navbar-nav > li > a, .ws-header .uk-navbar-toggle, .ws-mobile-nav .uk-nav-default > li > a, .ws-afterdark .afterdark-toggle',
+        'logo' => '.ws-header .uk-logo, .ws-header .uk-logo:hover',
+        'footer' => '.ws-footer, .ws-footer .uk-subnav > * > a',
+        'buttons' => '.uk-button, .uk-button:hover, .uk-button:focus, .uk-button-primary, .uk-button-primary:hover, .uk-button-primary:focus, .uk-button-default, .uk-button-default:hover, .uk-button-default:focus',
+        'cards' => '.card__title, .card__subtitle, .card__price',
+    ];
+
+    /** Rules for the Knowledge Base colours, written only when set so unchanged ones follow the site colours. */
+    private const array KB_RULES = [
+        'kb_bg' => ['.ws-docs', 'background'],
+        'kb_text' => ['.ws-docs', 'color'],
+        'kb_heading' => ['.ws-docs h1, .ws-docs h2, .ws-docs h3, .ws-docs h4, .ws-docs h5, .ws-docs h6, .ws-docs .uk-article-title', 'color'],
+        'kb_link' => ['.ws-docs a', 'color'],
+        'kb_link_hover' => ['.ws-docs a:hover', 'color'],
+        'kb_home' => ['.ws-docs .ws-docs__home', 'color'],
+        'kb_nav' => ['.ws-docs .uk-nav-default > li > a, .ws-docs .uk-nav-default .uk-nav-sub a', 'color'],
+        'kb_nav_hover' => ['.ws-docs .uk-nav-default > li > a:hover, .ws-docs .uk-nav-default .uk-nav-sub a:hover', 'color'],
+        'kb_nav_active' => ['.ws-docs .uk-nav-default > li.uk-active > a, .ws-docs .uk-nav-default .uk-nav-sub li.uk-active > a', 'color'],
+        'kb_breadcrumb' => ['.ws-docs .uk-breadcrumb > * > *', 'color'],
+        'kb_breadcrumb_current' => ['.ws-docs .uk-breadcrumb > :last-child > *', 'color'],
+        'kb_pagination' => ['.ws-docs .uk-pagination > * > *', 'color'],
+        'kb_chapter_title' => ['.ws-docs .ws-chapter h1', 'color'],
+    ];
+
     private const array FONT_TARGETS = [
         'default' => 'html',
         'body' => 'body',
@@ -148,15 +183,30 @@ class Wingspread extends Theme
     }
 
     /**
-     * CSS for the Colours settings: a :root rule setting --ws-<name> for each colour that has a value.
+     * CSS for the Colours settings: a :root rule setting --ws-<name> for each colour that has a value,
+     * and a color rule for each Fonts kind with a font_<kind> colour.
      * Values with characters a CSS colour can't contain are skipped.
      */
     public function colorsCss(): string
     {
         $declarations = [];
+        $rules = [];
+        $kbRules = [];
         foreach ((array) $this->grav['config']->get('themes.wingspread.colors', []) as $name => $value) {
             $value = trim((string) $value);
             if (!preg_match('/^[a-z0-9_]+$/', (string) $name) || $value === '' || !preg_match('/^[#a-zA-Z0-9(),.%\s\/-]+$/', $value)) {
+                continue;
+            }
+            if (isset(self::KB_RULES[$name])) {
+                [$selector, $property] = self::KB_RULES[$name];
+                $kbRules[$name] = "{$selector} { {$property}: {$value}; }";
+                continue;
+            }
+            if (str_starts_with((string) $name, 'font_')) {
+                $selector = self::FONT_COLOR_TARGETS[substr((string) $name, 5)] ?? null;
+                if ($selector !== null) {
+                    $rules[] = "{$selector} { color: {$value}; }";
+                }
                 continue;
             }
             if ($name === 'kb_chapter_rule') {
@@ -165,7 +215,17 @@ class Wingspread extends Theme
             $declarations[] = '--ws-' . str_replace('_', '-', $name) . ': ' . $value . ';';
         }
 
-        return $declarations ? ':root { ' . implode(' ', $declarations) . ' }' : '';
+        if ($declarations) {
+            array_unshift($rules, ':root { ' . implode(' ', $declarations) . ' }');
+        }
+        // In KB_RULES order, so hover and active rules come after the plain ones.
+        foreach (array_keys(self::KB_RULES) as $name) {
+            if (isset($kbRules[$name])) {
+                $rules[] = $kbRules[$name];
+            }
+        }
+
+        return implode("\n", $rules);
     }
 
     /**

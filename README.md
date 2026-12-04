@@ -85,8 +85,9 @@ Each setting also has a **Size** in points (pt). Sizes don't fall back: an empty
 The **Colours** sections of the theme settings use Admin2's colour picker, with an alpha slider for transparent colours.
 
 * **Palette:** the ten palette colours and the card shadow. Every other colour of the theme is set from these.
+* **Fonts:** a text colour for each kind of text in Fonts (Default, Body, Heading 1 to 6, Code, Navigation Bar, Logo Text, Footer, Buttons, Product Cards). Buttons covers the text of every button, and Product Cards the card title, subtitle and price. Navigation Bar and Footer set the resting link colour; hover and the active link keep their highlight.
 * **Content**, **Forms**, **Header, Footer and Media**, **Product Cards:** single parts of the site, such as code blocks, input borders, the After Dark switch, lightbox captions and the card background.
-* **Knowledge Base:** the `docs` and `chapter` pages (background, text, headings, links, sidebar, breadcrumb, previous/next links, chapter title and its underline) and the Info, Warning, Note and Tip notices.
+* **Knowledge Base:** the `docs` and `chapter` pages (background, text, headings, links, sidebar, breadcrumb, previous/next links, chapter title and its underline) and the Info, Warning, Note and Tip notices. Until changed, docs pages use the site and Fonts colours; a changed Knowledge Base colour takes precedence on docs pages.
 
 Each field shows the colour in use. A field you have not changed is not saved, so a colour that follows the palette (for example the inline code background, which is Cream) keeps following it when the palette changes. A changed field has a revert arrow beside its label that returns it to its default. **Chapter Title Underline** shows black until set, as its default is the palette gradient.
 
@@ -149,7 +150,7 @@ gallery:
 
 ## `products` and `product`
 
-The products page shows its visible child `product` pages as cards, with filters on the left and a sort menu above the cards. Clicking a card opens a modal that fills the screen, with a carousel of the product's images and videos. Thumbnails under the carousel select an item; video thumbnails show a play button. The mouse wheel zooms an image towards the pointer, and dragging pans a zoomed image. Slides keep a small gap between them as they move. Details sit on the right on desktop and below on mobile. The URL hash becomes `#product-<slug>`, so a link to `/products#product-<slug>` opens that product directly.
+The products page shows its visible child `product` pages as cards, with filters on the left and a sort menu above the cards. Clicking a card opens a modal that fills the screen, with a carousel of the product's images and videos. Thumbnails under the carousel select an item; video thumbnails show a play button. The mouse wheel zooms an image towards the pointer, and dragging pans a zoomed image. Slides keep a small gap between them as they move. On desktop the carousel takes two thirds of the width and the details sit in the right third; on mobile the details sit below. The carousel, thumbnails and text keep a small margin on both sides. The URL hash becomes `#product-<slug>`, so a link to `/products#product-<slug>` opens that product directly.
 
 ``` yaml
 title: 'Red Shoes'

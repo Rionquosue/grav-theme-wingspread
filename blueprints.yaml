@@ -129,6 +129,81 @@ form:
       label: 'Card Shadow'
       default: 'rgba(46, 26, 106, 0.12)'
       help: 'Card resting shadow'
+    colors_fonts_section:
+      type: section
+      title: 'Colours: Fonts'
+      underline: true
+      text: 'Text colour for each kind of text in Fonts. An unchanged field is not saved and keeps the theme colours given in its help.'
+    colors.font_default:
+      type: colorpicker
+      label: 'Default'
+      default: '#54545F'
+      help: 'Root text colour. Body and the settings below take precedence where they are set. Default: Text.'
+    colors.font_body:
+      type: colorpicker
+      label: 'Body'
+      default: '#54545F'
+      help: 'Body text. Default: Text.'
+    colors.font_h1:
+      type: colorpicker
+      label: 'Heading 1'
+      default: '#0A0A1A'
+      help: 'Default: Night. Also page titles. Knowledge Base headings use the Knowledge Base colours.'
+    colors.font_h2:
+      type: colorpicker
+      label: 'Heading 2'
+      default: '#0A0A1A'
+      help: 'Default: Night. Knowledge Base headings use the Knowledge Base colours.'
+    colors.font_h3:
+      type: colorpicker
+      label: 'Heading 3'
+      default: '#0A0A1A'
+      help: 'Default: Night. Knowledge Base headings use the Knowledge Base colours.'
+    colors.font_h4:
+      type: colorpicker
+      label: 'Heading 4'
+      default: '#0A0A1A'
+      help: 'Default: Night. Knowledge Base headings use the Knowledge Base colours.'
+    colors.font_h5:
+      type: colorpicker
+      label: 'Heading 5'
+      default: '#0A0A1A'
+      help: 'Default: Night. Knowledge Base headings use the Knowledge Base colours.'
+    colors.font_h6:
+      type: colorpicker
+      label: 'Heading 6'
+      default: '#0A0A1A'
+      help: 'Default: Night. Knowledge Base headings use the Knowledge Base colours.'
+    colors.font_code:
+      type: colorpicker
+      label: 'Code'
+      default: '#C2304A'
+      help: 'Inline code and code blocks; takes precedence over Inline Code Text and Code Block Text. Default: Coral Deep inline, Indigo in blocks.'
+    colors.font_navbar:
+      type: colorpicker
+      label: 'Navigation Bar'
+      default: '#C0B2A8'
+      help: 'Navigation links, the mobile menu and the After Dark label. Hover and the active link stay Cream. Default: Cream Muted.'
+    colors.font_logo:
+      type: colorpicker
+      label: 'Logo Text'
+      default: '#FFF3C2'
+      help: 'The site title in the navigation bar. Default: Cream.'
+    colors.font_footer:
+      type: colorpicker
+      label: 'Footer'
+      default: '#C0B2A8'
+      help: 'Footer links; hover stays Cream. Default: Cream Muted.'
+    colors.font_buttons:
+      type: colorpicker
+      label: 'Buttons'
+      default: '#0A0A1A'
+      help: 'Text of every button. Default: Night on primary buttons, Indigo on default buttons.'
+    colors.font_cards:
+      type: colorpicker
+      label: 'Product Cards'
+      default: '#0A0A1A'
+      help: 'Card title, subtitle and price. Default: Night title and price, Coral Deep subtitle.'
     colors_content_section:
       type: section
       title: 'Colours: Content'
