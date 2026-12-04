@@ -1,3 +1,10 @@
+# v0.2.11
+## 12/04/2026
+
+1. [](#improved)
+    * The `socials` preset is combined into `front`: each link has a **Title** (screen readers only), an **Icon** from the media picker, a **Destination** and an optional **Text** shown under the icon, in the Socials layout with the page content above; a plain UIkit icon name still works
+    * Front page links are no longer limited to 16
+
 # v0.2.10
 ## 12/04/2026
 
