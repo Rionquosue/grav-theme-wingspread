@@ -1,3 +1,10 @@
+# v0.2.7
+## 12/04/2026
+
+1. [](#bugfix)
+    * **Logo Override** replaces the logo (the favicon) in the navigation bar; the site title stays beside it
+    * **Logo Size** also sets the favicon's height when no override is set
+
 # v0.2.6
 ## 12/04/2026
 
