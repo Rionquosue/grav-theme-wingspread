@@ -1,3 +1,15 @@
+# v0.2.12
+## 12/04/2026
+
+1. [](#new)
+    * **Text Body Background** and **Text Body Transparency** (Colours: Product Cards): a panel behind the text of the maximized product view
+    * **Button Primary**, **Button Secondary** and **Button Highlight** (Colours: Palette) colour standalone icons: close buttons, the mobile menu button, docs arrows, icons in buttons, card store link icons and Front page UIkit icons
+1. [](#improved)
+    * Theme colours and text colours are separate. Colours: Palette is Primary, Secondary, Tertiary, Background, Highlight, Subtle Highlight, Accent and Subtle Accent and colours only backgrounds, borders, lines and icons. Colours: Fonts holds Primary, Secondary, Branding, Body, Header (with Header 2 to 6 in a Subheader Text dropdown), Highlight and Link Text, then the per-kind overrides
+    * Override fields that colour text are named "… Text"; Card Shadow moves to Product Cards, which gains Filter Button Border and Active Filter Background, and Header, Footer and Media gains Lightbox Caption Link Text
+    * Colour setting keys are renamed: colours saved under the old keys are no longer read and need setting again
+    * Keyboard focus outlines use Accent
+
 # v0.2.11
 ## 12/04/2026
 
