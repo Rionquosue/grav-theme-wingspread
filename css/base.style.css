@@ -415,6 +415,20 @@ form input {
 }
 
 /* Gallery */
+/* Sub-category rows sit just under the row above them. */
+.ws-gallery-subnav {
+  margin-top: -10px;
+}
+
+/* A section heading starts a new row of the grid, with a break above it. */
+.ws-gallery__section {
+  padding-top: 20px;
+}
+
+.ws-gallery__heading {
+  margin: 0;
+}
+
 .ws-gallery__item {
   position: relative;
   display: block;
@@ -810,6 +824,7 @@ a:hover, .uk-link:hover {
 }
 
 .uk-subnav-pill > .uk-active > a,
+.uk-subnav-pill > .ws-gallery-filter__trail > a,
 .uk-subnav-pill > .uk-active > :first-child {
   background-color: var(--ws-indigo);
   color: var(--ws-cream);

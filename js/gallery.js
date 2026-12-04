@@ -51,6 +51,21 @@ const zoomOutFirst = (lightbox, fallback) => (point) => {
   }
 };
 
+// Sub-category rows: a row shows while its category, or one below it, is selected, and the buttons
+// of the categories above the selection stay highlighted.
+const updateSubcategories = (filter) => {
+  const paths = [...filter.querySelectorAll('[data-path].uk-active')].map((el) => el.dataset.path);
+  const active = paths.reduce((a, b) => (b.length > a.length ? b : a), '');
+  const within = (path) => active === path || active.startsWith(`${path}/`);
+  for (const row of filter.querySelectorAll('.ws-gallery-subnav')) {
+    row.hidden = !within(row.dataset.parent);
+  }
+  for (const el of filter.querySelectorAll('[data-path]')) {
+    const path = el.dataset.path;
+    el.classList.toggle('ws-gallery-filter__trail', path !== '' && !el.hasAttribute('data-all') && path !== active && within(path) && !el.classList.contains('uk-active'));
+  }
+};
+
 let lightbox = null;
 
 const initGallery = () => {
@@ -63,6 +78,9 @@ const initGallery = () => {
   // Items hidden by the category filter are left out of the lightbox.
   const filter = gallery.closest('[uk-filter]');
   if (filter) {
+    // UIkit sets the buttons' active state right after beforeFilter.
+    UIkit.util.on(filter, 'beforeFilter', () => queueMicrotask(() => updateSubcategories(filter)));
+    updateSubcategories(filter);
     UIkit.util.on(filter, 'afterFilter', () => {
       for (const cell of gallery.querySelectorAll('.ws-gallery__cell')) {
         cell.toggleAttribute('data-filtered-out', cell.style.display === 'none');

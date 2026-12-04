@@ -145,6 +145,23 @@ gallery:
 ```
 
 * The gallery page shows every category's media with an All / per-category filter. A category page shows only its own media.
+* **Sub-categories:** a Gallery Category page inside another category is a sub-category, at any depth. A category shows its own media first, then its sub-categories', each with the media of the categories inside it. The parent's `subcategories` header (Gallery tab in Admin2: **Sub-category Display** and **Sub-category Order**) sets how they show:
+  * `display: tab` (the default): selecting the category shows a row of buttons below the category buttons, with All and one button per sub-category. A sub-category with sub-categories of its own adds a further row when selected.
+  * `display: section`: the sub-categories show one after another, each under a heading with a break above it, in the All view, under the category's button and on the category's page. Categories inside a section show as sections too.
+  * `order`: folder names of the sub-categories, without the number prefix, in the order they show. Those not listed follow in folder order.
+
+``` yaml
+subcategories:
+  display: section
+  order: ['2026', '2025']
+```
+
+```
+03.gallery/gallery.md
+  02.events/gallery_category.md      # subcategories: display: section
+    01.2025/gallery_category.md
+    02.2026/gallery_category.md
+```
 * Clicking an item opens it full screen in PhotoSwipe with zoom. The description sits on the right on desktop. On mobile it sits at the bottom and shrinks to one line while zoomed in.
 * `.meta.yaml` sidecar fields (the Media manager and the page media panel edit these):
   * `description`: caption text; line breaks are kept.

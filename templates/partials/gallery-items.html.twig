@@ -1,20 +1,42 @@
-{# Media grid for gallery category pages. Expects `categories` (list of pages); each lists its media in its `gallery` header. #}
+{# Media grid for gallery category pages. Expects `categories` (list of pages); each lists its media in its `gallery` header.
+   A category's sub-categories (child gallery_category pages) follow its own media. With `subcategories.display: section`
+   each sub-category's media sits under its own heading; with tab (the default) the filter shows a row of sub-category buttons.
+   Each cell's data-category holds the path of its category and of every category above it, e.g. "events events/2026". #}
+{% macro cells(category, parent, parent_tokens, depth, sectioned) %}
+  {% import _self as gallery %}
+  {% set path = (parent ? parent ~ '/' : '') ~ category.slug %}
+  {% set tokens = (parent_tokens ? parent_tokens ~ ' ' : '') ~ path %}
+  {% for m in page_media(category, 'gallery') %}
+    {% set description = m.description %}
+    <div class="ws-gallery__cell" data-category="{{ tokens }}">
+      {% if m.type == 'video' %}
+        <a class="ws-gallery__item ws-gallery__item--video" href="{{ m.url }}" data-pswp-type="video" data-pswp-width="{{ m.width ?: 1920 }}" data-pswp-height="{{ m.height ?: 1080 }}">
+          <video src="{{ m.url }}#t=0.1" muted playsinline preload="metadata"></video>
+          <span class="ws-gallery__play" uk-icon="icon: play-circle; ratio: 2.5"></span>
+      {% else %}
+        <a class="ws-gallery__item" href="{{ m.url }}" data-pswp-width="{{ m.width ?: 1920 }}" data-pswp-height="{{ m.height ?: 1080 }}">
+          <img src="{{ m.medium ? m.medium.cropZoom(600, 600).url : m.url }}" alt="{{ m.alt }}" loading="lazy">
+      {% endif %}
+          {% if description %}<div class="pswp-caption-content" hidden>{{ description|nl2br }}</div>{% endif %}
+        </a>
+    </div>
+  {% endfor %}
+  {# Inside a section, every category below it is shown as a section too. #}
+  {% set sectioned = sectioned or (category.header.subcategories.display ?? '') == 'section' %}
+  {% for child in gallery_subcategories(category) %}
+    {% if sectioned %}
+      {% set level = min(depth + 2, 6) %}
+      <div class="ws-gallery__section uk-width-1-1" data-category="{{ tokens }} {{ path }}/{{ child.slug }}">
+        <h{{ level }} class="ws-gallery__heading">{{ child.title }}</h{{ level }}>
+      </div>
+    {% endif %}
+    {{ gallery.cells(child, path, tokens, depth + 1, sectioned) }}
+  {% endfor %}
+{% endmacro %}
+
+{% import _self as gallery %}
 <div class="ws-gallery uk-grid-small uk-child-width-1-2 uk-child-width-1-3@s uk-child-width-1-4@m" uk-grid>
   {% for category in categories %}
-    {% for m in page_media(category, 'gallery') %}
-      {% set description = m.description %}
-      <div class="ws-gallery__cell" data-category="{{ category.slug }}">
-        {% if m.type == 'video' %}
-          <a class="ws-gallery__item ws-gallery__item--video" href="{{ m.url }}" data-pswp-type="video" data-pswp-width="{{ m.width ?: 1920 }}" data-pswp-height="{{ m.height ?: 1080 }}">
-            <video src="{{ m.url }}#t=0.1" muted playsinline preload="metadata"></video>
-            <span class="ws-gallery__play" uk-icon="icon: play-circle; ratio: 2.5"></span>
-        {% else %}
-          <a class="ws-gallery__item" href="{{ m.url }}" data-pswp-width="{{ m.width ?: 1920 }}" data-pswp-height="{{ m.height ?: 1080 }}">
-            <img src="{{ m.medium ? m.medium.cropZoom(600, 600).url : m.url }}" alt="{{ m.alt }}" loading="lazy">
-        {% endif %}
-            {% if description %}<div class="pswp-caption-content" hidden>{{ description|nl2br }}</div>{% endif %}
-          </a>
-      </div>
-    {% endfor %}
+    {{ gallery.cells(category, '', '', 0, false) }}
   {% endfor %}
 </div>

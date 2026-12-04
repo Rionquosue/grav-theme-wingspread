@@ -23,3 +23,16 @@ form:
               label: Gallery Media
               multiple: true
               help: Images and videos for this category, in order, from the Media library, this page's media or a URL. Empty uses every image and video in this page's media.
+            header.subcategories.display:
+              type: select
+              label: Sub-category Display
+              help: 'How the Gallery Category pages inside this one show, after this category''s own media. Tab adds a row of sub-category buttons below the category buttons. Section shows each sub-category under its own heading, and every category inside a section as a section too.'
+              default: tab
+              options:
+                tab: Tab (buttons)
+                section: Section (headings)
+            header.subcategories.order:
+              type: array
+              value_only: true
+              label: Sub-category Order
+              help: 'Folder names of the sub-categories, without the number prefix (e.g. 2026), in the order they show. Sub-categories not listed follow in folder order.'

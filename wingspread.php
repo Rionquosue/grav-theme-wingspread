@@ -185,6 +185,7 @@ class Wingspread extends Theme
         $twig->addFunction(new TwigFunction('docs_sequence', $this->docsSequence(...)));
         $twig->addFunction(new TwigFunction('docs_trail', $this->docsTrail(...)));
         $twig->addFunction(new TwigFunction('page_media', $this->pageMedia(...)));
+        $twig->addFunction(new TwigFunction('gallery_subcategories', $this->gallerySubcategories(...)));
         $twig->addFunction(new TwigFunction('media_item', $this->mediaItem(...)));
         $twig->addFunction(new TwigFunction('theme_fonts_css', $this->fontsCss(...)));
         $twig->addFunction(new TwigFunction('theme_colors_css', $this->colorsCss(...)));
@@ -193,6 +194,35 @@ class Wingspread extends Theme
         $twig->addFunction(new TwigFunction('background_url', $this->backgroundUrl(...)));
         $twig->addFunction(new TwigFunction('store_icon', $this->storeIcon(...)));
         $twig->addFunction(new TwigFunction('store_links', $this->storeLinks(...)));
+    }
+
+    /**
+     * A gallery category's sub-categories: its visible child pages that use the gallery_category template.
+     * Those named in the category's `subcategories.order` header (folder names without the number prefix)
+     * come first, in that order; the rest follow in folder order.
+     *
+     * @return list<PageInterface>
+     */
+    public function gallerySubcategories(PageInterface $page): array
+    {
+        $children = [];
+        foreach ($page->children()->visible() as $child) {
+            if ($child->template() === 'gallery_category') {
+                $children[$child->slug()] = $child;
+            }
+        }
+
+        $order = ((array) $page->header())['subcategories']['order'] ?? [];
+        $ordered = [];
+        foreach (\is_array($order) ? $order : [$order] as $slug) {
+            $slug = trim((string) $slug, " /");
+            if (isset($children[$slug])) {
+                $ordered[] = $children[$slug];
+                unset($children[$slug]);
+            }
+        }
+
+        return [...$ordered, ...array_values($children)];
     }
 
     /**

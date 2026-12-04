@@ -2,6 +2,25 @@
 
 {% set categories = categories ?? page.children.visible %}
 
+{# A row of sub-category buttons for each category whose sub-categories are not shown as sections.
+   A row shows while its category, or one below it, is selected (see gallery.js). #}
+{% macro rows(category, parent, root) %}
+  {% import _self as gallery %}
+  {% set path = (parent ? parent ~ '/' : '') ~ category.slug %}
+  {% set children = gallery_subcategories(category) %}
+  {% if children is not empty and (category.header.subcategories.display ?? '') != 'section' %}
+    <ul class="uk-subnav uk-subnav-pill ws-gallery-subnav" data-parent="{{ path }}"{% if path != root %} hidden{% endif %}>
+      <li{% if path == root %} class="uk-active"{% endif %} uk-filter-control="[data-category~='{{ path|e('html_attr') }}']" data-path="{{ path }}" data-all><a href>{{ 'THEME_WINGSPREAD.GALLERY_ALL'|t }}</a></li>
+      {% for child in children %}
+        <li uk-filter-control="[data-category~='{{ (path ~ '/' ~ child.slug)|e('html_attr') }}']" data-path="{{ path }}/{{ child.slug }}"><a href>{{ child.title }}</a></li>
+      {% endfor %}
+    </ul>
+    {% for child in children %}
+      {{ gallery.rows(child, path, root) }}
+    {% endfor %}
+  {% endif %}
+{% endmacro %}
+
 {% block stylesheets %}
   {{ parent() }}
   {% do assets.addCss('theme://css/photoswipe.css', {priority: 105}) %}
@@ -9,6 +28,9 @@
 {% endblock %}
 
 {% block content %}
+  {% import _self as gallery %}
+  {# With one category there is no category row; that category's own sub-category row starts selected. #}
+  {% set root = categories|length > 1 ? '' : (categories|first).slug %}
   <section class="uk-section">
     <div class="uk-container">
       <h1>{{ page.title }}</h1>
@@ -16,12 +38,15 @@
       <div class="ws-gallery-filter" uk-filter="target: .ws-gallery">
         {% if categories|length > 1 %}
           <ul class="uk-subnav uk-subnav-pill">
-            <li class="uk-active" uk-filter-control><a href>{{ 'THEME_WINGSPREAD.GALLERY_ALL'|t }}</a></li>
+            <li class="uk-active" uk-filter-control data-path=""><a href>{{ 'THEME_WINGSPREAD.GALLERY_ALL'|t }}</a></li>
             {% for category in categories %}
-              <li uk-filter-control="[data-category='{{ category.slug }}']"><a href>{{ category.title }}</a></li>
+              <li uk-filter-control="[data-category~='{{ category.slug|e('html_attr') }}']" data-path="{{ category.slug }}"><a href>{{ category.title }}</a></li>
             {% endfor %}
           </ul>
         {% endif %}
+        {% for category in categories %}
+          {{ gallery.rows(category, '', root) }}
+        {% endfor %}
         {% include 'partials/gallery-items.html.twig' %}
       </div>
     </div>
