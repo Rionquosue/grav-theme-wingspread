@@ -30,39 +30,34 @@ class Wingspread extends Theme
         'footer' => '.ws-footer, .ws-footer .uk-subnav > * > :first-child',
     ];
 
-    /** Selectors for each Fonts kind's text colour (Colours: Fonts, `colors.font_<kind>`). */
-    private const array FONT_COLOR_TARGETS = [
-        'default' => 'html',
-        'body' => 'body',
-        'h1' => 'h1, .uk-h1, .uk-article-title',
-        'h2' => 'h2, .uk-h2',
-        'h3' => 'h3, .uk-h3',
-        'h4' => 'h4, .uk-h4',
-        'h5' => 'h5, .uk-h5',
-        'h6' => 'h6, .uk-h6',
-        'code' => 'code, kbd, samp, pre, pre code',
-        'navbar' => '.ws-header .uk-navbar-nav > li > a, .ws-header .uk-navbar-toggle, .ws-mobile-nav .uk-nav-default > li > a, .ws-afterdark .afterdark-toggle',
-        'logo' => '.ws-header .uk-logo, .ws-header .uk-logo:hover',
-        'footer' => '.ws-footer, .ws-footer .uk-subnav > * > a',
-        'buttons' => '.uk-button, .uk-button:hover, .uk-button:focus, .uk-button-primary, .uk-button-primary:hover, .uk-button-primary:focus, .uk-button-default, .uk-button-default:hover, .uk-button-default:focus',
-        'cards' => '.card__title, .card__subtitle, .card__price',
+    /**
+     * Text colour overrides in Colours: Fonts that are written as rules, only when set, for the elements each covers.
+     * Unset, those elements keep their text colour from the theme's text colours.
+     */
+    private const array TEXT_RULES = [
+        'default_text' => 'html',
+        'code_text' => 'code, kbd, samp, pre, pre code',
+        'navbar_text' => '.ws-header .uk-navbar-nav > li > a, .ws-header .uk-navbar-toggle, .ws-mobile-nav .uk-nav-default > li > a, .ws-afterdark .afterdark-toggle',
+        'footer_text' => '.ws-footer, .ws-footer .uk-subnav > * > a',
+        'button_text' => '.uk-button, .uk-button:hover, .uk-button:focus, .uk-button-primary, .uk-button-primary:hover, .uk-button-primary:focus, .uk-button-default, .uk-button-default:hover, .uk-button-default:focus',
+        'card_text' => '.card__title, .card__subtitle, .card__price',
     ];
 
     /** Rules for the Knowledge Base colours, written only when set so unchanged ones follow the site colours. */
     private const array KB_RULES = [
         'kb_bg' => ['.ws-docs', 'background'],
-        'kb_text' => ['.ws-docs', 'color'],
-        'kb_heading' => ['.ws-docs h1, .ws-docs h2, .ws-docs h3, .ws-docs h4, .ws-docs h5, .ws-docs h6, .ws-docs .uk-article-title', 'color'],
-        'kb_link' => ['.ws-docs a', 'color'],
-        'kb_link_hover' => ['.ws-docs a:hover', 'color'],
-        'kb_home' => ['.ws-docs .ws-docs__home', 'color'],
-        'kb_nav' => ['.ws-docs .uk-nav-default > li > a, .ws-docs .uk-nav-default .uk-nav-sub a', 'color'],
-        'kb_nav_hover' => ['.ws-docs .uk-nav-default > li > a:hover, .ws-docs .uk-nav-default .uk-nav-sub a:hover', 'color'],
-        'kb_nav_active' => ['.ws-docs .uk-nav-default > li.uk-active > a, .ws-docs .uk-nav-default .uk-nav-sub li.uk-active > a', 'color'],
-        'kb_breadcrumb' => ['.ws-docs .uk-breadcrumb > * > *', 'color'],
-        'kb_breadcrumb_current' => ['.ws-docs .uk-breadcrumb > :last-child > *', 'color'],
-        'kb_pagination' => ['.ws-docs .uk-pagination > * > *', 'color'],
-        'kb_chapter_title' => ['.ws-docs .ws-chapter h1', 'color'],
+        'kb_body_text' => ['.ws-docs', 'color'],
+        'kb_header_text' => ['.ws-docs h1, .ws-docs h2, .ws-docs h3, .ws-docs h4, .ws-docs h5, .ws-docs h6, .ws-docs .uk-article-title', 'color'],
+        'kb_link_text' => ['.ws-docs a', 'color'],
+        'kb_link_hover_text' => ['.ws-docs a:hover', 'color'],
+        'kb_home_text' => ['.ws-docs .ws-docs__home', 'color'],
+        'kb_sidebar_text' => ['.ws-docs .uk-nav-default > li > a, .ws-docs .uk-nav-default .uk-nav-sub a', 'color'],
+        'kb_sidebar_hover_text' => ['.ws-docs .uk-nav-default > li > a:hover, .ws-docs .uk-nav-default .uk-nav-sub a:hover', 'color'],
+        'kb_sidebar_active_text' => ['.ws-docs .uk-nav-default > li.uk-active > a, .ws-docs .uk-nav-default .uk-nav-sub li.uk-active > a', 'color'],
+        'kb_breadcrumb_text' => ['.ws-docs .uk-breadcrumb > * > *', 'color'],
+        'kb_breadcrumb_current_text' => ['.ws-docs .uk-breadcrumb > :last-child > *', 'color'],
+        'kb_pagination_text' => ['.ws-docs .uk-pagination > * > *', 'color'],
+        'kb_chapter_title_text' => ['.ws-docs .ws-chapter h1', 'color'],
     ];
 
     private const array FONT_TARGETS = [
@@ -346,9 +341,9 @@ class Wingspread extends Theme
 
         return $css . "\nbody, .wrapper { background: transparent; }\n"
             . "body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: url({$url}) center / cover no-repeat; pointer-events: none; }\n"
-            . ".ws-product-modal .uk-modal-dialog { background: var(--ws-product-bg, url({$url})) center / cover no-repeat fixed, var(--ws-paper); }\n"
+            . ".ws-product-modal .uk-modal-dialog { background: var(--ws-product-bg, url({$url})) center / cover no-repeat fixed, var(--ws-background); }\n"
             . ".ws-product-modal .uk-modal-close-full { background: transparent; }\n"
-            . ".ws-main--text > .uk-section > .uk-container, .ws-product-modal .ws-product-frame { background: color-mix(in srgb, var(--ws-paper) var(--ws-frame-opacity), transparent); border-radius: 8px; padding-top: 30px; padding-bottom: 30px; }";
+            . ".ws-main--text > .uk-section > .uk-container, .ws-product-modal .ws-product-frame { background: color-mix(in srgb, var(--ws-background) var(--ws-frame-opacity), transparent); border-radius: 8px; padding-top: 30px; padding-bottom: 30px; }";
     }
 
     public function colorsCss(): string
@@ -366,11 +361,8 @@ class Wingspread extends Theme
                 $kbRules[$name] = "{$selector} { {$property}: {$value}; }";
                 continue;
             }
-            if (str_starts_with((string) $name, 'font_')) {
-                $selector = self::FONT_COLOR_TARGETS[substr((string) $name, 5)] ?? null;
-                if ($selector !== null) {
-                    $rules[] = "{$selector} { color: {$value}; }";
-                }
+            if (isset(self::TEXT_RULES[$name])) {
+                $rules[] = self::TEXT_RULES[$name] . " { color: {$value}; }";
                 continue;
             }
             if ($name === 'kb_chapter_rule') {

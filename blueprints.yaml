@@ -73,60 +73,55 @@ form:
       type: section
       title: 'Colours: Palette'
       underline: true
-      text: 'The palette every part of the theme is coloured from. The settings in the sections below override single parts; unchanged, they follow the palette.'
+      text: 'The theme colours: backgrounds, borders, lines and icons. Text takes its colours from Colours: Fonts, never from these. The sections below override single parts; unchanged, they follow these colours.'
       collapsible: true
       collapsed: true
       fields:
-        colors.night:
-          type: colorpicker
-          label: 'Dark'
-          default: '#0A0A1A'
-          help: 'Headings, the top of the navigation bar, and dark backgrounds such as the lightbox, gallery tiles and card images.'
-        colors.indigo:
+        colors.primary:
           type: colorpicker
           label: 'Primary'
           default: '#2E1A6A'
-          help: 'Links, the bottom of the navigation bar, the mobile menu, the footer, default buttons and focus outlines.'
-        colors.plum:
+          help: 'The bottom of the navigation bar, the mobile menu, the footer, default button borders, the active filter button and focused inputs.'
+        colors.secondary:
+          type: colorpicker
+          label: 'Secondary'
+          default: '#0A0A1A'
+          help: 'The top of the navigation bar and dark backgrounds: the lightbox, gallery tiles, card images and product thumbnails.'
+        colors.tertiary:
+          type: colorpicker
+          label: 'Tertiary'
+          default: '#FFFFFF'
+          help: 'Surfaces: product cards and form inputs.'
+        colors.background:
+          type: colorpicker
+          label: 'Background'
+          default: '#FFFAE4'
+          help: 'The page background, the frame behind text on a background image, and the product view.'
+        colors.highlight:
+          type: colorpicker
+          label: 'Highlight'
+          default: '#FFB347'
+          help: 'Primary button hover, text selection, the After Dark switch focus ring and the pressed lightbox caption button.'
+        colors.subtle_highlight:
+          type: colorpicker
+          label: 'Subtle Highlight'
+          default: '#FFF3C2'
+          help: 'Soft fills: inline code, default button and filter hover, the After Dark switch knob, lightbox icons, and (blended) the switch track, footer divider and caption border.'
+        colors.accent:
+          type: colorpicker
+          label: 'Accent'
+          default: '#FF3D5A'
+          help: 'Primary buttons, the active navigation underline, the active product thumbnail, the After Dark switch when on, and focus rings.'
+        colors.subtle_accent:
           type: colorpicker
           label: 'Subtle Accent'
           default: '#3A1A5A'
           help: 'Scrollbar, lightbox icon outlines and the end of the gradient.'
-        colors.coral:
-          type: colorpicker
-          label: 'Accent'
-          default: '#FF3D5A'
-          help: 'Primary buttons, the active navigation underline and focus rings.'
-        colors.coral_deep:
-          type: colorpicker
-          label: 'Accent Text'
-          default: '#C2304A'
-          help: 'Link hover, subtitles and inline code text: the accent darkened for text on light backgrounds.'
-        colors.amber:
-          type: colorpicker
-          label: 'Highlight'
-          default: '#FFB347'
-          help: 'Primary button hover, text selection and lightbox links.'
-        colors.cream:
-          type: colorpicker
-          label: 'Light Text'
-          default: '#FFF3C2'
-          help: 'Text on dark backgrounds (logo, active navigation link) and the inline code background.'
-        colors.cream_muted:
-          type: colorpicker
-          label: 'Muted Light Text'
-          default: '#C0B2A8'
-          help: 'Navigation and footer links.'
-        colors.paper:
-          type: colorpicker
-          label: 'Page Background'
-          default: '#FFFAE4'
-          help: 'Page background.'
         background_image:
           type: media
           label: 'Global Background'
           sources: [site, url]
-          help: 'Replaces the Page Background colour on every page and in the product view, except Docs and Chapter pages, from the Media library or a URL. A page''s Background Override (Options tab) replaces it on that page. Empty uses the Page Background colour.'
+          help: 'Replaces the Background colour on every page and in the product view, except Docs and Chapter pages, from the Media library or a URL. A page''s Background Override (Options tab) replaces it on that page. Empty uses the Background colour.'
         background_frame_opacity:
           type: number
           label: 'Background Frame Opacity'
@@ -136,95 +131,111 @@ form:
             type: number
             min: 0
             max: 100
-          help: 'With a background image, the main area of a page with text sits in a frame of the Page Background colour at this opacity. Pages without text get no frame. 0 hides the frame.'
-        colors.text:
-          type: colorpicker
-          label: 'Body Text'
-          default: '#54545F'
-          help: 'Body text.'
-        colors.shadow:
-          type: colorpicker
-          label: 'Card Shadow'
-          default: 'rgba(46, 26, 106, 0.12)'
-          help: 'Card resting shadow'
+          help: 'With a background image, the main area of a page with text sits in a frame of the Background colour at this opacity. Pages without text get no frame. 0 hides the frame.'
     colors_fonts_section:
       type: section
       title: 'Colours: Fonts'
       underline: true
-      text: 'Text colour for each kind of text in Fonts. An unchanged field is not saved and keeps the theme colours given in its help.'
+      text: 'Text colours. These colour only text; the theme colours are in Colours: Palette. An unchanged field is not saved and keeps the default given in its help.'
       collapsible: true
       collapsed: true
       fields:
-        colors.font_default:
+        colors.primary_text:
           type: colorpicker
-          label: 'Default'
-          default: '#54545F'
-          help: 'Root text colour. Body and the settings below take precedence where they are set. Default: Body Text.'
-        colors.font_body:
-          type: colorpicker
-          label: 'Body'
-          default: '#54545F'
-          help: 'Body text. Default: Body Text.'
-        colors.font_h1:
-          type: colorpicker
-          label: 'Heading 1'
-          default: '#0A0A1A'
-          help: 'Default: Dark. Also page titles. Knowledge Base headings use the Knowledge Base colours.'
-        colors.font_h2:
-          type: colorpicker
-          label: 'Heading 2'
-          default: '#0A0A1A'
-          help: 'Default: Dark. Knowledge Base headings use the Knowledge Base colours.'
-        colors.font_h3:
-          type: colorpicker
-          label: 'Heading 3'
-          default: '#0A0A1A'
-          help: 'Default: Dark. Knowledge Base headings use the Knowledge Base colours.'
-        colors.font_h4:
-          type: colorpicker
-          label: 'Heading 4'
-          default: '#0A0A1A'
-          help: 'Default: Dark. Knowledge Base headings use the Knowledge Base colours.'
-        colors.font_h5:
-          type: colorpicker
-          label: 'Heading 5'
-          default: '#0A0A1A'
-          help: 'Default: Dark. Knowledge Base headings use the Knowledge Base colours.'
-        colors.font_h6:
-          type: colorpicker
-          label: 'Heading 6'
-          default: '#0A0A1A'
-          help: 'Default: Dark. Knowledge Base headings use the Knowledge Base colours.'
-        colors.font_code:
-          type: colorpicker
-          label: 'Code'
-          default: '#C2304A'
-          help: 'Inline code and code blocks; takes precedence over Inline Code Text and Code Block Text. Default: Accent Text inline, Primary in blocks.'
-        colors.font_navbar:
-          type: colorpicker
-          label: 'Navigation Bar'
-          default: '#C0B2A8'
-          help: 'Navigation links, the mobile menu and the After Dark label. Hover and the active link stay Light Text. Default: Muted Light Text.'
-        colors.font_logo:
-          type: colorpicker
-          label: 'Logo Text'
+          label: 'Primary Text'
           default: '#FFF3C2'
-          help: 'The site title in the navigation bar. Default: Light Text.'
-        colors.font_footer:
+          help: 'Text on Primary and Secondary: hovered and active navigation and footer links, the active filter button, lightbox captions and the After Dark label when on.'
+        colors.secondary_text:
           type: colorpicker
-          label: 'Footer'
+          label: 'Secondary Text'
           default: '#C0B2A8'
-          help: 'Footer links; hover stays Light Text. Default: Muted Light Text.'
-        colors.font_buttons:
+          help: 'Navigation, mobile menu and footer links, the menu button and the After Dark label.'
+        colors.branding_text:
           type: colorpicker
-          label: 'Buttons'
-          default: '#0A0A1A'
-          help: 'Text of every button. Default: Dark on primary buttons, Primary on default buttons.'
-        colors.font_cards:
+          label: 'Branding Text'
+          default: '#FFF3C2'
+          help: 'The site title in the navigation bar.'
+        colors.body_text:
           type: colorpicker
-          label: 'Product Cards'
+          label: 'Body Text'
+          default: '#54545F'
+          help: 'Body text, filter buttons, breadcrumbs and card store links.'
+        colors.header_text:
+          type: colorpicker
+          label: 'Header Text'
           default: '#0A0A1A'
-          help: 'Card title, subtitle and price. Default: Dark title and price, Accent Text subtitle.'
+          help: 'Heading 1, page titles, lead text, card titles and prices, and text on Highlight and Accent (primary buttons, selected text).'
+        colors_subheader_section:
+          type: section
+          title: 'Subheader Text'
+          collapsible: true
+          collapsed: true
+          fields:
+            colors.header2_text:
+              type: colorpicker
+              label: 'Header 2 Text'
+              default: '#0A0A1A'
+              help: 'Heading 2.'
+            colors.header3_text:
+              type: colorpicker
+              label: 'Header 3 Text'
+              default: '#0A0A1A'
+              help: 'Heading 3.'
+            colors.header4_text:
+              type: colorpicker
+              label: 'Header 4 Text'
+              default: '#0A0A1A'
+              help: 'Heading 4.'
+            colors.header5_text:
+              type: colorpicker
+              label: 'Header 5 Text'
+              default: '#0A0A1A'
+              help: 'Heading 5.'
+            colors.header6_text:
+              type: colorpicker
+              label: 'Header 6 Text'
+              default: '#0A0A1A'
+              help: 'Heading 6.'
+        colors.highlight_text:
+          type: colorpicker
+          label: 'Highlight Text'
+          default: '#C2304A'
+          help: 'Link hover, subtitles (card subtitles) and inline code.'
+        colors.link_text:
+          type: colorpicker
+          label: 'Link Text'
+          default: '#2E1A6A'
+          help: 'Links, including the text under the Front page icons, default button text and the close button.'
+        colors.default_text:
+          type: colorpicker
+          label: 'Default Text'
+          default: '#54545F'
+          help: 'Override: the root text colour, under Body Text and the settings above. Default: Body Text.'
+        colors.code_text:
+          type: colorpicker
+          label: 'Code Text'
+          default: '#C2304A'
+          help: 'Override: inline code and code blocks; takes precedence over Inline Code Text and Code Block Text. Default: Highlight Text inline, Link Text in blocks.'
+        colors.navbar_text:
+          type: colorpicker
+          label: 'Navigation Bar Text'
+          default: '#C0B2A8'
+          help: 'Override: navigation links, the mobile menu and the After Dark label. Hover and the active link stay Primary Text. Default: Secondary Text.'
+        colors.footer_text:
+          type: colorpicker
+          label: 'Footer Text'
+          default: '#C0B2A8'
+          help: 'Override: footer links; hover stays Primary Text. Default: Secondary Text.'
+        colors.button_text:
+          type: colorpicker
+          label: 'Button Text'
+          default: '#0A0A1A'
+          help: 'Override: the text of every button. Default: Header Text on primary buttons, Link Text on default buttons.'
+        colors.card_text:
+          type: colorpicker
+          label: 'Product Card Text'
+          default: '#0A0A1A'
+          help: 'Override: card title, subtitle and price. Default: Header Text title and price, Highlight Text subtitle.'
     colors_content_section:
       type: section
       title: 'Colours: Content'
@@ -238,36 +249,36 @@ form:
           default: '#999999'
           label: 'Blockquote Text'
           help: 'Default: #999.'
-        colors.blockquote_cite:
+        colors.blockquote_cite_text:
           type: colorpicker
           default: '#666666'
-          label: 'Blockquote Citation'
+          label: 'Blockquote Citation Text'
           help: 'Default: #666.'
-        colors.code_bg:
+        colors.inline_code_bg:
           type: colorpicker
           default: '#FFF3C2'
           label: 'Inline Code Background'
-          help: 'Default: Light Text.'
-        colors.code_text:
+          help: 'Default: Subtle Highlight.'
+        colors.inline_code_text:
           type: colorpicker
           default: '#C2304A'
           label: 'Inline Code Text'
-          help: 'Default: Accent Text.'
-        colors.pre_bg:
+          help: 'Default: Highlight Text.'
+        colors.code_block_bg:
           type: colorpicker
           default: '#F6F6F6'
           label: 'Code Block Background'
           help: 'Default: #f6f6f6.'
-        colors.pre_border:
+        colors.code_block_border:
           type: colorpicker
           default: '#DDDDDD'
           label: 'Code Block Border'
           help: 'Default: #ddd.'
-        colors.pre_text:
+        colors.code_block_text:
           type: colorpicker
           default: '#2E1A6A'
           label: 'Code Block Text'
-          help: 'Default: Primary.'
+          help: 'Default: Link Text.'
     colors_forms_section:
       type: section
       title: 'Colours: Forms'
@@ -280,7 +291,7 @@ form:
           type: colorpicker
           default: '#FFFFFF'
           label: 'Input Background'
-          help: 'Default: #fff.'
+          help: 'Default: Tertiary.'
         colors.input_border:
           type: colorpicker
           default: '#DDDDDD'
@@ -306,10 +317,10 @@ form:
           default: '#0000000F'
           label: 'Input Inner Shadow'
           help: 'Default: black at 6%.'
-        colors.required:
+        colors.required_text:
           type: colorpicker
           default: '#F3443F'
-          label: 'Required Marker'
+          label: 'Required Marker Text'
           help: 'Default: #F3443F.'
         colors.button_glow:
           type: colorpicker
@@ -328,7 +339,7 @@ form:
           type: colorpicker
           default: '#FFF3C238'
           label: 'After Dark Switch Track'
-          help: 'Default: Light Text at 22%.'
+          help: 'Default: Subtle Highlight at 22%.'
         colors.toggle_glow:
           type: colorpicker
           default: '#FF3D5A73'
@@ -338,7 +349,7 @@ form:
           type: colorpicker
           default: '#FFF3C24D'
           label: 'Footer Divider'
-          help: 'Default: Light Text at 30%.'
+          help: 'Default: Subtle Highlight at 30%.'
         colors.scrollbar:
           type: colorpicker
           default: '#3A1A5A73'
@@ -353,22 +364,27 @@ form:
           type: colorpicker
           default: '#FFFAE473'
           label: 'Product Thumbnail Overlay'
-          help: 'Default: Page Background at 45%.'
+          help: 'Default: Background at 45%.'
         colors.caption_border:
           type: colorpicker
           default: '#FFF3C22E'
           label: 'Lightbox Caption Border'
-          help: 'Default: Light Text at 18%.'
+          help: 'Default: Subtle Highlight at 18%.'
         colors.caption_bg:
           type: colorpicker
           default: '#0A0A1AAD'
           label: 'Lightbox Caption Background'
-          help: 'Default: Dark at 68%.'
+          help: 'Default: Secondary at 68%.'
         colors.caption_bg_mobile:
           type: colorpicker
           default: '#0A0A1A99'
           label: 'Lightbox Caption Background (Mobile)'
-          help: 'Default: Dark at 60%.'
+          help: 'Default: Secondary at 60%.'
+        colors.caption_link_text:
+          type: colorpicker
+          default: '#FFB347'
+          label: 'Lightbox Caption Link Text'
+          help: 'Links in lightbox captions. Default: #FFB347.'
     colors_product_cards_section:
       type: section
       title: 'Colours: Product Cards'
@@ -381,7 +397,12 @@ form:
           type: colorpicker
           default: '#FFFFFF'
           label: 'Card Background'
-          help: 'Default: #fff.'
+          help: 'Default: Tertiary.'
+        colors.card_shadow:
+          type: colorpicker
+          default: '#2E1A6A1F'
+          label: 'Card Shadow'
+          help: 'Resting shadow. Default: Primary at 12%.'
         colors.card_shadow_hover:
           type: colorpicker
           default: '#2E1A6A40'
@@ -396,7 +417,17 @@ form:
           type: colorpicker
           default: '#C2304A99'
           label: 'Card Subtitle Hover Blur'
-          help: 'Default: Accent Text at 60%.'
+          help: 'Default: Highlight Text at 60%.'
+        colors.filter_border:
+          type: colorpicker
+          default: '#C0B2A8'
+          label: 'Filter Button Border'
+          help: 'Store filter buttons. Default: #C0B2A8.'
+        colors.filter_active_bg:
+          type: colorpicker
+          default: '#C2304A'
+          label: 'Active Filter Background'
+          help: 'Pressed store filter buttons. Default: #C2304A.'
         colors.filter_active_text:
           type: colorpicker
           default: '#FFFFFF'
@@ -427,67 +458,67 @@ form:
           type: colorpicker
           default: '#00000000'
           label: 'Background'
-          help: 'Default: transparent (Page Background shows through).'
-        colors.kb_text:
+          help: 'Default: transparent (Background shows through).'
+        colors.kb_body_text:
           type: colorpicker
           default: '#54545F'
-          label: 'Text'
+          label: 'Body Text'
           help: 'Default: Body Text.'
-        colors.kb_heading:
+        colors.kb_header_text:
           type: colorpicker
           default: '#0A0A1A'
-          label: 'Headings'
-          help: 'Default: Dark.'
-        colors.kb_link:
+          label: 'Header Text'
+          help: 'Default: Header Text.'
+        colors.kb_link_text:
           type: colorpicker
           default: '#2E1A6A'
-          label: 'Links'
-          help: 'Default: Primary.'
-        colors.kb_link_hover:
+          label: 'Link Text'
+          help: 'Default: Link Text.'
+        colors.kb_link_hover_text:
           type: colorpicker
           default: '#C2304A'
-          label: 'Link Hover'
-          help: 'Default: Accent Text.'
-        colors.kb_home:
+          label: 'Link Hover Text'
+          help: 'Default: Highlight Text.'
+        colors.kb_home_text:
           type: colorpicker
           default: '#0A0A1A'
-          label: 'Sidebar Home Link'
-          help: 'Default: Dark.'
-        colors.kb_nav:
+          label: 'Sidebar Home Link Text'
+          help: 'Default: Header Text.'
+        colors.kb_sidebar_text:
           type: colorpicker
           default: '#54545F'
-          label: 'Sidebar Links'
+          label: 'Sidebar Link Text'
           help: 'Default: Body Text.'
-        colors.kb_nav_hover:
+        colors.kb_sidebar_hover_text:
           type: colorpicker
           default: '#C2304A'
-          label: 'Sidebar Link Hover'
-          help: 'Default: Accent Text.'
-        colors.kb_nav_active:
+          label: 'Sidebar Link Hover Text'
+          help: 'Default: Highlight Text.'
+        colors.kb_sidebar_active_text:
           type: colorpicker
           default: '#2E1A6A'
-          label: 'Sidebar Active Link'
-          help: 'Default: Primary.'
-        colors.kb_breadcrumb:
+          label: 'Sidebar Active Link Text'
+          help: 'Default: Link Text.'
+        colors.kb_breadcrumb_text:
           type: colorpicker
           default: '#54545F'
-          label: 'Breadcrumb'
+          label: 'Breadcrumb Text'
           help: 'Default: Body Text.'
-        colors.kb_breadcrumb_current:
+        colors.kb_breadcrumb_current_text:
           type: colorpicker
           default: '#0A0A1A'
-          label: 'Breadcrumb Current Page'
-          help: 'Default: Dark.'
-        colors.kb_pagination:
+          label: 'Breadcrumb Current Page Text'
+          help: 'Default: Header Text.'
+        colors.kb_pagination_text:
           type: colorpicker
           default: '#2E1A6A'
-          label: 'Previous/Next Links'
-          help: 'Default: Primary.'
-        colors.kb_chapter_title:
+          label: 'Previous/Next Link Text'
+          help: 'Default: Link Text.'
+        colors.kb_chapter_title_text:
           type: colorpicker
           default: '#0A0A1A'
-          label: 'Chapter Title'
-          help: 'Default: Dark.'
+          label: 'Chapter Title Text'
+          help: 'Default: Header Text.'
         colors.kb_chapter_rule:
           type: colorpicker
           label: 'Chapter Title Underline'
@@ -497,10 +528,10 @@ form:
           default: '#666666'
           label: 'Notice Text'
           help: 'Default: #666.'
-        colors.kb_notice_label:
+        colors.kb_notice_label_text:
           type: colorpicker
           default: '#FFFFFF'
-          label: 'Notice Label'
+          label: 'Notice Label Text'
           help: 'Default: #fff.'
         colors.kb_info_bar:
           type: colorpicker

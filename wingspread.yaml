@@ -6,23 +6,32 @@ licence_route: '/licence'   # page linked as Licence in the footer
 default_card_image: ''      # media picker value (media://… or a URL) for cards with no image; empty uses images/default_card_image.jpg
 
 logo: ''                    # media picker value (media://… or a URL) shown in the navigation bar instead of the favicon
-background_image: ''        # media picker value (media://… or a URL) shown instead of the Page Background colour
-background_frame_opacity: 85 # % opacity of the Page Background colour frame behind text when a Background Image is set
+background_image: ''        # media picker value (media://… or a URL) shown instead of the Background colour
+background_frame_opacity: 85 # % opacity of the Background colour frame behind text when a Background Image is set
 logo_size: ''               # logo height in pt (override image, or the favicon without one); empty uses the theme size
 logo_underline: true        # underline the site title in the navigation bar
 
 colors:                     # CSS colours; empty values use the theme stylesheet, see README
-  night: '#0A0A1A'
-  indigo: '#2E1A6A'
-  plum: '#3A1A5A'
-  coral: '#FF3D5A'
-  coral_deep: '#C2304A'
-  amber: '#FFB347'
-  cream: '#FFF3C2'
-  cream_muted: '#C0B2A8'
-  paper: '#FFFAE4'
-  text: '#54545F'
-  shadow: 'rgba(46, 26, 106, 0.12)'
+  primary: '#2E1A6A'          # theme colours: backgrounds, borders, lines and icons
+  secondary: '#0A0A1A'
+  tertiary: '#FFFFFF'
+  background: '#FFFAE4'
+  highlight: '#FFB347'
+  subtle_highlight: '#FFF3C2'
+  accent: '#FF3D5A'
+  subtle_accent: '#3A1A5A'
+  primary_text: '#FFF3C2'     # text colours: text only
+  secondary_text: '#C0B2A8'
+  branding_text: '#FFF3C2'
+  body_text: '#54545F'
+  header_text: '#0A0A1A'
+  header2_text: '#0A0A1A'
+  header3_text: '#0A0A1A'
+  header4_text: '#0A0A1A'
+  header5_text: '#0A0A1A'
+  header6_text: '#0A0A1A'
+  highlight_text: '#C2304A'
+  link_text: '#2E1A6A'
 
 fonts:                      # media:// font files per setting; see README
   default: []
