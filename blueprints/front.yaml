@@ -22,14 +22,22 @@ form:
               name: links
               type: list
               label: Links
+              help: 'Each entry is an icon that links to its destination.'
               fields:
                 .title:
                   type: text
                   label: Title
+                  help: 'Names the link for screen readers and in this list. Not shown on the page.'
+                .icon:
+                  type: media
+                  label: Icon
+                  sources: [page, site, url]
+                  help: 'Image shown for this link, from this page, the Media library or a URL.'
                 .url:
                   type: text
-                  label: URL
-                .icon:
+                  label: Destination
+                  help: 'Where the icon links to, such as https://bsky.app/profile/you'
+                .text:
                   type: text
-                  label: Icon
-                  help: UIkit icon name, see https://getuikit.com/docs/icon
+                  label: Text
+                  help: 'Optional text shown under the icon.'

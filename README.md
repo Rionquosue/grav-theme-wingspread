@@ -108,15 +108,25 @@ Pick a preset by the name of the page's markdown file (e.g. `gallery.md`) or its
 
 ## `front`
 
-The page content, then a row of icon links.
+The page content, then a set of icons, each a link to its destination, like a link-in-bio page. Add them on the page's **Links** tab:
+
+* **Title**: names the link for screen readers and in the Links list. It is not shown on the page.
+* **Icon**: an image picked with the media picker, from the page, the Media library or a URL. A plain [UIkit icon name](https://getuikit.com/docs/icon) such as `instagram` still shows that UIkit icon.
+* **Destination**: the URL the icon links to.
+* **Text** (optional): shown under the icon.
+
+The icons sit in a centred row and wrap onto the next row when the row is full, and the content and rows are centred vertically on the page. Links open in a new tab.
 
 ``` yaml
 links:
-  - { title: Instagram, url: 'https://instagram.com/me', icon: instagram }
-  - { title: Etsy, url: 'https://etsy.com/shop/me', icon: etsy }
+  - title: Bluesky
+    icon: bluesky.svg
+    url: https://bsky.app/profile/example
+    text: '@example'
+  - title: Etsy
+    icon: etsy
+    url: https://etsy.com/shop/example
 ```
-
-`icon` is a [UIkit icon name](https://getuikit.com/docs/icon).
 
 ## `default`
 
@@ -245,21 +255,6 @@ The top `docs` page is the root of the tree. Every `docs` or `chapter` page belo
     02.configuration/docs.md
   02.products/chapter.md
     01.red-shoes/docs.md
-```
-
-## `socials`
-
-A page of icons, each a link to its destination, like a link-in-bio page. Add them on the page's **Socials** tab: pick each **Icon** with the media picker and enter its **Destination** URL. Up to 16 are shown.
-
-The icons sit in a centred row and wrap onto the next row when the row is full, and the rows are centred vertically on the page. Links open in a new tab. The page's own content is not shown, so no background frame is drawn.
-
-``` yaml
-title: Socials
-socials:
-  - icon: x.svg
-    url: https://x.com/example
-  - icon: bluesky.svg
-    url: https://bsky.app/profile/example
 ```
 
 # Demo content

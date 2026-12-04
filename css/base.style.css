@@ -388,32 +388,6 @@ form input {
   border-left-color: var(--ws-footer-divider);
 }
 
-/* Front page links */
-.ws-links {
-  list-style: none;
-  padding: 0;
-}
-
-.ws-link {
-  display: block;
-  padding: 15px 5px;
-  color: var(--ws-indigo);
-  text-decoration: none;
-  transition: color var(--ws-duration) var(--ws-ease), transform var(--ws-duration) var(--ws-ease);
-}
-
-.ws-link:hover {
-  color: var(--ws-coral-deep);
-  text-decoration: none;
-  transform: translateY(-3px);
-}
-
-.ws-link__title {
-  display: block;
-  margin-top: 8px;
-  font-size: 0.875rem;
-}
-
 /* Gallery */
 /* Sub-category rows sit just under the row above them. */
 .ws-gallery-subnav {
@@ -600,7 +574,7 @@ form input {
   object-fit: cover;
 }
 
-/* Socials: icons wrap in rows, centred both ways in the space between the header and footer */
+/* Front page: the page content, then icon links that wrap in rows, centred both ways in the space between the header and footer */
 .ws-main:has(> .ws-socials) {
   display: flex;
   flex-direction: column;
@@ -617,7 +591,7 @@ form input {
 .ws-socials__list {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   gap: clamp(24px, 4vw, 64px);
   max-width: 1200px;
@@ -626,13 +600,30 @@ form input {
   list-style: none;
 }
 
+.ws-socials > .uk-container {
+  flex: 1;
+}
+
 .ws-socials__link {
-  display: block;
-  transition: transform var(--ws-duration) var(--ws-ease);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--ws-indigo);
+  text-decoration: none;
+  transition: color var(--ws-duration) var(--ws-ease), transform var(--ws-duration) var(--ws-ease);
 }
 
 .ws-socials__link:hover {
+  color: var(--ws-coral-deep);
+  text-decoration: none;
   transform: translateY(-3px);
+}
+
+/* Optional text under the icon. */
+.ws-socials__text {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  text-align: center;
 }
 
 .ws-socials__icon {
@@ -641,6 +632,13 @@ form input {
   height: clamp(64px, 12vw, 160px);
   max-width: 240px;
   object-fit: contain;
+}
+
+/* A UIkit icon name instead of an image: drawn at the same height. */
+.ws-socials__icon--uikit svg {
+  display: block;
+  width: auto;
+  height: 100%;
 }
 
 /* Product view: a buffer on both sides of the carousel, thumbnails and text */

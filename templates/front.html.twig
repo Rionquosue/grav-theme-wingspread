@@ -1,19 +1,34 @@
 {% extends 'partials/base.html.twig' %}
 
+{# The page content, then icon links centred in the space between the header and footer.
+   Each link's Icon is a picked image; a plain UIkit icon name (e.g. instagram) still shows that icon.
+   Title is only the link's accessible name; Text, when set, shows under the icon. #}
 {% block content %}
-  <section class="uk-section">
+  <section class="ws-socials uk-section">
     <div class="uk-container">
       {% if page.content %}
         <div class="uk-text-center uk-margin-medium-bottom">{{ page.content|raw }}</div>
       {% endif %}
-      <ul class="ws-links uk-grid-medium uk-child-width-1-3 uk-child-width-1-6@m uk-flex-center uk-text-center" uk-grid>
+      <ul class="ws-socials__list">
         {% for link in page.header.links ?? [] %}
-          <li>
-            <a class="ws-link" href="{{ link.url }}" target="_blank" rel="noopener">
-              <span uk-icon="icon: {{ link.icon }}; ratio: 2.5"></span>
-              <span class="ws-link__title">{{ link.title }}</span>
-            </a>
-          </li>
+          {% set icon = media_item(link.icon ?? '', page) %}
+          {% set image = icon and icon.type in ['image', 'animated', 'vector'] ? icon : null %}
+          {% set uk_icon = not image and (link.icon ?? '') matches '/^[a-z0-9-]+$/' ? link.icon : null %}
+          {% if link.url and (image or uk_icon or link.text) %}
+            {% set host = (link.url|split('/'))[2] ?? link.url %}
+            <li>
+              <a class="ws-socials__link" href="{{ link.url }}" target="_blank" rel="noopener" aria-label="{{ link.title ?: (image ? image.alt) ?: link.text ?: host }}">
+                {%- if image %}
+                  <img class="ws-socials__icon" src="{{ image.url }}" alt="">
+                {%- elseif uk_icon %}
+                  <span class="ws-socials__icon ws-socials__icon--uikit" uk-icon="icon: {{ uk_icon }}; ratio: 4"></span>
+                {%- endif %}
+                {%- if link.text %}
+                  <span class="ws-socials__text">{{ link.text }}</span>
+                {%- endif %}
+              </a>
+            </li>
+          {% endif %}
         {% endfor %}
       </ul>
     </div>
