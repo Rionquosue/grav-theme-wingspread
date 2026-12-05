@@ -30,52 +30,57 @@
 {% endblock %}
 
 {% block content %}
-  <section class="uk-section">
-    <div class="uk-container">
-      <h1>{{ page.title }}</h1>
-      {{ page.content|raw }}
-      <div class="ws-store uk-margin-medium-top" uk-grid>
-        <aside class="ws-store__filters uk-width-1-4@m" aria-label="{{ 'THEME_WINGSPREAD.PRODUCTS_FILTERS'|t }}">
-          <input class="uk-input ws-store__search" type="search" placeholder="{{ 'THEME_WINGSPREAD.PRODUCTS_SEARCH'|t }}" aria-label="{{ 'THEME_WINGSPREAD.PRODUCTS_SEARCH'|t }}" autocomplete="off">
+  <section class="ws-store-page uk-section">
+    <div class="ws-store uk-container">
+      {# The title and the sort menu share the top row. #}
+      <div class="ws-store__top">
+        <h1 class="ws-store__title">{{ page.title }}</h1>
+        <select class="uk-select uk-form-width-medium ws-store__sort" aria-label="{{ 'THEME_WINGSPREAD.PRODUCTS_SORT'|t }}" autocomplete="off">
+          <option value="price-desc">{{ 'THEME_WINGSPREAD.PRODUCTS_SORT_PRICE_DESC'|t }}</option>
+          <option value="price-asc">{{ 'THEME_WINGSPREAD.PRODUCTS_SORT_PRICE_ASC'|t }}</option>
+          <option value="popular">{{ 'THEME_WINGSPREAD.PRODUCTS_SORT_POPULAR'|t }}</option>
+          <option value="recent" selected>{{ 'THEME_WINGSPREAD.PRODUCTS_SORT_RECENT'|t }}</option>
+        </select>
+      </div>
+      {% if page.content %}
+        <div class="ws-store__intro">{{ page.content|raw }}</div>
+      {% endif %}
+      <div class="uk-margin-medium-top" uk-grid>
+        <div class="uk-width-1-4@m">
+          <aside class="ws-store__filters" aria-label="{{ 'THEME_WINGSPREAD.PRODUCTS_FILTERS'|t }}">
+            <input class="uk-input ws-store__search" type="search" placeholder="{{ 'THEME_WINGSPREAD.PRODUCTS_SEARCH'|t }}" aria-label="{{ 'THEME_WINGSPREAD.PRODUCTS_SEARCH'|t }}" autocomplete="off">
 
-          {% if categories is not empty %}
-            <h3 class="ws-store__heading">{{ 'THEME_WINGSPREAD.PRODUCTS_CATEGORIES'|t }}</h3>
-            <div class="ws-store__toggles">
-              {% for category in categories %}
-                <button type="button" class="ws-toggle" aria-pressed="false" data-filter="category" data-value="{{ category }}">{{ category }}</button>
-              {% endfor %}
+            {% if categories is not empty %}
+              <h3 class="ws-store__heading">{{ 'THEME_WINGSPREAD.PRODUCTS_CATEGORIES'|t }}</h3>
+              <div class="ws-store__toggles">
+                {% for category in categories %}
+                  <button type="button" class="ws-toggle" aria-pressed="false" data-filter="category" data-value="{{ category }}">{{ category }}</button>
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            {% if stores is not empty %}
+              <h3 class="ws-store__heading">{{ 'THEME_WINGSPREAD.PRODUCTS_STORES'|t }}</h3>
+              <div class="ws-store__toggles">
+                {% for store in stores %}
+                  <button type="button" class="ws-toggle" aria-pressed="false" data-filter="store" data-value="{{ store }}">{{ store }}</button>
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            <h3 class="ws-store__heading">{{ 'THEME_WINGSPREAD.PRODUCTS_PRICE'|t }}</h3>
+            <div class="ws-store__price">
+              <input class="uk-input uk-form-small ws-store__min" type="number" min="0" step="any" inputmode="decimal" placeholder="{{ 'THEME_WINGSPREAD.PRODUCTS_MIN'|t }}" aria-label="{{ 'THEME_WINGSPREAD.PRODUCTS_MIN'|t }}" autocomplete="off">
+              <span aria-hidden="true">–</span>
+              <input class="uk-input uk-form-small ws-store__max" type="number" min="0" step="any" inputmode="decimal" placeholder="{{ 'THEME_WINGSPREAD.PRODUCTS_MAX'|t }}" aria-label="{{ 'THEME_WINGSPREAD.PRODUCTS_MAX'|t }}" autocomplete="off">
             </div>
-          {% endif %}
-
-          {% if stores is not empty %}
-            <h3 class="ws-store__heading">{{ 'THEME_WINGSPREAD.PRODUCTS_STORES'|t }}</h3>
-            <div class="ws-store__toggles">
-              {% for store in stores %}
-                <button type="button" class="ws-toggle" aria-pressed="false" data-filter="store" data-value="{{ store }}">{{ store }}</button>
-              {% endfor %}
+            <div class="ws-store__toggles uk-margin-small-top">
+              <button type="button" class="ws-toggle" aria-pressed="false" data-filter="free">{{ 'THEME_WINGSPREAD.PRODUCTS_FREE'|t }}</button>
             </div>
-          {% endif %}
-
-          <h3 class="ws-store__heading">{{ 'THEME_WINGSPREAD.PRODUCTS_PRICE'|t }}</h3>
-          <div class="ws-store__price">
-            <input class="uk-input uk-form-small ws-store__min" type="number" min="0" step="any" inputmode="decimal" placeholder="{{ 'THEME_WINGSPREAD.PRODUCTS_MIN'|t }}" aria-label="{{ 'THEME_WINGSPREAD.PRODUCTS_MIN'|t }}" autocomplete="off">
-            <span aria-hidden="true">–</span>
-            <input class="uk-input uk-form-small ws-store__max" type="number" min="0" step="any" inputmode="decimal" placeholder="{{ 'THEME_WINGSPREAD.PRODUCTS_MAX'|t }}" aria-label="{{ 'THEME_WINGSPREAD.PRODUCTS_MAX'|t }}" autocomplete="off">
-          </div>
-          <div class="ws-store__toggles uk-margin-small-top">
-            <button type="button" class="ws-toggle" aria-pressed="false" data-filter="free">{{ 'THEME_WINGSPREAD.PRODUCTS_FREE'|t }}</button>
-          </div>
-        </aside>
+          </aside>
+        </div>
 
         <div class="uk-width-expand@m">
-          <div class="ws-store__bar">
-            <select class="uk-select uk-form-width-medium ws-store__sort" aria-label="{{ 'THEME_WINGSPREAD.PRODUCTS_SORT'|t }}" autocomplete="off">
-              <option value="price-desc">{{ 'THEME_WINGSPREAD.PRODUCTS_SORT_PRICE_DESC'|t }}</option>
-              <option value="price-asc">{{ 'THEME_WINGSPREAD.PRODUCTS_SORT_PRICE_ASC'|t }}</option>
-              <option value="popular">{{ 'THEME_WINGSPREAD.PRODUCTS_SORT_POPULAR'|t }}</option>
-              <option value="recent" selected>{{ 'THEME_WINGSPREAD.PRODUCTS_SORT_RECENT'|t }}</option>
-            </select>
-          </div>
           {# Cards without an image use the theme's Default Card Image setting, else the bundled image. #}
           {% set default_card = media_item(theme.default_card_image ?? '') %}
           {% set default_card_url = default_card ? (default_card.medium ? default_card.medium.cropZoom(800, 600).url : default_card.url) : url('theme://images/default_card_image.jpg') %}

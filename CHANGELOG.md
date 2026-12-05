@@ -1,3 +1,13 @@
+# Unreleased
+
+1. [](#new)
+    * **Button Background** (Colours: Palette) fills the Products page filter buttons; empty uses Tertiary
+1. [](#improved)
+    * Product cards have slightly rounded corners
+    * The Products page sort menu sits level with the page title
+    * Products page filter buttons have a solid body; pressed buttons use Highlight with Header Text (Active Filter Background and Active Filter Text still override)
+    * Products pages with a background image no longer get a frame; the title and each paragraph get their own backing and the filter sidebar gets a panel
+
 # v0.2.13
 ## 12/04/2026
 

@@ -81,7 +81,7 @@ form:
           type: colorpicker
           label: 'Primary'
           default: '#2E1A6A'
-          help: 'The bottom of the navigation bar, the mobile menu, the footer, default button borders, the active filter button and focused inputs.'
+          help: 'The bottom of the navigation bar, the mobile menu, the footer, default button borders and focused inputs.'
         colors.secondary:
           type: colorpicker
           label: 'Secondary'
@@ -91,7 +91,7 @@ form:
           type: colorpicker
           label: 'Tertiary'
           default: '#FFFFFF'
-          help: 'Surfaces: product cards and form inputs.'
+          help: 'Surfaces: product cards, form inputs and, unless Button Background is set, the Products page filter buttons.'
         colors.background:
           type: colorpicker
           label: 'Background'
@@ -101,7 +101,7 @@ form:
           type: colorpicker
           label: 'Highlight'
           default: '#FFB347'
-          help: 'Primary button hover, text selection, the After Dark switch focus ring and the pressed lightbox caption button.'
+          help: 'Primary button hover, pressed Products page filter buttons, text selection, the After Dark switch focus ring and the pressed lightbox caption button.'
         colors.subtle_highlight:
           type: colorpicker
           label: 'Subtle Highlight'
@@ -132,6 +132,10 @@ form:
           label: 'Button Highlight'
           default: '#FF3D5A'
           help: 'Hovered icons. Default: Accent.'
+        colors.button_bg:
+          type: colorpicker
+          label: 'Button Background'
+          help: 'The body of the Products page filter buttons. Empty uses Tertiary; pressed buttons use Highlight.'
         background_image:
           type: media
           label: 'Global Background'
@@ -159,7 +163,7 @@ form:
           type: colorpicker
           label: 'Primary Text'
           default: '#FFF3C2'
-          help: 'Text on Primary and Secondary: hovered and active navigation and footer links, the active filter button, lightbox captions and the After Dark label when on.'
+          help: 'Text on Primary and Secondary: hovered and active navigation and footer links, lightbox captions and the After Dark label when on.'
         colors.secondary_text:
           type: colorpicker
           label: 'Secondary Text'
@@ -179,7 +183,7 @@ form:
           type: colorpicker
           label: 'Header Text'
           default: '#0A0A1A'
-          help: 'Heading 1, page titles, lead text, card titles and prices, and text on Highlight and Accent (primary buttons, selected text).'
+          help: 'Heading 1, page titles, lead text, card titles and prices, and text on Highlight and Accent (primary buttons, pressed filter buttons, selected text).'
         colors_subheader_section:
           type: section
           title: 'Subheader Text'
@@ -440,14 +444,12 @@ form:
           help: 'Store filter buttons. Default: #C0B2A8.'
         colors.filter_active_bg:
           type: colorpicker
-          default: '#C2304A'
           label: 'Active Filter Background'
-          help: 'Pressed store filter buttons. Default: #C2304A.'
+          help: 'Pressed store filter buttons. Default: Highlight.'
         colors.filter_active_text:
           type: colorpicker
-          default: '#FFFFFF'
           label: 'Active Filter Text'
-          help: 'Default: #fff.'
+          help: 'Text on pressed store filter buttons. Default: Header Text.'
         colors.product_text_bg:
           type: colorpicker
           label: 'Text Body Background'

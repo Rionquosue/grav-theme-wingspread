@@ -12,6 +12,8 @@
 .card {
   position: relative;
   display: block;
+  overflow: hidden;
+  border-radius: 6px;
   background: var(--ws-card-bg);
   font-size: 16px;               /* card text sizes are in em of this, so the Product Cards size scales them */
   box-shadow: 0 2px 20px var(--ws-card-shadow);
@@ -192,7 +194,18 @@ opacity: 0.6;
   height: 1.125em;
 }
 
-/* Store layout: filters on the left, sort above the cards. */
+/* Store layout: the title and sort menu on top, filters on the left, cards on the right. */
+.ws-store__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin-bottom: 20px;
+}
+.ws-store__title {
+  margin: 0;
+}
 .ws-store__heading {
   margin: 20px 0 10px;
   font-size: 14px;
@@ -210,7 +223,7 @@ opacity: 0.6;
   padding: 4px 12px;
   border: 1px solid var(--ws-filter-border);
   border-radius: 999px;
-  background: transparent;
+  background: var(--ws-button-bg);
   color: var(--ws-body-text);
   font: inherit;
   font-size: 14px;
@@ -231,12 +244,6 @@ opacity: 0.6;
   align-items: center;
   gap: 8px;
 }
-.ws-store__bar {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 20px;
-}
-
 /* Rows are spaced in CSS rather than by UIkit's grid script, so cards can float between places. */
 .ws-products {
   margin-top: -15px;
