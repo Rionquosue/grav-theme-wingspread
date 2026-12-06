@@ -42,7 +42,7 @@ form:
             header.price:
               type: number
               label: Price
-              help: Shown when no Storefront Link has a Jinxxy or itch.io Product ID, or when Price Mode is Manual.
+              help: Shown when no Storefront Link is on a store the Store Sync plugin syncs, or when Price Mode is Manual.
               validate:
                 min: 0
             header.price_mode:
@@ -65,6 +65,9 @@ form:
                 '': Plugin setting
                 jinxxy: Jinxxy
                 itch: itch.io
+                gumroad: Gumroad
+                lemonsqueezy: Lemon Squeezy
+                sellfy: Sellfy
             header.stores:
               name: stores
               type: list
@@ -81,7 +84,7 @@ form:
                 .product_id:
                   type: text
                   label: Product ID
-                  help: The Jinxxy product ID or itch.io game ID, for the Store Sync plugin's price, sales and release date.
+                  help: 'For the Store Sync plugin: the Jinxxy product ID, itch.io game ID, Gumroad product ID or permalink, Lemon Squeezy product ID or slug, or Sellfy product ID. Gumroad (/l/…) and Sellfy (/p/…) links can leave it empty: the link gives it.'
             header.support:
               type: text
               label: Support Page

@@ -260,10 +260,10 @@ order: [itch.io, Jinxxy]
 
 ### Price, sales and release date
 
-With the [Store Sync](https://github.com/Rionquosue/grav-plugin-storesync) plugin, a product with a **Product ID** on a Jinxxy or itch.io storefront link takes its price, sales and release date from Jinxxy and itch.io:
+With the [Store Sync](https://github.com/Rionquosue/grav-plugin-storesync) plugin, a product with a storefront link on Jinxxy, itch.io, Gumroad, Lemon Squeezy or Sellfy (with its **Product ID**; Gumroad and Sellfy links can do without) takes its price, sales and release date from those stores:
 
 * **Price:** by the plugin's price mode (highest, lowest, manual or one store), which a product page can override with `price_mode` and `price_source`.
-* **Popularity:** Jinxxy and itch.io sales added together.
+* **Popularity:** the stores' sales added together (Sellfy gives none).
 * **Recent:** the earliest store release date, or the page date when the stores have none.
 
 A product with no such ID uses its own `price` header. Without the plugin, every product uses its `price` header and the page date, and popularity has no sales to sort by.
