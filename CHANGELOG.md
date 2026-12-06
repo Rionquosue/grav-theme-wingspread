@@ -1,3 +1,9 @@
+# v0.2.23
+## 12/06/2026
+
+1. [](#bugfix)
+    * Product cards expand on hover again as before v0.2.22 (the image area shortens, the details grow upward and the card lifts); only the image's zoom (10% over half a second) changed
+
 # v0.2.22
 ## 12/06/2026
 
