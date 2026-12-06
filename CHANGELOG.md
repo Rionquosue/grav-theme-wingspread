@@ -1,3 +1,9 @@
+# v0.2.22
+## 12/06/2026
+
+1. [](#improved)
+    * Hovering a product card zooms its image in 10% over half a second, instead of shrinking the image and moving the card
+
 # v0.2.21
 ## 12/06/2026
 
