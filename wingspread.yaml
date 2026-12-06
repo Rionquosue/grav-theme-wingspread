@@ -33,6 +33,7 @@ colors:                     # CSS colours; empty values use the theme stylesheet
   header6_text: '#0A0A1A'
   highlight_text: '#C2304A'
   link_text: '#2E1A6A'
+  front_outline: '#FFFFFF'
 
 fonts:                      # media:// font files per setting; see README
   default: []

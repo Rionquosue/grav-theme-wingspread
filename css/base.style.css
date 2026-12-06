@@ -24,6 +24,7 @@
   --ws-header6-text: #0A0A1A;
   --ws-highlight-text: #C2304A;    /* link hover, subtitles, inline code */
   --ws-link-text: #2E1A6A;
+  --ws-front-outline: #FFFFFF;     /* outline round the Front page's text */
 
   /* Icon colours (theme colours): each follows a palette colour until set */
   --ws-button-primary: var(--ws-primary);              /* icons on light backgrounds */
@@ -660,8 +661,41 @@ form input {
 /* Optional text under the icon. */
 .ws-socials__text {
   margin-top: 8px;
-  font-size: 0.875rem;
+  font-size: clamp(1.1rem, 4.5vw, 1.75rem);
   text-align: center;
+}
+
+/* The Front page's text: bold, about twice the size of other pages' (smaller on narrow screens, so a
+   heading still fits), outlined in Front Page Outline so it reads over any background. The outline is
+   drawn under the letters, so they keep their full shape. */
+.ws-socials__content,
+.ws-socials__text {
+  font-weight: 700;
+  -webkit-text-stroke: max(2px, 0.08em) var(--ws-front-outline);
+  paint-order: stroke fill;
+}
+
+.ws-socials__content {
+  font-size: clamp(1.25rem, 5vw, 2rem);
+}
+
+.ws-socials__content > * {
+  font-weight: inherit;
+}
+
+.ws-socials__content h1 {
+  font-size: clamp(2.5rem, 11vw, 5.25rem);
+  line-height: 1.15;
+}
+
+.ws-socials__content h2 {
+  font-size: clamp(2rem, 8vw, 4rem);
+  line-height: 1.2;
+}
+
+.ws-socials__content h3 {
+  font-size: clamp(1.6rem, 6vw, 3rem);
+  line-height: 1.25;
 }
 
 .ws-socials__icon {

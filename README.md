@@ -48,6 +48,7 @@ logo_underline: true              # underline the site title in the navigation b
 colors:                           # see Colours below
   accent: '#FF3D5A'
   link_text: '#2E1A6A'
+  front_outline: '#FFFFFF'
 fonts:                            # font files from the Media library; see Fonts below
   body: ['media://fonts/Inter-Regular.woff2', 'media://fonts/Inter-Bold.woff2']
   h1: ['media://fonts/Display-Black.woff2']
@@ -96,7 +97,7 @@ The **Colours** sections of the theme settings use Admin2's colour picker, with 
 Theme colours and text colours are kept apart: a palette colour never colours text, and a text colour never colours a background, border or icon.
 
 * **Palette** (theme colours): Primary, Secondary, Tertiary (surfaces: cards and inputs), Background, Highlight, Subtle Highlight, Accent and Subtle Accent, then the icon colours Button Primary (icons on light backgrounds), Button Secondary (icons on dark backgrounds, such as the mobile menu button) and Button Highlight (hovered icons), which follow Primary, Subtle Highlight and Accent until set. Each field's help lists where it is used.
-* **Fonts** (text colours): Primary Text (text on Primary and Secondary, such as hovered navigation links), Secondary Text (navigation and footer links), Branding Text (the site title), Body Text, Header Text (heading 1, page titles, card titles), **Subheader Text** (a dropdown with Header 2 to 6 Text), Highlight Text (link hover, subtitles, inline code) and Link Text (every link, including the text under the Front page icons). After them come overrides that each cover one kind of text: Default Text, Code Text, Navigation Bar Text, Footer Text, Button Text and Product Card Text.
+* **Fonts** (text colours): Primary Text (text on Primary and Secondary, such as hovered navigation links), Secondary Text (navigation and footer links), Branding Text (the site title), Body Text, Header Text (heading 1, page titles, card titles), **Subheader Text** (a dropdown with Header 2 to 6 Text), Highlight Text (link hover, subtitles, inline code), Link Text (every link, including the text under the Front page icons) and Front Page Outline (the outline round the Front page's text). After them come overrides that each cover one kind of text: Default Text, Code Text, Navigation Bar Text, Footer Text, Button Text and Product Card Text.
 * **Content**, **Forms**, **Header, Footer and Media**, **Product Cards:** overrides for single parts of the site, such as code blocks, input borders, the After Dark switch, lightbox captions, card shadows and the store filter buttons. Their names end in Text when they colour text.
 * **Text Body Background** and **Text Body Transparency** (Product Cards): a panel behind the text of the maximized product view (title, description and store buttons), in that colour at that transparency (0 is solid, 100 invisible). Without a colour there is no panel.
 * **Knowledge Base:** the `docs` and `chapter` pages (background, text, headings, links, sidebar, breadcrumb, previous/next links, chapter title and its underline) and the Info, Warning, Note and Tip notices. Until changed, docs pages use the site and Fonts colours; a changed Knowledge Base colour takes precedence on docs pages.
@@ -124,7 +125,7 @@ The page content, then a set of icons, each a link to its destination, like a li
 * **Destination**: the URL the icon links to.
 * **Text** (optional): shown under the icon.
 
-The icons sit in a centred row and wrap onto the next row when the row is full, and the content and rows are centred vertically on the page. Links open in a new tab. With a background image shown, a Front page gets no frame: the heading, each paragraph and each icon's Text get their own backing in the Background colour at Background Frame Opacity instead.
+The icons sit in a centred row and wrap onto the next row when the row is full, and the content and rows are centred vertically on the page. Links open in a new tab. The page's text and each icon's Text are bold, about twice the size of other pages' text (scaled down on narrow screens so a heading still fits), and outlined in **Front Page Outline** (white by default, in Colours: Fonts), so they read over any background. A Front page gets no frame.
 
 ``` yaml
 links:

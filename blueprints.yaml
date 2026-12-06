@@ -232,6 +232,11 @@ form:
           label: 'Link Text'
           default: '#2E1A6A'
           help: 'Links, including the text under the Front page icons, default button text and the close button.'
+        colors.front_outline:
+          type: colorpicker
+          label: 'Front Page Outline'
+          default: '#FFFFFF'
+          help: 'The outline round the Front page''s text (its content and the text under the icons), which keeps it readable over a background.'
         colors.default_text:
           type: colorpicker
           label: 'Default Text'

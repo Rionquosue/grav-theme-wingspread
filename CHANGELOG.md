@@ -1,3 +1,8 @@
+# Unreleased
+
+1. [](#improved)
+    * Front page text is bold, about twice the size (scaled down on narrow screens) and outlined in the new **Front Page Outline** colour (white by default, Colours: Fonts), instead of sitting on backing boxes
+
 # v0.2.16
 ## 12/06/2026
 

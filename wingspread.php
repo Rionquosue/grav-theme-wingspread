@@ -354,9 +354,9 @@ class Wingspread extends Theme
             . ".ws-product-modal .uk-modal-dialog { background: var(--ws-product-bg, url({$url})) center / cover no-repeat fixed, var(--ws-background); }\n"
             . ".ws-product-modal .uk-modal-close-full { background: transparent; }\n"
             . ".ws-main--text > .uk-section:not(.ws-socials):not(.ws-store-page) > .uk-container, .ws-product-modal .ws-product-frame { background: color-mix(in srgb, var(--ws-background) var(--ws-frame-opacity), transparent); border-radius: 8px; padding-top: 30px; padding-bottom: 30px; }\n"
-            // Front and Products pages get no frame: each piece of text gets its own backing instead,
-            // and the Products filter sidebar gets a panel.
-            . ".ws-socials__content > *, .ws-socials__text, .ws-store__title, .ws-store__intro > * { background: color-mix(in srgb, var(--ws-background) var(--ws-frame-opacity), transparent); border-radius: 8px; padding: 0.25em 0.6em; }\n"
+            // Front and Products pages get no frame. The Front page's text is outlined instead (see
+            // base.style.css); each piece of Products text gets its own backing, and its filter sidebar a panel.
+            . ".ws-store__title, .ws-store__intro > * { background: color-mix(in srgb, var(--ws-background) var(--ws-frame-opacity), transparent); border-radius: 8px; padding: 0.25em 0.6em; }\n"
             . ".ws-store__intro > * { width: fit-content; max-width: 100%; }\n"
             . ".ws-store__filters { background: color-mix(in srgb, var(--ws-background) var(--ws-frame-opacity), transparent); border-radius: 8px; padding: 20px; }";
     }
