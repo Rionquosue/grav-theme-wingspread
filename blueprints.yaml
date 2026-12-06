@@ -1,7 +1,7 @@
 name: Wingspread
 slug: wingspread
 type: theme
-version: 0.2.26
+version: 0.2.27
 description: "Wingspread is a portfolio, gallery, product and documentation theme for **Grav** CMS built with UIkit and PhotoSwipe"
 icon: list-alt
 author:
@@ -24,21 +24,19 @@ form:
       default: 'en'
       validate:
         type: text
-    contact_email:
-      type: email
-      size: medium
-      label: 'Contact Email'
-      help: 'Address used by the Contact Me link in the footer'
-    terms_route:
-      type: text
-      size: medium
-      label: 'Terms & Conditions Route'
-      default: '/terms'
-    licence_route:
-      type: text
-      size: medium
-      label: 'Licence Route'
-      default: '/licence'
+    footer_links:
+      type: list
+      label: 'Footer Elements'
+      help: 'The links in the footer, in order. Each link is a page route (/terms), a full web address (opens in a new tab) or an email address. Elements without text or a link are left out: put your email address in Contact Me''s link.'
+      btnLabel: 'Add Footer Element'
+      fields:
+        .label:
+          type: text
+          label: Text
+        .link:
+          type: text
+          label: Link
+          placeholder: '/terms, https://… or you@example.com'
     default_card_image:
       type: media
       label: 'Default Card Image'

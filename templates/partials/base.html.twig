@@ -32,7 +32,7 @@
           <div class="uk-navbar-right">
             <ul class="uk-navbar-nav uk-visible@m" data-afterdark-region="nav">
               {% for p in nav_pages %}
-                <li class="{{ p.active or p.activeChild ? 'uk-active' }}"><a href="{{ p.url }}">{{ p.menu }}</a></li>
+                <li class="{{ p.active or p.activeChild ? 'uk-active' }}"><a href="{{ p.url }}"><span class="ws-nav__label">{{ p.menu }}</span></a></li>
               {% endfor %}
             </ul>
             {% if config.plugins.afterdark.enabled %}
@@ -71,6 +71,7 @@
       {% do assets.addJs('theme://js/libs/uikit.min.js', {priority: 117}) %}
       {% do assets.addJs('theme://js/libs/uikit-icons.min.js', {priority: 116}) %}
       {% if config.plugins.afterdark.enabled %}{% do assets.addJs('theme://js/header.js', {priority: 114, loading: 'defer'}) %}{% endif %}
+      {% do assets.addJs('theme://js/navfit.js', {priority: 113, loading: 'defer'}) %}
       {% if theme_config.in_page_navigation ?? true %}{% do assets.addJs('theme://js/navigate.js', {priority: 115, loading: 'defer'}) %}{% endif %}
   {% endblock %}
   {{ assets.js()|raw }}

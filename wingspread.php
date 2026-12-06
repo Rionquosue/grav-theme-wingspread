@@ -143,9 +143,32 @@ class Wingspread extends Theme
     }
 
     /** Lets the product blueprint's Store dropdown read its options from storeOptions(). */
+    /** Footer Elements as the theme ships it (wingspread.yaml); Contact Me's link is the owner's email address. */
+    private const array FOOTER_DEFAULT = [
+        ['label' => 'Contact Me', 'link' => ''],
+        ['label' => 'Terms & Conditions', 'link' => '/terms'],
+        ['label' => 'Licence', 'link' => '/licence'],
+    ];
+
     public function onThemeInitialized(): void
     {
         Blueprint::addAllowedDynamicCallable(self::class . '::storeOptions');
+
+        // Until Footer Elements is changed from the theme's default list, the footer keeps the links of the
+        // settings that came before it: Contact Me with the old Contact Email, and the old page routes.
+        $config = $this->grav['config'];
+        if ($config->get('themes.wingspread.footer_links') === self::FOOTER_DEFAULT) {
+            $legacy = [
+                (string) $config->get('themes.wingspread.contact_email', ''),
+                (string) $config->get('themes.wingspread.terms_route', '/terms'),
+                (string) $config->get('themes.wingspread.licence_route', '/licence'),
+            ];
+            $links = self::FOOTER_DEFAULT;
+            foreach ($legacy as $i => $link) {
+                $links[$i]['link'] = $link;
+            }
+            $config->set('themes.wingspread.footer_links', $links);
+        }
     }
 
     /**
@@ -214,6 +237,43 @@ class Wingspread extends Theme
         return null;
     }
 
+    /**
+     * The footer's links, in order, from the theme's Footer Elements setting. Each link is a page route
+     * (`/terms`), a full URL or an email address; elements without text or a link are left out.
+     * Until Footer Elements is changed from its default it holds the older settings' links (see onThemeInitialized).
+     *
+     * @return list<array{label: string, url: string, external: bool}>
+     */
+    public function footerLinks(): array
+    {
+        $items = (array) $this->grav['config']->get('themes.wingspread.footer_links', []);
+
+        $base = rtrim((string) $this->grav['base_url'], '/');
+        $links = [];
+        foreach ($items as $item) {
+            $item = (array) $item;
+            $label = trim((string) ($item['label'] ?? ''));
+            $link = trim((string) ($item['link'] ?? ''));
+            if ($label === '' || $link === '') {
+                continue;
+            }
+            $external = false;
+            if (filter_var($link, FILTER_VALIDATE_EMAIL)) {
+                $url = 'mailto:' . $link;
+            } elseif (preg_match('#^(mailto|tel):#i', $link)) {
+                $url = $link;
+            } elseif (preg_match('#^https?://#i', $link)) {
+                $url = $link;
+                $external = true;
+            } else {
+                $url = $base . '/' . ltrim($link, '/');
+            }
+            $links[] = ['label' => $label, 'url' => $url, 'external' => $external];
+        }
+
+        return $links;
+    }
+
     public function onTwigInitialized(): void
     {
         $twig = $this->grav['twig']->twig();
@@ -230,6 +290,7 @@ class Wingspread extends Theme
         $twig->addFunction(new TwigFunction('background_url', $this->backgroundUrl(...)));
         $twig->addFunction(new TwigFunction('store_icon', $this->storeIcon(...)));
         $twig->addFunction(new TwigFunction('store_links', $this->storeLinks(...)));
+        $twig->addFunction(new TwigFunction('footer_links', $this->footerLinks(...)));
     }
 
     /**

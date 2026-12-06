@@ -36,9 +36,11 @@ Copy `wingspread.yaml` to `user/config/themes/wingspread.yaml`, or use the Admin
 
 ``` yaml
 default_lang: en
-contact_email: 'me@example.com'   # footer "Contact Me" mailto link; hidden when empty
-terms_route: '/terms'             # footer "Terms & Conditions" link
-licence_route: '/licence'         # footer "Licence" link
+footer_links:                     # Footer Elements: the footer's links, in order
+  - { label: 'Contact Me', link: 'me@example.com' }   # an email address becomes a mailto link
+  - { label: 'Terms & Conditions', link: '/terms' }   # a page route
+  - { label: 'Licence', link: '/licence' }
+  - { label: 'Discord', link: 'https://discord.gg/…' } # a full web address opens in a new tab
 default_card_image: ''            # product card image when a product has none: media://… or a URL; empty uses images/default_card_image.jpg
 background_image: ''              # Global Background: image shown behind every page except docs; media://… or a URL
 background_frame_opacity: 85      # Background Fade Strength: % of Page Background in the fade behind text over the image
@@ -133,11 +135,11 @@ Colours saved before v0.2.19 (under `colors` and `divider_stops` in `user/config
 
 # Layout
 
-* **Navigation bar:** visible top-level pages, in folder order. Below 960px it collapses into a burger button that drops the links down under the bar.
+* **Navigation bar:** visible top-level pages, in folder order. On desktop it stays on one line in that order, and the logo image keeps its size: when everything doesn't fit, the site title, link texts and After Dark label shrink together just enough (to half size at most, `js/navfit.js`). Below 960px it collapses into a burger button that drops the links down under the bar.
 * **Favicon:** the favicon set in Admin2 (Settings, Site Defaults, Branding, Favicon) is the browser tab icon and sits beside the site title in the navigation bar. With none set, neither is shown.
 * **Logo:** the top left renders `templates/partials/logo.html.twig`, which shows the favicon and the site title. The **Logo Override** setting (an image from the Media library or a URL) replaces the favicon beside the site title. **Logo Size** sets the logo's height in pt, for the override image or, without one, the favicon; the browser tab keeps the favicon. **Underline Logo Text** underlines the site title; disabled, it has no underline, including on hover and with Firefox's "Always underline links" setting. Override the partial with your own `partials/logo.html.twig` in an inheriting theme.
 * **After Dark toggle:** when the After Dark plugin is enabled, its switch sits right of the last navigation link; on narrow screens it moves into the menu under the burger button, in its own row under the links. Pages with `afterdark: true` in their frontmatter are hidden until a visitor switches it on. The navigation menus and the page content are After Dark regions, so switching updates them without a page reload.
-* **Footer:** Contact Me, Terms & Conditions, Licence, configured above.
+* **Footer:** the **Footer Elements** list, in order: add as many links as you like, each with its text and a link (a page route, a full web address, which opens in a new tab, or an email address). It starts with Contact Me (put your email address in its link), Terms & Conditions and Licence. Elements without text or a link are left out. Until the list is changed from that default, the footer keeps the older `contact_email`, `terms_route` and `licence_route` settings' links.
 
 # Page presets
 

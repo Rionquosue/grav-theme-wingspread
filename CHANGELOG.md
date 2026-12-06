@@ -1,3 +1,11 @@
+# v0.2.27
+## 12/06/2026
+
+1. [](#new)
+    * **Footer Elements** setting: any number of footer links in order, each a page route, a web address (opens in a new tab) or an email address. It starts with Contact Me, Terms & Conditions and Licence, and replaces the Contact Email, Terms & Conditions Route and Licence Route settings (their links stay until the list is changed)
+2. [](#improved)
+    * On desktop the navigation bar always stays on one line in the same order, and the logo image keeps its size: when it doesn't fit, the site title, link texts and After Dark label shrink together instead of wrapping
+
 # v0.2.26
 ## 12/06/2026
 

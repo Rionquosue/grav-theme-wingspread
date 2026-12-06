@@ -1,11 +1,10 @@
 <footer class="ws-footer">
   <div class="uk-container">
+    {# The theme's Footer Elements setting, in order. #}
     <ul class="uk-subnav uk-subnav-divider uk-flex-center">
-      {% if theme.contact_email %}
-        <li><a href="mailto:{{ theme.contact_email }}">{{ 'THEME_WINGSPREAD.CONTACT'|t }}</a></li>
-      {% endif %}
-      <li><a href="{{ base_url }}{{ theme.terms_route }}">{{ 'THEME_WINGSPREAD.TERMS'|t }}</a></li>
-      <li><a href="{{ base_url }}{{ theme.licence_route }}">{{ 'THEME_WINGSPREAD.LICENCE'|t }}</a></li>
+      {% for link in footer_links() %}
+        <li><a href="{{ link.url }}"{% if link.external %} target="_blank" rel="noopener"{% endif %}>{{ link.label }}</a></li>
+      {% endfor %}
     </ul>
     {# DB-IP's licence (CC BY 4.0) asks for this link wherever its locations are used: on the products page, Store Sync's prices. #}
     {% if page.template() == 'products' and storesync is defined and storesync.visitorCurrency() %}

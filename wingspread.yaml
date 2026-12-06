@@ -1,8 +1,13 @@
 enabled: true
 default_lang: en
-contact_email: ''           # address used by the footer's Contact Me link
-terms_route: '/terms'       # page linked as Terms & Conditions in the footer
-licence_route: '/licence'   # page linked as Licence in the footer
+footer_links:               # the footer's links, in order (Footer Elements); a link is a /route, https://… or an email address
+  - { label: 'Contact Me', link: '' }
+  - { label: 'Terms & Conditions', link: '/terms' }
+  - { label: 'Licence', link: '/licence' }
+# Older settings, used only while footer_links is the default list above: the footer's Contact Me email and page routes.
+contact_email: ''
+terms_route: '/terms'
+licence_route: '/licence'
 default_card_image: ''      # media picker value (media://… or a URL) for cards with no image; empty uses images/default_card_image.jpg
 
 logo: ''                    # media picker value (media://… or a URL) shown in the navigation bar instead of the favicon

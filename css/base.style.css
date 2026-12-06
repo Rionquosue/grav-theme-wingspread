@@ -324,6 +324,33 @@ form input {
   color: var(--ws-nav-active-text);
 }
 
+/* On desktop the bar stays on one line in a fixed order, and the logo image keeps its size:
+   when it doesn't fit, js/navfit.js shrinks the logo text, link texts and After Dark label together
+   through --ws-nav-fit (1 = their usual size). */
+@media (min-width: 960px) {
+  .ws-header .uk-navbar,
+  .ws-header .uk-navbar-left,
+  .ws-header .uk-navbar-right,
+  .ws-header .uk-navbar-nav {
+    flex-wrap: nowrap;
+  }
+  .ws-header .uk-navbar-left,
+  .ws-header .uk-navbar-right,
+  .ws-header .ws-logo__image,
+  .ws-header .ws-logo__icon {
+    flex-shrink: 0;
+  }
+  .ws-header .ws-logo,
+  .ws-header .uk-navbar-nav > li > a {
+    white-space: nowrap;
+  }
+  .ws-header .ws-logo__text,
+  .ws-header .ws-nav__label,
+  .ws-header .ws-afterdark .afterdark-toggle__legend {
+    font-size: calc(var(--ws-nav-fit, 1) * 1em);
+  }
+}
+
 /* The mobile menu button: an icon on the navigation bar */
 .ws-header .uk-navbar-toggle {
   color: var(--ws-button-secondary);
@@ -343,6 +370,14 @@ form input {
   background: var(--ws-selected-content);
   transform: scaleX(0);
   transition: transform var(--ws-duration) var(--ws-ease);
+}
+
+/* On desktop the active link's underline shrinks with its text (js/navfit.js). */
+@media (min-width: 960px) {
+  .ws-header .uk-navbar-nav > li > a::after {
+    left: calc(15px * var(--ws-nav-fit, 1));
+    right: calc(15px * var(--ws-nav-fit, 1));
+  }
 }
 
 .ws-header .uk-navbar-nav > li > a {
