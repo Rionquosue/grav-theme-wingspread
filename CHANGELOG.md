@@ -1,4 +1,5 @@
-# Unreleased
+# v0.2.15
+## 12/05/2026
 
 1. [](#new)
     * **Background** (Options tab, every Wingspread page template): Global, Image (the page's Background Override) or None, so a page can show the plain Background colour even when a Global Background is set. Pages saved with an override keep it
