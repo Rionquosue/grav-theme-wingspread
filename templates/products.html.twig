@@ -131,9 +131,10 @@
   </section>
 
   {% for product in products %}
-    {# A product's own Background Override replaces the page's background in its product view. #}
+    {# A product's own Background Override replaces the page's background in its product view; Background None removes it there. #}
     {% set product_bg = background_url(product, false) %}
-    <div id="product-{{ product.slug }}" class="ws-product-modal{{ product_bg ? ' ws-product-modal--bg' }} uk-modal-full" uk-modal="container: false"{% if product_bg %} style="--ws-product-bg: url('{{ product_bg|e('css') }}')"{% endif %}>
+    {% set product_bg_none = product.header.background == 'none' %}
+    <div id="product-{{ product.slug }}" class="ws-product-modal{{ product_bg ? ' ws-product-modal--bg' }} uk-modal-full" uk-modal="container: false"{% if product_bg %} style="--ws-product-bg: url('{{ product_bg|e('css') }}')"{% elseif product_bg_none %} style="--ws-product-bg: none"{% endif %}>
       <div class="uk-modal-dialog uk-modal-body">
         <button class="uk-modal-close-full uk-close-large" type="button" uk-close aria-label="{{ 'THEME_WINGSPREAD.CLOSE'|t }}"></button>
         <div class="ws-product-frame">

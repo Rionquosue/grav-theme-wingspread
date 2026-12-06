@@ -7,8 +7,17 @@ form:
       fields:
         options:
           fields:
+            header.background:
+              type: select
+              label: Background
+              help: 'Global uses the theme''s Global Background (Docs and Chapter pages have none). Image uses the Background Override below (Global while it is empty). None shows the Background colour, with no image.'
+              default: ''
+              options:
+                '': Global
+                image: Image
+                none: None
             header.background_override:
               type: media
               label: Background Override
               sources: [page, site, url]
-              help: 'Background image for this page, from this page, the Media library or a URL. Replaces the theme''s Global Background.'
+              help: 'Background image for this page, from this page, the Media library or a URL. Used when Background is Image; saved pages that have one and no Background choice also use it.'

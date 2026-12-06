@@ -1,5 +1,7 @@
 # Unreleased
 
+1. [](#new)
+    * **Background** (Options tab, every Wingspread page template): Global, Image (the page's Background Override) or None, so a page can show the plain Background colour even when a Global Background is set. Pages saved with an override keep it
 1. [](#improved)
     * Unpressed Products page filter buttons are filled with Subtle Highlight, so they look clickable; the override is **Category Unselected** (Colours: Product Cards), which replaces the Button Background palette field
 

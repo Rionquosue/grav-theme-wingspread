@@ -295,18 +295,28 @@ class Wingspread extends Theme
      * Values with characters a CSS colour can't contain are skipped.
      */
     /**
-     * URL of a page's background image: its Background Override, otherwise the Global Background,
-     * which the docs (Docs and Chapter pages) leave out. With $global false, only the override.
+     * URL of a page's background image, by its Background setting: None has no image, Image is its
+     * Background Override, and Global is the Global Background, which the docs (Docs and Chapter pages)
+     * leave out. A page with an override and no Background setting (saved before it existed) uses the
+     * override. With $global false, only the page's own image: null unless it uses its override.
      * The current page when none is given. Null without an image.
      */
     public function backgroundUrl(?PageInterface $page = null, bool $global = true): ?string
     {
         $page ??= $this->grav['page'] ?? null;
-        $override = $page ? $this->imageUrl((string) ($page->header()->background_override ?? ''), $page) : null;
-        if ($override !== null || !$global) {
-            return $override;
+        $header = $page ? $page->header() : null;
+        $mode = (string) ($header->background ?? '');
+        if ($mode === 'none') {
+            return null;
         }
-        if ($page && \in_array($page->template(), self::DOCS_TEMPLATES, true)) {
+        $override = (string) ($header->background_override ?? '');
+        if ($mode === 'image' || ($mode === '' && $override !== '')) {
+            $image = $this->imageUrl($override, $page);
+            if ($image !== null || !$global) {
+                return $image;
+            }
+        }
+        if (!$global || ($page && \in_array($page->template(), self::DOCS_TEMPLATES, true))) {
             return null;
         }
 
