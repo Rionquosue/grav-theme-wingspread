@@ -1,4 +1,5 @@
-# Unreleased
+# v0.2.17
+## 12/06/2026
 
 1. [](#improved)
     * Front page icons each sit in a square box of the same size and are scaled to fit inside it, whatever their own shape; three to a row on phones
