@@ -167,9 +167,8 @@ class Wingspread extends Theme
     }
 
     /**
-     * A product's storefront links that have a store and a link, in store order: the stores named in
-     * the product's `order` header first, in that order, then the theme's Stores order. Links to a
-     * store in neither keep their own order at the end.
+     * A product's storefront links that have a store and a link, in the product's store order: the
+     * stores named in its `order` header first, in that order, then the rest in its Storefront Links order.
      *
      * @return list<array<string, mixed>>
      */
@@ -177,12 +176,10 @@ class Wingspread extends Theme
     {
         $header = (array) $page->header();
         $rank = [];
-        foreach ([(array) ($header['order'] ?? []), array_keys(self::storeOptions())] as $names) {
-            foreach ($names as $name) {
-                $name = trim((string) $name);
-                if ($name !== '' && !isset($rank[$name])) {
-                    $rank[$name] = \count($rank);
-                }
+        foreach ((array) ($header['order'] ?? []) as $name) {
+            $name = trim((string) $name);
+            if ($name !== '' && !isset($rank[$name])) {
+                $rank[$name] = \count($rank);
             }
         }
 
