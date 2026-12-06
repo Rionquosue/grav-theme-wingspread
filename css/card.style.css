@@ -17,7 +17,7 @@
   background: var(--ws-card-bg);
   font-size: 16px;               /* card text sizes are in em of this, so the Product Cards size scales them */
   box-shadow: 0 2px 20px var(--ws-card-shadow);
-  transition: box-shadow 0.35s var(--ws-ease), transform 0.35s var(--ws-ease);
+  transition: box-shadow 0.75s var(--ws-ease), transform 0.75s var(--ws-ease);
 }
 .card:hover {
   box-shadow: 0 12px 40px var(--ws-card-shadow-hover);
@@ -35,7 +35,7 @@
   height: 235px;
   overflow: hidden;
   background-color: var(--ws-dark-surface);
-  transition: height 0.35s var(--ws-ease);
+  transition: height 0.75s var(--ws-ease);
 }
 .card__thumb img {
   /* Pinned at full size: the thumb's shrink on hover crops it instead of squashing it. */
@@ -48,7 +48,7 @@
   display: block;
   opacity: 1;
   transform: scale(1);
-  transition: opacity 0.35s var(--ws-ease), transform 0.75s var(--ws-ease);
+  transition: opacity 0.75s var(--ws-ease), transform 0.75s var(--ws-ease);
 }
 /* Hovered: the image zooms in 10%. */
 .card:hover .card__thumb img {
@@ -63,7 +63,7 @@
   position: relative;
   padding: 20px;
   height: 185px;
-  transition: height 0.35s var(--ws-ease);
+  transition: height 0.75s var(--ws-ease);
 }
 .card:hover .card__body {
   height: 210px; /* half of the 420px card */
@@ -78,8 +78,8 @@
   font-weight: bold;
 }
 .card:hover .card__title {
-  -webkit-animation: titleBlur 0.3s;
-          animation: titleBlur 0.3s;
+  -webkit-animation: titleBlur 0.75s;
+          animation: titleBlur 0.75s;
 }
 
 .card__subtitle {
@@ -95,8 +95,8 @@
   font-size: calc(1.1875em + var(--ws-size-step));
 }
 .card:hover .card__subtitle {
-  -webkit-animation: subtitleBlur 0.3s;
-          animation: subtitleBlur 0.3s;
+  -webkit-animation: subtitleBlur 0.75s;
+          animation: subtitleBlur 0.75s;
 }
 
 @-webkit-keyframes titleBlur {

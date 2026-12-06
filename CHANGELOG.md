@@ -1,3 +1,9 @@
+# v0.2.25
+## 12/06/2026
+
+1. [](#improved)
+    * Every part of a product card's hover takes 0.75 seconds: the image, price and store icon zooms, the card's lift and shadow, the image area shortening, the details growing, the image fade and the title and subtitle blur
+
 # v0.2.24
 ## 12/06/2026
 
