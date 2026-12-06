@@ -1,4 +1,5 @@
-# Unreleased
+# v0.2.16
+## 12/06/2026
 
 1. [](#new)
     * **In-page Navigation** (on by default): links to other pages swap in the new page's content instead of loading the whole page, so a live background keeps running; back, forward and scroll positions work as before
