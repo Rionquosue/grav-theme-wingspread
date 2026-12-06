@@ -30,8 +30,6 @@ pages:
 
 Clear the cache with `bin/grav clear-cache`.
 
-The theme's CSS and JavaScript links end in `?v=` and the theme's version, so after an update browsers fetch the new files instead of using the copies they cached.
-
 # Configuration
 
 Copy `wingspread.yaml` to `user/config/themes/wingspread.yaml`, or use the Admin Panel.

@@ -26,7 +26,7 @@
 
 {% block stylesheets %}
   {{ parent() }}
-  {% do assets.addCss('theme://css/card.style.css?v=' ~ theme_version(), {priority: 99}) %}
+  {% do assets.addCss('theme://css/card.style.css', {priority: 99}) %}
 {% endblock %}
 
 {% block content %}
@@ -146,5 +146,5 @@
 
 {% block javascripts %}
   {{ parent() }}
-  {% do assets.addJsModule('theme://js/product.js?v=' ~ theme_version()) %}
+  {% do assets.addJsModule('theme://js/product.js') %}
 {% endblock %}

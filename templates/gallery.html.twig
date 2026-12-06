@@ -23,8 +23,8 @@
 
 {% block stylesheets %}
   {{ parent() }}
-  {% do assets.addCss('theme://css/photoswipe.css?v=' ~ theme_version(), {priority: 105}) %}
-  {% do assets.addCss('theme://css/photoswipe-dynamic-caption-plugin.css?v=' ~ theme_version(), {priority: 104}) %}
+  {% do assets.addCss('theme://css/photoswipe.css', {priority: 105}) %}
+  {% do assets.addCss('theme://css/photoswipe-dynamic-caption-plugin.css', {priority: 104}) %}
 {% endblock %}
 
 {% block content %}
@@ -55,5 +55,5 @@
 
 {% block javascripts %}
   {{ parent() }}
-  {% do assets.addJsModule('theme://js/gallery.js?v=' ~ theme_version()) %}
+  {% do assets.addJsModule('theme://js/gallery.js') %}
 {% endblock %}

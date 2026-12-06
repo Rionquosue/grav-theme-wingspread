@@ -189,18 +189,6 @@ class Wingspread extends Theme
         $twig->addFunction(new TwigFunction('background_url', $this->backgroundUrl(...)));
         $twig->addFunction(new TwigFunction('store_icon', $this->storeIcon(...)));
         $twig->addFunction(new TwigFunction('store_links', $this->storeLinks(...)));
-        $twig->addFunction(new TwigFunction('theme_version', $this->themeVersion(...)));
-    }
-
-    /**
-     * The theme's version, added to its CSS and JS links (`?v=`) so browsers fetch them again after an
-     * update instead of using the copies they cached.
-     */
-    public function themeVersion(): string
-    {
-        static $version = null;
-
-        return $version ??= (string) ($this->grav['themes']->get('wingspread')?->blueprints()->get('version') ?? '');
     }
 
     /**

@@ -10,8 +10,8 @@
     {% if favicon %}<link rel="icon" href="{{ favicon.url }}"{% if favicon.type %} type="{{ favicon.type }}"{% endif %}>{% endif %}
 
     {% block stylesheets %}
-        {% do assets.addCss('theme://css/uikit.min.css?v=' ~ theme_version(), {priority: 110}) %}
-        {% do assets.addCss('theme://css/base.style.css?v=' ~ theme_version(), {priority: 100}) %}
+        {% do assets.addCss('theme://css/uikit.min.css', {priority: 110}) %}
+        {% do assets.addCss('theme://css/base.style.css', {priority: 100}) %}
     {% endblock %}
     {{ assets.css()|raw }}
     {% set fonts_css = theme_fonts_css() %}
@@ -66,8 +66,8 @@
   </div>
 
   {% block javascripts %}
-      {% do assets.addJs('theme://js/libs/uikit.min.js?v=' ~ theme_version(), {priority: 117}) %}
-      {% do assets.addJs('theme://js/libs/uikit-icons.min.js?v=' ~ theme_version(), {priority: 116}) %}
+      {% do assets.addJs('theme://js/libs/uikit.min.js', {priority: 117}) %}
+      {% do assets.addJs('theme://js/libs/uikit-icons.min.js', {priority: 116}) %}
   {% endblock %}
   {{ assets.js()|raw }}
   {% block bottom %}{% endblock %}
