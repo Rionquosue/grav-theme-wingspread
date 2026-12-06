@@ -143,3 +143,4 @@ const initGallery = () => {
 
 initGallery();
 document.addEventListener('afterdark:change', initGallery);
+document.addEventListener('wingspread:navigate', initGallery);

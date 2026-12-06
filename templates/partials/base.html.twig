@@ -68,6 +68,7 @@
   {% block javascripts %}
       {% do assets.addJs('theme://js/libs/uikit.min.js', {priority: 117}) %}
       {% do assets.addJs('theme://js/libs/uikit-icons.min.js', {priority: 116}) %}
+      {% if theme_config.in_page_navigation ?? true %}{% do assets.addJs('theme://js/navigate.js', {priority: 115, loading: 'defer'}) %}{% endif %}
   {% endblock %}
   {{ assets.js()|raw }}
   {% block bottom %}{% endblock %}

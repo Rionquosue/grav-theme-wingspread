@@ -999,3 +999,6 @@ a:hover, .uk-link:hover {
 .uk-button:hover .uk-icon {
   color: var(--ws-button-highlight);
 }
+
+/* In-page navigation: the next page is on its way. */
+html.ws-navigating, html.ws-navigating a { cursor: progress; }

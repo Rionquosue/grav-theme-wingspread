@@ -62,6 +62,12 @@ cardview:
     xlarge: 3
 ```
 
+## In-page navigation
+
+With **In-page Navigation** on (the default), a link to another page of the site fetches that page and swaps in its content (the navigation bar's links, the main area, the footer and the After Dark toggle), its styles and any scripts it adds, instead of loading the whole page. Everything else stays, so a live background such as Constellation Background keeps running from page to page; it is only taken down when the next page doesn't use it, and put back when a later page does. Back and forward work as usual and return to where the page was scrolled. Resting the mouse on a link for a moment fetches its page early. Links that open in a new tab, downloads, files, the admin, and pages outside the theme's layout load in full as before, as does any page whose swap fails.
+
+The theme's scripts (gallery lightbox, product views, Products filters) start again on swapped-in content. A script of your own can listen for the `wingspread:navigate` event on `document`, dispatched after each swap.
+
 ## Fonts
 
 The **Fonts** section of the theme settings picks font files (WOFF2, WOFF, TTF or OTF) from the Media library with Admin2's media picker. Upload them on the Media screen first. There is one setting for each kind of text:

@@ -112,6 +112,7 @@ initProducts();
 openProductFromHash();
 window.addEventListener('hashchange', openProductFromHash);
 document.addEventListener('afterdark:change', initProducts);
+document.addEventListener('wingspread:navigate', () => { initProducts(); openProductFromHash(); });
 
 // Store filters and sorting. Each card's wrapper carries its title, tagline, categories,
 // stores, price, sales and release date as data attributes.
@@ -200,3 +201,4 @@ const initStores = () => bindOnce('.ws-store', bindStore);
 
 initStores();
 document.addEventListener('afterdark:change', initStores);
+document.addEventListener('wingspread:navigate', initStores);

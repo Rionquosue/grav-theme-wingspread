@@ -44,6 +44,17 @@ form:
       label: 'Default Card Image'
       sources: [site, url]
       help: 'Shown on product cards with no image, from the Media library or a URL. Empty uses the image bundled with the theme.'
+    in_page_navigation:
+      type: toggle
+      label: 'In-page Navigation'
+      highlight: 1
+      default: 1
+      options:
+        1: PLUGIN_ADMIN.ENABLED
+        0: PLUGIN_ADMIN.DISABLED
+      validate:
+        type: bool
+      help: 'Links to other pages of the site swap in the new page''s content instead of loading the whole page, so a live background such as Constellation Background keeps running. Back and forward work as usual.'
     logo:
       type: media
       label: 'Logo Override'
