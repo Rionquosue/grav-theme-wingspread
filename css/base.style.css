@@ -39,6 +39,12 @@
 
   /* Corners of cards, buttons, controls and panels: barely rounded, so they read as square */
   --ws-radius: 3px;
+  /* Added to every text size outside the navigation bar (front page social links: taken off) */
+  --ws-size-step: 2pt;
+  /* The white-text edge's width (Text Outline settings) */
+  --ws-outline-heading: 0.6px;
+  --ws-outline-body: 0.6px;
+  --ws-edge-width: var(--ws-outline-body);
   --ws-fade-mask: linear-gradient(90deg, transparent, #000 var(--ws-feather), #000 calc(100% - var(--ws-feather)), transparent), linear-gradient(180deg, transparent, #000 var(--ws-feather), #000 calc(100% - var(--ws-feather)), transparent);
 
   /* Parts that follow a role */
@@ -128,13 +134,13 @@ body {
 blockquote {
   }
   blockquote p {
-    font-size: 1.1rem;
+    font-size: calc(1.1rem + var(--ws-size-step));
     color: var(--ws-blockquote-text); }
   blockquote cite {
     display: block;
     text-align: right;
     color: var(--ws-blockquote-cite-text);
-    font-size: 1.2rem; }
+    font-size: calc(1.2rem + var(--ws-size-step)); }
 
 blockquote {
   position: relative; }
@@ -147,7 +153,7 @@ blockquote > blockquote > blockquote {
   blockquote > blockquote > blockquote p {
     padding: 15px;
     display: block;
-    font-size: 1rem;
+    font-size: calc(1rem + var(--ws-size-step));
     margin-top: 0rem;
     margin-bottom: 0rem;
     color: var(--ws-kb-notice-text); }
@@ -206,11 +212,11 @@ pre {
   border: 1px solid var(--ws-code-block-border);
   border-radius: 2px;
   line-height: 1.15;
-  font-size: 1rem; }
+  font-size: calc(1rem + var(--ws-size-step)); }
   pre code {
     color: var(--ws-code-block-text);
     background: inherit;
-    font-size: 1rem; }
+    font-size: calc(1rem + var(--ws-size-step)); }
 
 textarea, input[type="email"], input[type="number"], input[type="password"], input[type="search"], input[type="tel"], input[type="text"], input[type="url"], input[type="color"], input[type="date"], input[type="datetime"], input[type="datetime-local"], input[type="month"], input[type="time"], input[type="week"], select[multiple=multiple] {
   background-color: var(--ws-input-bg);
@@ -723,7 +729,7 @@ form input {
   max-width: 100%;
   margin-top: 8px;
   overflow-wrap: anywhere;
-  font-size: clamp(1.1rem, 4.5vw, 1.75rem);
+  font-size: calc(clamp(1.1rem, 4.5vw, 1.75rem) - var(--ws-size-step));
   text-align: center;
 }
 
@@ -735,7 +741,7 @@ form input {
 }
 
 .ws-socials__content {
-  font-size: clamp(1.25rem, 5vw, 2rem);
+  font-size: calc(clamp(1.25rem, 5vw, 2rem) + var(--ws-size-step));
 }
 
 .ws-socials__content > * {
@@ -743,17 +749,17 @@ form input {
 }
 
 .ws-socials__content h1 {
-  font-size: clamp(2.5rem, 11vw, 5.25rem);
+  font-size: calc(clamp(2.5rem, 11vw, 5.25rem) + var(--ws-size-step));
   line-height: 1.15;
 }
 
 .ws-socials__content h2 {
-  font-size: clamp(2rem, 8vw, 4rem);
+  font-size: calc(clamp(2rem, 8vw, 4rem) + var(--ws-size-step));
   line-height: 1.2;
 }
 
 .ws-socials__content h3 {
-  font-size: clamp(1.6rem, 6vw, 3rem);
+  font-size: calc(clamp(1.6rem, 6vw, 3rem) + var(--ws-size-step));
   line-height: 1.25;
 }
 
@@ -898,13 +904,13 @@ form input {
 }
 
 .ws-chapter h1 {
-  font-size: 4rem;
+  font-size: calc(4rem + var(--ws-size-step));
   border-bottom: 4px solid;
   border-image: var(--ws-kb-chapter-rule) 1;
 }
 
 .ws-chapter p {
-  font-size: 1.2rem;
+  font-size: calc(1.2rem + var(--ws-size-step));
 }
 
 /* Eclipse palette applied to UIkit components */
@@ -1139,3 +1145,21 @@ a:hover, .uk-link:hover {
 
 /* In-page navigation: the next page is on its way. */
 html.ws-navigating, html.ws-navigating a { cursor: progress; }
+
+/* Text sizes: UIkit's rem sizes plus --ws-size-step. Text sized in em or inherited follows body.
+   The navigation bar, logo and mobile menu keep UIkit's sizes. */
+body { font-size: calc(1rem + var(--ws-size-step)); }
+h1, .uk-h1, .uk-article-title { font-size: calc(2.23125rem + var(--ws-size-step)); }
+h2, .uk-h2 { font-size: calc(1.7rem + var(--ws-size-step)); }
+@media (min-width: 960px) {
+  h1, .uk-h1, .uk-article-title { font-size: calc(2.625rem + var(--ws-size-step)); }
+  h2, .uk-h2 { font-size: calc(2rem + var(--ws-size-step)); }
+}
+h3, .uk-h3, .uk-text-lead, .uk-text-large, .uk-card-title, .uk-legend { font-size: calc(1.5rem + var(--ws-size-step)); }
+h4, .uk-h4, blockquote { font-size: calc(1.25rem + var(--ws-size-step)); }
+h5, .uk-h5, .uk-text-default { font-size: calc(1rem + var(--ws-size-step)); }
+.uk-modal-title { font-size: calc(2rem + var(--ws-size-step)); }
+h6, .uk-h6, :not(pre) > code, :not(pre) > kbd, :not(pre) > samp, blockquote footer, .uk-button, .uk-text-small, .uk-text-meta,
+.uk-article-meta, .uk-label, .uk-form-label, .uk-table th, .uk-table caption, .uk-description-list > dt,
+.uk-subnav > * > :first-child, .uk-breadcrumb > * > *, .ws-docs .uk-nav-default, .ws-docs .uk-nav-default .uk-nav-sub,
+.uk-form-small:is(.uk-input, .uk-select, .uk-textarea) { font-size: calc(0.875rem + var(--ws-size-step)); }

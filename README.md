@@ -52,6 +52,9 @@ palette:                          # see Colours below; unset colours use the shi
     - { color: '#0A0A1A', position: 0 }
     - { color: '#FF3D5A', position: 50 }
     - { color: '#3A1A5A', position: 100 }
+text_outline:                     # width in px of the edge on white text; see Colours below
+  heading: 0.6
+  body: 0.6
 fonts:                            # font files from the Media library; see Fonts below
   body: ['media://fonts/Inter-Regular.woff2', 'media://fonts/Inter-Bold.woff2']
   h1: ['media://fonts/Display-Black.woff2']
@@ -90,7 +93,7 @@ Add one file per weight and style. The weight and style come from the file name:
 
 A setting left empty uses **Default**. With Default empty too, it uses the only setting that has a font, and with more than one set it keeps the theme's own font.
 
-Each setting also has a **Size** in points (pt). Sizes don't fall back: an empty size keeps the theme's size for that kind of text. **Default Size** sets the root size, which every size given in `rem` scales from. **Heading 1 Size** also covers page titles and chapter titles. **Product Cards Size** is the card's base size; the card title, subtitle and price scale from it.
+Each setting also has a **Size** in points (pt). Sizes don't fall back: an empty size keeps the theme's size for that kind of text. **Default Size** sets the root size, which every size given in `rem` scales from. **Heading 1 Size** also covers page titles and chapter titles. **Product Cards Size** is the card's base size; the card title, subtitle and price scale from it. All text outside the navigation bar is 2pt larger than its size, set or not (`--ws-size-step` in `css/base.style.css`); Navigation Bar Size and Logo Size are used as given, and on the Front page the social link labels are 2pt smaller instead.
 
 ## Colours
 
@@ -120,7 +123,7 @@ All the colours are in one **Colours** section of the theme settings, using Admi
 * **Banner gradient** (a dropdown): **Banner Top** (`#0E0B23`) and **Banner Bottom** (`#2C1966`) run down the navigation bar; Banner Bottom also fills the mobile menu and the footer. Under the bar is a 3px divider with its own list of colour stops, each a colour and a position from the left edge (0 to 100%). The stops are sorted by position (equal positions keep their order). With fewer than two valid stops the default six are used: `#0A0A1A` 0%, `#2E1A6A` 20%, `#FF3D5A` 40%, `#FFB347` 60%, `#FFF3C2` 80%, `#3A1A5A` 100%. The divider also underlines Knowledge Base chapter titles. Changing the banner background doesn't change the divider.
 * **Background Images:** **Global Background** is shown behind every page and in the product view, except Docs and Chapter pages. Each page's **Background** setting (Options tab, on every Wingspread page template) picks what that page shows: **Global** (the Global Background; Docs and Chapter pages have none), **Image** (the page's **Background Override**, docs included; Global while it is empty) or **None** (Page Background, with no image). A page saved with an override before this setting existed keeps showing its override. A product's override also shows in its product view, and a product set to None shows no image there. The image covers the window and stays still while the page scrolls. Where text sits over an image, it fades into Page Background behind the text, feathered on every side: **Background Fade Strength** (0 to 100%, default 85) is how much Page Background shows there. On the Products page only the title, intro and filters get the fade, so the cards sit on the image; the Front page has none. With no image, everything sits directly on Page Background.
 * **Advanced: Knowledge Base notices** (a dropdown): the text, label, stripe and background colours of the Info, Warning, Note and Tip notices. Everything else on Docs and Chapter pages follows the colours above.
-* **White text edge:** white and near-white text (cream included) outside the navigation bar gets a very fine black edge (0.6px at 45%, drawn under the letters) so it reads over any background. It follows whichever roles are white or near-white, including a custom white colour.
+* **White text edge:** white and near-white text (cream included) outside the navigation bar gets a very fine black edge (black at 45%, drawn under the letters) so it reads over any background. Its width is set in Text: **Heading Outline** for headings, product titles and prices, and **Body Outline** for all other text (both 0.6px by default; 0 turns it off). It follows whichever roles are white or near-white, including a custom white colour.
 * **After Dark switch:** its colours are in the After Dark plugin's **Toggle Colours** settings (v0.2.4 and later). Constellation Background keeps its own colours.
 * **Corners:** cards, buttons, controls and panels have a very small radius (3px), so they read as square.
 

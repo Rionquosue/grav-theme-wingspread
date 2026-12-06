@@ -1,3 +1,12 @@
+# v0.2.20
+## 12/06/2026
+
+1. [](#new)
+    * **Heading Outline** and **Body Outline** (Colours, Text): the width of the fine black edge on white and near-white headings, and on all other such text
+2. [](#improved)
+    * All text outside the navigation bar is 2pt larger, including sizes set in Fonts; the navigation bar and logo keep their sizes
+    * Front page social link labels are 2pt smaller
+
 # v0.2.19
 ## 12/06/2026
 

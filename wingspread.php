@@ -96,7 +96,10 @@ class Wingspread extends Theme
     ];
 
     /** The edge itself: drawn under the letters, so they keep their shape. */
-    private const string EDGE = '-webkit-text-stroke: 0.6px rgb(0 0 0 / 45%); paint-order: stroke fill;';
+    private const string EDGE = '-webkit-text-stroke: var(--ws-edge-width) rgb(0 0 0 / 45%); paint-order: stroke fill;';
+
+    /** The Text Outline settings (px) and their defaults: the edge's width on headings and on all other text. */
+    private const array OUTLINE = ['heading' => 0.6, 'body' => 0.6];
 
     /** The resolved palette, worked out once a request. */
     private static ?array $palette = null;
@@ -497,8 +500,18 @@ class Wingspread extends Theme
             $declarations[] = '--ws-divider: linear-gradient(90deg, ' . implode(', ', array_map(fn ($s) => "{$s['color']} {$s['position']}%", $stops)) . ');';
         }
 
+        // The edge's width: Body Outline, and Heading Outline on headings (and what they contain).
+        $outline = (array) $this->grav['config']->get('themes.wingspread.text_outline', []);
+        foreach (self::OUTLINE as $key => $default) {
+            $width = $outline[$key] ?? null;
+            $width = is_numeric($width) && $width >= 0 && $width <= 5 ? 0 + $width : $default;
+            if ($width != $default) {
+                $declarations[] = "--ws-outline-{$key}: {$width}px;";
+            }
+        }
+
         // The fine edge on white and near-white text, role by role; other text has none.
-        $rules = [];
+        $rules = [self::EDGE_TARGETS['header_text'] . ' { --ws-edge-width: var(--ws-outline-heading); }'];
         foreach (self::EDGE_TARGETS as $role => $selector) {
             $rules[] = "{$selector} { " . (self::nearWhite($palette[$role]) ? self::EDGE : '-webkit-text-stroke: 0;') . ' }';
         }
@@ -539,7 +552,13 @@ class Wingspread extends Theme
         foreach (self::FONT_TARGETS as $name => $selector) {
             $size = $sizes[$name] ?? null;
             if (is_numeric($size) && $size > 0 && $size <= 500) {
-                $sizeRules[] = (self::SIZE_TARGETS[$name] ?? $selector) . ' { font-size: ' . (0 + $size) . 'pt; }';
+                // Text outside the navigation bar gets --ws-size-step on top (cards add it per part, and
+                // Default sizes the rem that body and the other sizes build on).
+                $value = (0 + $size) . 'pt';
+                if (!\in_array($name, ['default', 'navbar', 'logo', 'cards'], true)) {
+                    $value = "calc({$value} + var(--ws-size-step))";
+                }
+                $sizeRules[] = (self::SIZE_TARGETS[$name] ?? $selector) . " { font-size: {$value}; }";
             }
             if ($set === []) {
                 continue;

@@ -1,7 +1,7 @@
 name: Wingspread
 slug: wingspread
 type: theme
-version: 0.2.19
+version: 0.2.20
 description: "Wingspread is a portfolio, gallery, product and documentation theme for **Grav** CMS built with UIkit and PhotoSwipe"
 icon: list-alt
 author:
@@ -195,6 +195,28 @@ form:
               label: 'Active Navigation Text'
               default: '#EAB308'
               help: 'Active and hovered navigation and footer links.'
+            text_outline.heading:
+              type: number
+              label: 'Heading Outline'
+              append: px
+              default: 0.6
+              validate:
+                type: number
+                min: 0
+                max: 5
+                step: 0.1
+              help: 'The width of the fine black edge on white and near-white headings, product titles and prices (outside the navigation bar). 0 turns it off.'
+            text_outline.body:
+              type: number
+              label: 'Body Outline'
+              append: px
+              default: 0.6
+              validate:
+                type: number
+                min: 0
+                max: 5
+                step: 0.1
+              help: 'The width of the same edge on all other white and near-white text: body copy, descriptions, links and control labels. 0 turns it off.'
         colors_banner_section:
           type: section
           title: 'Banner gradient'
