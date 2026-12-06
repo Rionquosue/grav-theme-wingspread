@@ -52,6 +52,8 @@
             <li class="{{ p.active or p.activeChild ? 'uk-active' }}"><a href="{{ p.url }}">{{ p.menu }}</a></li>
           {% endfor %}
         </ul>
+        {# On narrow screens js/header.js moves the After Dark switch here from the navigation bar. #}
+        {% if config.plugins.afterdark.enabled %}<div class="ws-mobile-nav__afterdark"></div>{% endif %}
       </div>
     </header>
 
@@ -68,6 +70,7 @@
   {% block javascripts %}
       {% do assets.addJs('theme://js/libs/uikit.min.js', {priority: 117}) %}
       {% do assets.addJs('theme://js/libs/uikit-icons.min.js', {priority: 116}) %}
+      {% if config.plugins.afterdark.enabled %}{% do assets.addJs('theme://js/header.js', {priority: 114, loading: 'defer'}) %}{% endif %}
       {% if theme_config.in_page_navigation ?? true %}{% do assets.addJs('theme://js/navigate.js', {priority: 115, loading: 'defer'}) %}{% endif %}
   {% endblock %}
   {{ assets.js()|raw }}

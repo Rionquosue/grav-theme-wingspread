@@ -109,7 +109,7 @@ Each field shows the colour in use. A field you have not changed is not saved, s
 * **Navigation bar:** visible top-level pages, in folder order. Below 960px it collapses into a burger button that drops the links down under the bar.
 * **Favicon:** the favicon set in Admin2 (Settings, Site Defaults, Branding, Favicon) is the browser tab icon and sits beside the site title in the navigation bar. With none set, neither is shown.
 * **Logo:** the top left renders `templates/partials/logo.html.twig`, which shows the favicon and the site title. The **Logo Override** setting (an image from the Media library or a URL) replaces the favicon beside the site title. **Logo Size** sets the logo's height in pt, for the override image or, without one, the favicon; the browser tab keeps the favicon. **Underline Logo Text** underlines the site title; disabled, it has no underline, including on hover and with Firefox's "Always underline links" setting. Override the partial with your own `partials/logo.html.twig` in an inheriting theme.
-* **After Dark toggle:** when the After Dark plugin is enabled, its switch sits right of the last navigation link. Pages with `afterdark: true` in their frontmatter are hidden until a visitor switches it on. The navigation menus and the page content are After Dark regions, so switching updates them without a page reload.
+* **After Dark toggle:** when the After Dark plugin is enabled, its switch sits right of the last navigation link; on narrow screens it moves into the menu under the burger button, in its own row under the links. Pages with `afterdark: true` in their frontmatter are hidden until a visitor switches it on. The navigation menus and the page content are After Dark regions, so switching updates them without a page reload.
 * **Footer:** Contact Me, Terms & Conditions, Licence, configured above.
 
 # Page presets
@@ -125,7 +125,7 @@ The page content, then a set of icons, each a link to its destination, like a li
 * **Destination**: the URL the icon links to.
 * **Text** (optional): shown under the icon.
 
-The icons sit in a centred row and wrap onto the next row when the row is full, and the content and rows are centred vertically on the page. Links open in a new tab. The page's text and each icon's Text are bold, about twice the size of other pages' text (scaled down on narrow screens so a heading still fits), and outlined in **Front Page Outline** (white by default, in Colours: Fonts), so they read over any background. A Front page gets no frame.
+Every icon sits in a square box of the same size (three to a row on phones) and is scaled to fit inside it, whatever its own shape. The boxes sit in a centred row and wrap onto the next row when the row is full, and the content and rows are centred vertically on the page. Links open in a new tab. The page's text and each icon's Text are bold, about twice the size of other pages' text (scaled down on narrow screens so a heading still fits), and outlined in **Front Page Outline** (white by default, in Colours: Fonts), so they read over any background. A Front page gets no frame.
 
 ``` yaml
 links:

@@ -2,6 +2,7 @@
 
 {# The page content, then icon links centred in the space between the header and footer.
    Each link's Icon is a picked image; a plain UIkit icon name (e.g. instagram) still shows that icon.
+   Every icon sits in a box of the same size and is scaled to fit inside it, whatever its own shape.
    Title is only the link's accessible name; Text, when set, shows under the icon. #}
 {% block content %}
   <section class="ws-socials uk-section">
@@ -18,10 +19,14 @@
             {% set host = (link.url|split('/'))[2] ?? link.url %}
             <li>
               <a class="ws-socials__link" href="{{ link.url }}" target="_blank" rel="noopener" aria-label="{{ link.title ?: (image ? image.alt) ?: link.text ?: host }}">
-                {%- if image %}
-                  <img class="ws-socials__icon" src="{{ image.url }}" alt="">
-                {%- elseif uk_icon %}
-                  <span class="ws-socials__icon ws-socials__icon--uikit" uk-icon="icon: {{ uk_icon }}; ratio: 4"></span>
+                {%- if image or uk_icon %}
+                  <span class="ws-socials__box">
+                    {%- if image %}
+                      <img class="ws-socials__icon" src="{{ image.url }}" alt="">
+                    {%- else %}
+                      <span class="ws-socials__icon ws-socials__icon--uikit" uk-icon="icon: {{ uk_icon }}; ratio: 4"></span>
+                    {%- endif %}
+                  </span>
                 {%- endif %}
                 {%- if link.text %}
                   <span class="ws-socials__text">{{ link.text }}</span>

@@ -341,12 +341,12 @@ form input {
   color: var(--ws-primary-text);
 }
 
-/* After Dark toggle (grav-plugin-afterdark) in the navigation bar */
+/* After Dark toggle (grav-plugin-afterdark) in the navigation bar, or on narrow screens in the menu */
 .ws-afterdark {
   padding: 0 0 0 15px;
 }
 
-.ws-afterdark .afterdark-toggle {
+:is(.ws-afterdark, .ws-mobile-nav__afterdark) .afterdark-toggle {
   gap: 10px;
   color: var(--ws-secondary-text);
   font-size: 0.875rem;
@@ -354,14 +354,14 @@ form input {
   transition: opacity var(--ws-duration) var(--ws-ease);
 }
 
-.ws-afterdark .afterdark-toggle__legend {
+:is(.ws-afterdark, .ws-mobile-nav__afterdark) .afterdark-toggle__legend {
   font-weight: normal;
   white-space: nowrap;
 }
 
 /* The switch itself is the control here; the option texts stay for screen readers. */
-.ws-afterdark .afterdark-toggle__option,
-.ws-afterdark .afterdark-toggle__sr-only {
+:is(.ws-afterdark, .ws-mobile-nav__afterdark) .afterdark-toggle__option,
+:is(.ws-afterdark, .ws-mobile-nav__afterdark) .afterdark-toggle__sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -371,32 +371,53 @@ form input {
   white-space: nowrap;
 }
 
-.ws-afterdark .afterdark-toggle__track {
+:is(.ws-afterdark, .ws-mobile-nav__afterdark) .afterdark-toggle__track {
   background-color: var(--ws-toggle-track);
   transition: background-color 0.3s var(--ws-ease), box-shadow 0.3s var(--ws-ease);
 }
 
-.ws-afterdark .afterdark-toggle__knob {
+:is(.ws-afterdark, .ws-mobile-nav__afterdark) .afterdark-toggle__knob {
   background-color: var(--ws-subtle-highlight);
   transition: transform 0.3s var(--ws-ease);
 }
 
-.ws-afterdark #afterdark-show:checked ~ .afterdark-toggle__track {
+:is(.ws-afterdark, .ws-mobile-nav__afterdark) #afterdark-show:checked ~ .afterdark-toggle__track {
   background-color: var(--ws-accent);
   box-shadow: 0 0 12px var(--ws-toggle-glow);
 }
 
-.ws-afterdark .afterdark-toggle:has(#afterdark-show:checked) {
+:is(.ws-afterdark, .ws-mobile-nav__afterdark) .afterdark-toggle:has(#afterdark-show:checked) {
   color: var(--ws-primary-text);
 }
 
-.ws-afterdark .afterdark-toggle__input:focus-visible ~ .afterdark-toggle__track {
+:is(.ws-afterdark, .ws-mobile-nav__afterdark) .afterdark-toggle__input:focus-visible ~ .afterdark-toggle__track {
   outline-color: var(--ws-highlight);
+}
+
+/* On narrow screens the switch sits in the menu (js/header.js moves it), in its own row under the
+   links; the bar keeps only its dialogs. Until the script has run, the bar doesn't show it. */
+.ws-mobile-nav__afterdark {
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in srgb, var(--ws-secondary-text) 30%, transparent);
+}
+
+.ws-mobile-nav__afterdark:empty {
+  display: none;
+}
+
+.ws-mobile-nav__afterdark .afterdark-toggle {
+  display: flex;
+  justify-content: space-between;
 }
 
 @media (max-width: 959px) {
   .ws-afterdark {
-    padding: 0 5px;
+    padding: 0;
+  }
+
+  .ws-afterdark > .afterdark-toggle {
+    display: none;
   }
 }
 
@@ -618,16 +639,32 @@ form input {
   padding: 40px 20px;
 }
 
+/* Every link is a box of the same size; its icon is scaled to fit inside, whatever its own shape.
+   Three to a row on phones, as many as fit on wider screens, with a short last row centred. */
 .ws-socials__list {
+  --ws-social-gap: clamp(20px, 4vw, 56px);
+  --ws-social-box: 140px;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: center;
-  gap: clamp(24px, 4vw, 64px);
+  gap: var(--ws-social-gap);
   max-width: 1200px;
-  margin: 0;
+  margin: 0 auto;
   padding: 0;
   list-style: none;
+}
+
+.ws-socials__list > li {
+  flex: 0 0 var(--ws-social-box);
+  width: var(--ws-social-box);
+  min-width: 0;
+}
+
+@media (max-width: 639px) {
+  .ws-socials__list {
+    --ws-social-box: calc((100% - 2 * var(--ws-social-gap)) / 3);
+  }
 }
 
 .ws-socials > .uk-container {
@@ -638,6 +675,7 @@ form input {
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 100%;
   color: var(--ws-link-text);
   text-decoration: none;
   transition: color var(--ws-duration) var(--ws-ease), transform var(--ws-duration) var(--ws-ease);
@@ -660,7 +698,9 @@ form input {
 
 /* Optional text under the icon. */
 .ws-socials__text {
+  max-width: 100%;
   margin-top: 8px;
+  overflow-wrap: anywhere;
   font-size: clamp(1.1rem, 4.5vw, 1.75rem);
   text-align: center;
 }
@@ -698,11 +738,22 @@ form input {
   line-height: 1.25;
 }
 
-.ws-socials__icon {
+/* The box is square at the link's width; the icon fills it, scaled to fit (positioned, so an icon's
+   own size never stretches the box). */
+.ws-socials__box {
+  position: relative;
   display: block;
-  width: auto;
-  height: clamp(64px, 12vw, 160px);
-  max-width: 240px;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.ws-socials__icon {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
   object-fit: contain;
 }
 
@@ -718,7 +769,7 @@ form input {
 
 .ws-socials__icon--uikit svg {
   display: block;
-  width: auto;
+  width: 100%;
   height: 100%;
 }
 

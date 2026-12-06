@@ -1,6 +1,8 @@
 # Unreleased
 
 1. [](#improved)
+    * Front page icons each sit in a square box of the same size and are scaled to fit inside it, whatever their own shape; three to a row on phones
+    * On narrow screens the After Dark switch is in the burger menu, in its own row under the links, instead of squeezed into the navigation bar
     * Front page text is bold, about twice the size (scaled down on narrow screens) and outlined in the new **Front Page Outline** colour (white by default, Colours: Fonts), instead of sitting on backing boxes
 
 # v0.2.16
