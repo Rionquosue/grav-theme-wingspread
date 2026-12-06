@@ -1,3 +1,11 @@
+# v0.2.24
+## 12/06/2026
+
+1. [](#improved)
+    * A product card's image stays at full size on hover: the image area's shortening crops it instead of squashing it, and it still zooms in 10%
+    * A card's store icons are twice the size, and on hover they and the price zoom in slightly, the icons growing up and to the left from the card's corner
+    * With Store Sync 0.2.0, prices show in the visitor's currency, with a line under the cards naming it and the date of the exchange rates, and "IP Geolocation by DB-IP" at the bottom left of the page as DB-IP's licence asks
+
 # v0.2.23
 ## 12/06/2026
 

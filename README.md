@@ -266,6 +266,8 @@ With the [Store Sync](https://github.com/Rionquosue/grav-plugin-storesync) plugi
 
 A product with no such ID uses its own `price` header. Without the plugin, every product uses its `price` header and the page date, and popularity has no sales to sort by.
 
+With Store Sync 0.2.0's price conversion on, prices show in the visitor's currency, with a line under the cards naming it and the date of the exchange rates, and the price filter and sorting use the same currency. The footer then shows "IP Geolocation by DB-IP" at the bottom left, as DB-IP's licence asks.
+
 ### After Dark categories
 
 Categories named in the products page's `afterdark_categories` header are After Dark only. While After Dark is off, their toggles are not shown and every card in them is left out.

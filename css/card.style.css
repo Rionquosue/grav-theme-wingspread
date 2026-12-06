@@ -31,14 +31,19 @@
 
 
 .card__thumb {
+  position: relative;
   height: 235px;
   overflow: hidden;
   background-color: var(--ws-dark-surface);
   transition: height 0.35s var(--ws-ease);
 }
 .card__thumb img {
+  /* Pinned at full size: the thumb's shrink on hover crops it instead of squashing it. */
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
-  height: 100%;
+  height: 235px;
   object-fit: cover;
   display: block;
   opacity: 1;
@@ -161,11 +166,21 @@
   color: var(--ws-header-text);
   font-size: calc(1.125em + var(--ws-size-step));
   font-weight: 600;
+  transform-origin: left bottom;
+  transition: transform 0.5s var(--ws-ease);
 }
 .card__stores {
   display: flex;
   gap: 6px;
   margin-left: auto;
+  /* Anchored at the bottom-right corner, so the icons grow up and to the left. */
+  transform-origin: right bottom;
+  transition: transform 0.5s var(--ws-ease);
+}
+/* Hovered: the price and store icons zoom in slightly. */
+.card:hover .card__price,
+.card:hover .card__stores {
+  transform: scale(1.1);
 }
 .card__store {
   position: relative;
@@ -188,7 +203,7 @@
 .card__store-icon {
   display: block;
   width: auto;
-  height: 1.125em;
+  height: 2.25em;
 }
 
 /* Store layout: the title and sort menu on top, filters on the left, cards on the right. */

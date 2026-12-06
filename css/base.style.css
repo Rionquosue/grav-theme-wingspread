@@ -467,6 +467,19 @@ form input {
   border-left-color: var(--ws-footer-divider);
 }
 
+/* Data credits (DB-IP on the products page): small, at the bottom left. */
+.ws-footer__credit {
+  margin: 12px 0 0;
+  text-align: left;
+  font-size: calc(0.75rem + var(--ws-size-step));
+}
+.ws-footer__credit a {
+  color: var(--ws-nav-text);
+}
+.ws-footer__credit a:hover {
+  color: var(--ws-nav-active-text);
+}
+
 /* Gallery */
 /* Sub-category rows sit just under the row above them. */
 .ws-gallery-subnav {

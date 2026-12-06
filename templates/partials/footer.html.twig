@@ -7,5 +7,9 @@
       <li><a href="{{ base_url }}{{ theme.terms_route }}">{{ 'THEME_WINGSPREAD.TERMS'|t }}</a></li>
       <li><a href="{{ base_url }}{{ theme.licence_route }}">{{ 'THEME_WINGSPREAD.LICENCE'|t }}</a></li>
     </ul>
+    {# DB-IP's licence (CC BY 4.0) asks for this link wherever its locations are used: on the products page, Store Sync's prices. #}
+    {% if page.template() == 'products' and storesync is defined and storesync.visitorCurrency() %}
+      <p class="ws-footer__credit"><a href="https://db-ip.com" target="_blank" rel="noopener">IP Geolocation by DB-IP</a></p>
+    {% endif %}
   </div>
 </footer>

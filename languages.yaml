@@ -13,6 +13,7 @@ en:
     PRODUCTS_MIN: Min
     PRODUCTS_MAX: Max
     PRODUCTS_FREE: Free only
+    PRODUCTS_CURRENCY: 'Prices in %s, converted where needed at the European Central Bank''s rates of %s.'
     PRODUCTS_SORT: Sort by
     PRODUCTS_SORT_PRICE_DESC: 'Price: high to low'
     PRODUCTS_SORT_PRICE_ASC: 'Price: low to high'
@@ -51,6 +52,7 @@ fr:
     PRODUCTS_MIN: Min
     PRODUCTS_MAX: Max
     PRODUCTS_FREE: Gratuit uniquement
+    PRODUCTS_CURRENCY: 'Prix en %s, convertis si besoin aux taux de la Banque centrale européenne du %s.'
     PRODUCTS_SORT: Trier par
     PRODUCTS_SORT_PRICE_DESC: 'Prix : décroissant'
     PRODUCTS_SORT_PRICE_ASC: 'Prix : croissant'

@@ -113,7 +113,7 @@
                         <span class="card__stores">
                           {% for store in product_stores %}
                             {% set icon = store_icon(store.store) %}
-                            <a class="card__store" href="{{ store.url }}" target="_blank" rel="noopener" title="{{ store.store }}" aria-label="{{ store.store }}"{% if not icon %} uk-icon="icon: link; ratio: 0.9"{% endif %}>
+                            <a class="card__store" href="{{ store.url }}" target="_blank" rel="noopener" title="{{ store.store }}" aria-label="{{ store.store }}"{% if not icon %} uk-icon="icon: link; ratio: 1.8"{% endif %}>
                               {%- if icon %}<img class="card__store-icon" src="{{ icon.url }}" alt="">{% endif -%}
                             </a>
                           {% endfor %}
@@ -125,6 +125,11 @@
               </div>
             {% endfor %}
           </div>
+          {# Store Sync shows prices in the visitor's currency. The footer carries DB-IP's credit. #}
+          {% set shown_currency = storesync is defined ? storesync.visitorCurrency() : null %}
+          {% if shown_currency %}
+            <p class="ws-products__currency uk-text-small uk-margin-top">{{ 'THEME_WINGSPREAD.PRODUCTS_CURRENCY'|t(shown_currency, storesync.ratesDate()) }}</p>
+          {% endif %}
         </div>
       </div>
     </div>
