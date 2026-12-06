@@ -48,7 +48,7 @@
   display: block;
   opacity: 1;
   transform: scale(1);
-  transition: opacity 0.35s var(--ws-ease), transform 0.5s var(--ws-ease);
+  transition: opacity 0.35s var(--ws-ease), transform 0.75s var(--ws-ease);
 }
 /* Hovered: the image zooms in 10%. */
 .card:hover .card__thumb img {
@@ -167,7 +167,7 @@
   font-size: calc(1.125em + var(--ws-size-step));
   font-weight: 600;
   transform-origin: left bottom;
-  transition: transform 0.5s var(--ws-ease);
+  transition: transform 0.75s var(--ws-ease);
 }
 .card__stores {
   display: flex;
@@ -175,7 +175,7 @@
   margin-left: auto;
   /* Anchored at the bottom-right corner, so the icons grow up and to the left. */
   transform-origin: right bottom;
-  transition: transform 0.5s var(--ws-ease);
+  transition: transform 0.75s var(--ws-ease);
 }
 /* Hovered: the price and store icons zoom in slightly. */
 .card:hover .card__price,
