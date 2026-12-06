@@ -1,3 +1,9 @@
+# v0.2.19
+## 12/06/2026
+
+1. [](#bugfix)
+    * Colours saved by earlier versions are ignored, so the shipped palette shows as intended. Before, old light-theme colours carried over into the new roles: on an updated site the Products page's fields and filter buttons could come out as blank pale boxes, with fill, border and text all the same colour. The Colours panel now saves under `palette` (the divider under `palette.divider`), so colours must be picked again
+
 # v0.2.18
 ## 12/06/2026
 

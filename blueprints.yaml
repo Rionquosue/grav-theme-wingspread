@@ -1,7 +1,7 @@
 name: Wingspread
 slug: wingspread
 type: theme
-version: 0.2.18
+version: 0.2.19
 description: "Wingspread is a portfolio, gallery, product and documentation theme for **Grav** CMS built with UIkit and PhotoSwipe"
 icon: list-alt
 author:
@@ -92,153 +92,139 @@ form:
           type: section
           title: 'Surfaces'
           fields:
-            colors.background:
+            palette.background:
               type: colorpicker
               label: 'Page Background'
               default: '#121220'
-              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'background']
               help: 'The page, and the colour beneath background images and fades.'
-            colors.card_surface:
+            palette.card_surface:
               type: colorpicker
               label: 'Card Surface'
               default: '#202443'
-              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'card_surface']
               help: 'Product card bodies and code blocks.'
-            colors.dark_surface:
+            palette.dark_surface:
               type: colorpicker
               label: 'Dark Surface'
               default: '#121E29'
-              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'dark_surface']
               help: 'Media backdrops, the lightbox, and dark text on bright Accent or Highlight fills (primary buttons, selected text, the pressed filters checkmark).'
         colors_controls_section:
           type: section
           title: 'Controls'
           fields:
-            colors.control_fill:
+            palette.control_fill:
               type: colorpicker
               label: 'Control Fill'
               default: '#352B28'
-              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'control_fill']
               help: 'Search, price fields, the sort menu, unselected categories and Free only, gallery category buttons and inline code.'
-            colors.control_border:
+            palette.control_border:
               type: colorpicker
               label: 'Control Border'
               default: '#D9BF97'
-              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'control_border']
               help: 'Resting input and filter outlines, scrollbars and subdued trim such as the footer divider.'
-            colors.control_text:
+            palette.control_text:
               type: colorpicker
               label: 'Control Text'
               default: '#D9BF97'
-              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'control_text']
               help: 'Resting labels, placeholders and arrows on controls, and lightbox icons.'
-            colors.active_button:
+            palette.active_button:
               type: colorpicker
               label: 'Active Button Colour'
               default: '#AD8753'
-              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'active_button']
               help: 'The fill of pressed and selected filters.'
-            colors.active_button_text:
+            palette.active_button_text:
               type: colorpicker
               label: 'Active Button Text'
               default: '#FFFFFF'
-              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'active_button_text']
               help: 'The label on pressed filters. White on the default antique gold measures about 3.3:1; #8B673D as the Active Button Colour gives about 5.1:1 (WCAG AA for normal text).'
         colors_accents_section:
           type: section
           title: 'Accents'
           fields:
-            colors.accent:
+            palette.accent:
               type: colorpicker
               label: 'Accent'
               default: '#EAB308'
-              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'accent']
               help: 'Primary actions and focus indicators.'
-            colors.highlight:
+            palette.highlight:
               type: colorpicker
               label: 'Highlight'
               default: '#FEE78A'
-              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'highlight']
               help: 'Primary button hover and text selection.'
-            colors.selected_content:
+            palette.selected_content:
               type: colorpicker
               label: 'Selected Content'
               default: '#FF3D5A'
-              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'selected_content']
               help: 'The marker for the current page, category or subcategory: the navigation underline, gallery categories, the active product thumbnail and the Knowledge Base contents.'
-            colors.detail_accent:
+            palette.detail_accent:
               type: colorpicker
               label: 'Detail Accent'
               default: '#BA4438'
-              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'detail_accent']
               help: 'The small rules beside the Products filter headings.'
         colors_text_section:
           type: section
           title: 'Text'
           text: 'White and near-white text outside the navigation bar gets a fine black edge so it reads over any background.'
           fields:
-            colors.body_text:
+            palette.body_text:
               type: colorpicker
               label: 'Body Text'
               default: '#E3E3DB'
-              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'body_text']
               help: 'Body copy, card descriptions and lightbox captions.'
-            colors.header_text:
+            palette.header_text:
               type: colorpicker
               label: 'Headings'
               default: '#E3E3DB'
-              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'header_text']
               help: 'Headings 1 to 6, product titles and prices, and filter headings.'
-            colors.link_text:
+            palette.link_text:
               type: colorpicker
               label: 'Links'
               default: '#C5ADD2'
-              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'link_text']
               help: 'Content links, front page link labels and icons.'
-            colors.highlight_text:
+            palette.highlight_text:
               type: colorpicker
               label: 'Link Hover & Emphasis'
               default: '#E3E3DB'
-              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'highlight_text']
               help: 'Link hover, inline code and emphasized text.'
-            colors.nav_text:
+            palette.nav_text:
               type: colorpicker
               label: 'Navigation Text'
               default: '#FEE78A'
-              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'nav_text']
               help: 'The site title, navigation and footer links, and the mobile menu button.'
-            colors.nav_active_text:
+            palette.nav_active_text:
               type: colorpicker
               label: 'Active Navigation Text'
               default: '#EAB308'
-              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'nav_active_text']
               help: 'Active and hovered navigation and footer links.'
         colors_banner_section:
           type: section
           title: 'Banner gradient'
-          text: 'The navigation bars background runs from Banner Top to Banner Bottom. The divider under it has its own colours, so changing the background doesnt recolour it.'
+          text: 'The navigation bar''s background runs from Banner Top to Banner Bottom. The divider under it has its own colours, so changing the background doesn''t recolour it.'
           collapsible: true
           collapsed: true
           fields:
-            colors.banner_top:
+            palette.banner_top:
               type: colorpicker
               label: 'Banner Top'
               default: '#0E0B23'
-              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'banner_top']
               help: 'The top of the navigation bar.'
-            colors.banner_bottom:
+            palette.banner_bottom:
               type: colorpicker
               label: 'Banner Bottom'
               default: '#2C1966'
-              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'banner_bottom']
               help: 'The bottom of the navigation bar, the mobile menu and the footer.'
-            divider_stops:
+            palette.divider:
               type: list
               label: 'Divider'
               style: vertical
               collapsed: false
               help: 'The 3px line under the navigation bar, left to right, also used for the Knowledge Base chapter underline. Each colour sits at its position, measured from the left edge (0 to 100%). The stops are sorted by position; at least two are needed, otherwise the default stops are used.'
-              data-default@: '\Grav\Theme\Wingspread::dividerDefault'
+              default:
+                - { color: '#0A0A1A', position: 0 }
+                - { color: '#2E1A6A', position: 20 }
+                - { color: '#FF3D5A', position: 40 }
+                - { color: '#FFB347', position: 60 }
+                - { color: '#FFF3C2', position: 80 }
+                - { color: '#3A1A5A', position: 100 }
               fields:
                 .color:
                   type: colorpicker
@@ -280,65 +266,55 @@ form:
           collapsible: true
           collapsed: true
           fields:
-            colors.kb_notice_text:
+            palette.kb_notice_text:
               type: colorpicker
               label: 'Notice Body Text'
               default: '#666666'
-              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'kb_notice_text']
               help: 'The text of every notice.'
-            colors.kb_notice_label_text:
+            palette.kb_notice_label_text:
               type: colorpicker
               label: 'Notice Label Text'
               default: '#FFFFFF'
-              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'kb_notice_label_text']
               help: 'The notices name on its stripe.'
-            colors.kb_info_bar:
+            palette.kb_info_bar:
               type: colorpicker
               label: 'Info Stripe'
               default: '#F0B37E'
-              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'kb_info_bar']
               help: 'The stripe of Info notices.'
-            colors.kb_info_bg:
+            palette.kb_info_bg:
               type: colorpicker
               label: 'Info Background'
               default: '#FFF2DB'
-              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'kb_info_bg']
               help: 'The background of Info notices.'
-            colors.kb_warning_bar:
+            palette.kb_warning_bar:
               type: colorpicker
               label: 'Warning Stripe'
               default: '#D9534FCC'
-              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'kb_warning_bar']
               help: 'The stripe of Warning notices.'
-            colors.kb_warning_bg:
+            palette.kb_warning_bg:
               type: colorpicker
               label: 'Warning Background'
               default: '#FAE2E2'
-              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'kb_warning_bg']
               help: 'The background of Warning notices.'
-            colors.kb_note_bar:
+            palette.kb_note_bar:
               type: colorpicker
               label: 'Note Stripe'
               default: '#6AB0DE'
-              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'kb_note_bar']
               help: 'The stripe of Note notices.'
-            colors.kb_note_bg:
+            palette.kb_note_bg:
               type: colorpicker
               label: 'Note Background'
               default: '#E7F2FA'
-              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'kb_note_bg']
               help: 'The background of Note notices.'
-            colors.kb_tip_bar:
+            palette.kb_tip_bar:
               type: colorpicker
               label: 'Tip Stripe'
               default: '#5CB85CCC'
-              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'kb_tip_bar']
               help: 'The stripe of Tip notices.'
-            colors.kb_tip_bg:
+            palette.kb_tip_bg:
               type: colorpicker
               label: 'Tip Background'
               default: '#E6F9E6'
-              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'kb_tip_bg']
               help: 'The background of Tip notices.'
     fonts_section:
       type: section

@@ -41,8 +41,7 @@
   --ws-radius: 3px;
   --ws-fade-mask: linear-gradient(90deg, transparent, #000 var(--ws-feather), #000 calc(100% - var(--ws-feather)), transparent), linear-gradient(180deg, transparent, #000 var(--ws-feather), #000 calc(100% - var(--ws-feather)), transparent);
 
-  /* Parts that follow a role. Each can still be set on its own by a setting saved before the
-     Colours panel, which the theme writes after this file. */
+  /* Parts that follow a role */
   --ws-header2-text: var(--ws-header-text);
   --ws-header3-text: var(--ws-header-text);
   --ws-header4-text: var(--ws-header-text);

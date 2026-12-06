@@ -45,13 +45,13 @@ background_frame_opacity: 85      # Background Fade Strength: % of Page Backgrou
 logo: ''                          # Logo Override: image shown instead of the favicon, beside the site title; media://… or a URL
 logo_size: 36                     # logo height in pt (Logo Override image, or the favicon without one)
 logo_underline: true              # underline the site title in the navigation bar
-colors:                           # see Colours below; unset colours use the shipped palette
+palette:                          # see Colours below; unset colours use the shipped palette
   accent: '#EAB308'
   link_text: '#C5ADD2'
-divider_stops:                    # the navigation bar's divider, left to right; position in % (0-100)
-  - { color: '#0A0A1A', position: 0 }
-  - { color: '#FF3D5A', position: 50 }
-  - { color: '#3A1A5A', position: 100 }
+  divider:                        # the navigation bar's divider, left to right; position in % (0-100)
+    - { color: '#0A0A1A', position: 0 }
+    - { color: '#FF3D5A', position: 50 }
+    - { color: '#3A1A5A', position: 100 }
 fonts:                            # font files from the Media library; see Fonts below
   body: ['media://fonts/Inter-Regular.woff2', 'media://fonts/Inter-Bold.woff2']
   h1: ['media://fonts/Display-Black.woff2']
@@ -126,11 +126,7 @@ All the colours are in one **Colours** section of the theme settings, using Admi
 
 ### Colours saved by earlier versions
 
-Before this, the theme had seven colour sections. Their settings are read, never rewritten:
-
-* A colour still at its old shipped default (for example the cream Background `#FFFAE4`) was never chosen, so it gives way to the new palette.
-* A colour changed from its old default carries over to the role that replaced it, until that role is saved: for example Primary to Banner Bottom, Secondary to Banner Top and Dark Surface, Navigation Bar Text to Navigation Text, Card Background to Card Surface, and the old palette colours to the divider stops they made up.
-* A changed colour for a single part (such as Footer Text, Product Card Text, an input border or a Knowledge Base link) keeps colouring that part, though it is no longer in the settings; remove it from `user/config/themes/wingspread.yaml` to return that part to its role. Changed After Dark switch colours from the theme also stay until removed. A changed Front Page Outline keeps outlining the Front page's text, and a Text Body Background keeps its panel in the product view (at Text Body Transparency).
+Colours saved before v0.2.19 (under `colors` and `divider_stops` in `user/config/themes/wingspread.yaml`) are ignored, so a site updated from an earlier version shows the shipped palette until colours are picked again. The old keys can be deleted from that file.
 
 # Layout
 

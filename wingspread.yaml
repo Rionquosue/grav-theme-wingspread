@@ -13,8 +13,8 @@ logo_size: ''               # logo height in pt (override image, or the favicon 
 logo_underline: true        # underline the site title in the navigation bar
 
 # Colours: the shipped palette and the divider stops are defined once, in wingspread.php (PALETTE and
-# DIVIDER). The site's settings save colors.<key> and divider_stops (a list of { color, position },
-# position 0-100); unsaved ones use those defaults. See README.
+# DIVIDER). The site's settings save palette.<key> and palette.divider (a list of { color, position },
+# position 0-100); unsaved ones use those defaults. Colours saved by earlier versions are ignored. See README.
 
 fonts:                      # media:// font files per setting; see README
   default: []
