@@ -108,6 +108,8 @@
 
 html, body {
   height: 100%;
+  /* No rubber-band past the top or bottom: the banner and footer stay at the page's edges. */
+  overscroll-behavior: none;
 }
 
 html {

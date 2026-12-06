@@ -1,3 +1,9 @@
+# v0.2.26
+## 12/06/2026
+
+1. [](#bugfix)
+    * Scrolling past the top or bottom of a page no longer bounces, so no gap opens above the banner or below the footer
+
 # v0.2.25
 ## 12/06/2026
 
