@@ -7,33 +7,14 @@ default_card_image: ''      # media picker value (media://… or a URL) for card
 
 logo: ''                    # media picker value (media://… or a URL) shown in the navigation bar instead of the favicon
 background_image: ''        # media picker value (media://… or a URL) shown instead of the Background colour
-background_frame_opacity: 85 # % opacity of the Background colour frame behind text when a Background Image is set
+background_frame_opacity: 85 # Background Fade Strength: % of Page Background in the fade behind text over a background image
 in_page_navigation: true    # links swap in the next page's content instead of loading the whole page
 logo_size: ''               # logo height in pt (override image, or the favicon without one); empty uses the theme size
 logo_underline: true        # underline the site title in the navigation bar
 
-colors:                     # CSS colours; empty values use the theme stylesheet, see README
-  primary: '#2E1A6A'          # theme colours: backgrounds, borders, lines and icons
-  secondary: '#0A0A1A'
-  tertiary: '#FFFFFF'
-  background: '#FFFAE4'
-  highlight: '#FFB347'
-  subtle_highlight: '#FFF3C2'
-  accent: '#FF3D5A'
-  subtle_accent: '#3A1A5A'
-  primary_text: '#FFF3C2'     # text colours: text only
-  secondary_text: '#C0B2A8'
-  branding_text: '#FFF3C2'
-  body_text: '#54545F'
-  header_text: '#0A0A1A'
-  header2_text: '#0A0A1A'
-  header3_text: '#0A0A1A'
-  header4_text: '#0A0A1A'
-  header5_text: '#0A0A1A'
-  header6_text: '#0A0A1A'
-  highlight_text: '#C2304A'
-  link_text: '#2E1A6A'
-  front_outline: '#FFFFFF'
+# Colours: the shipped palette and the divider stops are defined once, in wingspread.php (PALETTE and
+# DIVIDER). The site's settings save colors.<key> and divider_stops (a list of { color, position },
+# position 0-100); unsaved ones use those defaults. See README.
 
 fonts:                      # media:// font files per setting; see README
   default: []

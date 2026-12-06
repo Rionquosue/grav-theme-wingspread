@@ -13,7 +13,7 @@
   position: relative;
   display: block;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: var(--ws-radius);
   background: var(--ws-card-bg);
   font-size: 16px;               /* card text sizes are in em of this, so the Product Cards size scales them */
   box-shadow: 0 2px 20px var(--ws-card-shadow);
@@ -33,7 +33,7 @@
 .card__thumb {
   height: 235px;
   overflow: hidden;
-  background-color: var(--ws-secondary);
+  background-color: var(--ws-dark-surface);
   transition: height 0.35s var(--ws-ease);
 }
 .card__thumb img {
@@ -89,7 +89,7 @@ opacity: 0.6;
   -webkit-line-clamp: 2;
   line-clamp: 2;
   overflow: hidden;
-  color: var(--ws-highlight-text);
+  color: var(--ws-body-text);
   font-size: 1.1875em;
 }
 .card:hover .card__subtitle {
@@ -207,6 +207,9 @@ opacity: 0.6;
   margin: 0;
 }
 .ws-store__heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin: 20px 0 10px;
   font-size: 14px;
   font-weight: 600;
@@ -214,30 +217,84 @@ opacity: 0.6;
   letter-spacing: 0.05em;
   color: var(--ws-header-text);
 }
+/* A short terracotta rule beside each filter heading. */
+.ws-store__heading::before {
+  content: '';
+  flex: 0 0 18px;
+  height: 2px;
+  background: var(--ws-detail-accent);
+}
 .ws-store__toggles {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 .ws-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 4px 12px;
   border: 1px solid var(--ws-filter-border);
-  border-radius: 999px;
+  border-radius: var(--ws-radius);
   background: var(--ws-category-unselected);
-  color: var(--ws-body-text);
+  color: var(--ws-control-text);
   font: inherit;
   font-size: 14px;
   cursor: pointer;
   transition: background-color var(--ws-duration) var(--ws-ease), color var(--ws-duration) var(--ws-ease), border-color var(--ws-duration) var(--ws-ease);
 }
+.ws-toggle:hover {
+  border-color: var(--ws-highlight);
+}
+/* Pressed: the antique-gold fill, with a checkmark (decoration only; aria-pressed says it). */
 .ws-toggle[aria-pressed="true"] {
   border-color: var(--ws-filter-active-bg);
   background: var(--ws-filter-active-bg);
   color: var(--ws-filter-active-text);
 }
+.ws-toggle[aria-pressed="true"]::before {
+  content: '';
+  width: 0.35em;
+  height: 0.7em;
+  margin: -0.15em 0.1em 0 0;
+  border: solid var(--ws-dark-surface);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+/* The focus ring stays separate from the pressed fill. */
 .ws-toggle:focus-visible {
   outline: 2px solid var(--ws-accent);
   outline-offset: 2px;
+}
+
+/* Search, price fields and the sort menu: bronze controls. */
+.ws-store .uk-input,
+.ws-store .uk-select:not([multiple]):not([size]) {
+  border: 1px solid var(--ws-input-border);
+  border-radius: var(--ws-radius);
+  background-color: var(--ws-input-bg);
+  color: var(--ws-control-text);
+}
+.ws-store .uk-input::placeholder {
+  color: color-mix(in srgb, var(--ws-control-text) 75%, transparent);
+}
+.ws-store .uk-input:focus,
+.ws-store .uk-select:focus {
+  border-color: var(--ws-input-border-focus);
+  background-color: var(--ws-input-bg);
+  color: var(--ws-control-text);
+}
+/* The sort menu's arrow, drawn in Control Text. */
+.ws-store .uk-select:not([multiple]):not([size]) {
+  padding-right: 32px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ws-control-text) 50%), linear-gradient(135deg, var(--ws-control-text) 50%, transparent 50%);
+  background-position: right 16px center, right 11px center;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+.ws-store .uk-select option {
+  background-color: var(--ws-input-bg);
+  color: var(--ws-control-text);
 }
 .ws-store__price {
   display: flex;

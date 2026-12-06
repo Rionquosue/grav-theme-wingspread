@@ -60,6 +60,142 @@ class Wingspread extends Theme
         'kb_chapter_title_text' => ['.ws-docs .ws-chapter h1', 'color'],
     ];
 
+    /**
+     * The shipped palette, in one place: the Colours panel's picker defaults (colorDefault()) and the
+     * CSS variables (palette(), colorsCss()) both come from here. Each becomes `--ws-<key>`, with
+     * underscores as dashes. Keys that mean the same as a setting saved before the Colours panel
+     * (background, accent, highlight, body_text, header_text, link_text, highlight_text and the
+     * Knowledge Base notices) keep that setting's name.
+     */
+    public const array PALETTE = [
+        'background' => '#121220',
+        'card_surface' => '#202443',
+        'dark_surface' => '#121E29',
+        'control_fill' => '#352B28',
+        'control_border' => '#D9BF97',
+        'control_text' => '#D9BF97',
+        'active_button' => '#AD8753',
+        'active_button_text' => '#FFFFFF',
+        'accent' => '#EAB308',
+        'highlight' => '#FEE78A',
+        'selected_content' => '#FF3D5A',
+        'detail_accent' => '#BA4438',
+        'body_text' => '#E3E3DB',
+        'header_text' => '#E3E3DB',
+        'link_text' => '#C5ADD2',
+        'highlight_text' => '#E3E3DB',
+        'nav_text' => '#FEE78A',
+        'nav_active_text' => '#EAB308',
+        'banner_top' => '#0E0B23',
+        'banner_bottom' => '#2C1966',
+        'kb_notice_text' => '#666666',
+        'kb_notice_label_text' => '#FFFFFF',
+        'kb_info_bar' => '#F0B37E',
+        'kb_info_bg' => '#FFF2DB',
+        'kb_warning_bar' => '#D9534FCC',
+        'kb_warning_bg' => '#FAE2E2',
+        'kb_note_bar' => '#6AB0DE',
+        'kb_note_bg' => '#E7F2FA',
+        'kb_tip_bar' => '#5CB85CCC',
+        'kb_tip_bg' => '#E6F9E6',
+    ];
+
+    /** The navigation bar's divider (and the chapter underline): colours and their positions in %. */
+    public const array DIVIDER = [
+        ['color' => '#0A0A1A', 'position' => 0],
+        ['color' => '#2E1A6A', 'position' => 20],
+        ['color' => '#FF3D5A', 'position' => 40],
+        ['color' => '#FFB347', 'position' => 60],
+        ['color' => '#FFF3C2', 'position' => 80],
+        ['color' => '#3A1A5A', 'position' => 100],
+    ];
+
+    /**
+     * Settings saved before the Colours panel that a role takes its colour from, in order, when the
+     * role itself was never saved. Only a value changed from its old default counts (see LEGACY_DEFAULTS).
+     */
+    private const array LEGACY_SOURCES = [
+        'card_surface' => ['card_bg', 'code_block_bg', 'tertiary'],
+        'dark_surface' => ['secondary'],
+        'control_fill' => ['input_bg', 'category_unselected', 'inline_code_bg', 'subtle_highlight', 'tertiary'],
+        'control_border' => ['input_border', 'filter_border', 'code_block_border', 'subtle_highlight', 'subtle_accent'],
+        'control_text' => ['subtle_highlight'],
+        'active_button' => ['filter_active_bg', 'highlight'],
+        'active_button_text' => ['filter_active_text', 'button_text', 'header_text'],
+        'accent' => ['button_highlight'],
+        'selected_content' => ['accent', 'required_text'],
+        'detail_accent' => ['subtle_accent'],
+        'body_text' => ['default_text'],
+        'link_text' => ['button_primary'],
+        'nav_text' => ['navbar_text', 'secondary_text', 'branding_text', 'button_secondary', 'footer_text'],
+        'nav_active_text' => ['primary_text'],
+        'banner_top' => ['secondary'],
+        'banner_bottom' => ['primary'],
+    ];
+
+    /** The old palette colours each default divider stop followed. */
+    private const array LEGACY_DIVIDER = ['secondary', 'primary', 'accent', 'highlight', 'subtle_highlight', 'subtle_accent'];
+
+    /**
+     * The shipped defaults of the colour settings before the Colours panel. Admin saved every field,
+     * so a saved value equal to its old default was never chosen and gives way to the new palette.
+     * Settings with no default (Category Unselected and the like) count whenever they are set.
+     */
+    private const array LEGACY_DEFAULTS = [
+        'primary' => '#2E1A6A', 'secondary' => '#0A0A1A', 'tertiary' => '#FFFFFF', 'background' => '#FFFAE4',
+        'highlight' => '#FFB347', 'subtle_highlight' => '#FFF3C2', 'accent' => '#FF3D5A', 'subtle_accent' => '#3A1A5A',
+        'button_primary' => '#2E1A6A', 'button_secondary' => '#FFF3C2', 'button_highlight' => '#FF3D5A',
+        'primary_text' => '#FFF3C2', 'secondary_text' => '#C0B2A8', 'branding_text' => '#FFF3C2', 'body_text' => '#54545F',
+        'header_text' => '#0A0A1A', 'header2_text' => '#0A0A1A', 'header3_text' => '#0A0A1A', 'header4_text' => '#0A0A1A',
+        'header5_text' => '#0A0A1A', 'header6_text' => '#0A0A1A', 'highlight_text' => '#C2304A', 'link_text' => '#2E1A6A',
+        'front_outline' => '#FFFFFF', 'default_text' => '#54545F', 'code_text' => '#C2304A', 'navbar_text' => '#C0B2A8',
+        'footer_text' => '#C0B2A8', 'button_text' => '#0A0A1A', 'card_text' => '#0A0A1A',
+        'blockquote_text' => '#999999', 'blockquote_cite_text' => '#666666', 'inline_code_bg' => '#FFF3C2',
+        'inline_code_text' => '#C2304A', 'code_block_bg' => '#F6F6F6', 'code_block_border' => '#DDDDDD',
+        'code_block_text' => '#2E1A6A', 'input_bg' => '#FFFFFF', 'input_border' => '#DDDDDD',
+        'input_border_hover' => '#C4C4C4', 'input_border_focus' => '#2E1A6A', 'input_focus_glow' => '#FF3D5A80',
+        'input_inset' => '#0000000F', 'required_text' => '#F3443F', 'button_glow' => '#FF3D5A40',
+        'toggle_track' => '#FFF3C238', 'toggle_glow' => '#FF3D5A73', 'footer_divider' => '#FFF3C24D',
+        'scrollbar' => '#3A1A5A73', 'play_icon' => '#FFFFFF', 'thumb_overlay' => '#FFFAE473',
+        'caption_border' => '#FFF3C22E', 'caption_bg' => '#0A0A1AAD', 'caption_bg_mobile' => '#0A0A1A99',
+        'caption_link_text' => '#FFB347', 'card_bg' => '#FFFFFF', 'card_shadow' => '#2E1A6A1F',
+        'card_shadow_hover' => '#2E1A6A40', 'card_title_blur' => '#00000099', 'card_subtitle_blur' => '#C2304A99',
+        'filter_border' => '#C0B2A8', 'kb_bg' => '#00000000', 'kb_body_text' => '#54545F', 'kb_header_text' => '#0A0A1A',
+        'kb_link_text' => '#2E1A6A', 'kb_link_hover_text' => '#C2304A', 'kb_home_text' => '#0A0A1A',
+        'kb_sidebar_text' => '#54545F', 'kb_sidebar_hover_text' => '#C2304A', 'kb_sidebar_active_text' => '#2E1A6A',
+        'kb_breadcrumb_text' => '#54545F', 'kb_breadcrumb_current_text' => '#0A0A1A', 'kb_pagination_text' => '#2E1A6A',
+        'kb_chapter_title_text' => '#0A0A1A', 'kb_notice_text' => '#666666', 'kb_notice_label_text' => '#FFFFFF',
+        'kb_info_bar' => '#F0B37E', 'kb_info_bg' => '#FFF2DB', 'kb_warning_bar' => '#D9534FCC', 'kb_warning_bg' => '#FAE2E2',
+        'kb_note_bar' => '#6AB0DE', 'kb_note_bg' => '#E7F2FA', 'kb_tip_bar' => '#5CB85CCC', 'kb_tip_bg' => '#E6F9E6',
+    ];
+
+    /**
+     * Where each text role is used, for the fine black edge white and near-white text gets so it reads
+     * over any background (see colorsCss()). The navigation bar is left out whatever its colours.
+     * In this order: later, more specific selectors override what earlier ones pass down.
+     */
+    private const array EDGE_TARGETS = [
+        'body_text' => 'html',
+        'header_text' => 'h1, h2, h3, h4, h5, h6, .uk-h1, .uk-h2, .uk-h3, .uk-h4, .uk-h5, .uk-h6, .uk-article-title, .uk-text-lead, .card__title, .card__price, .ws-store__heading, .uk-breadcrumb > :last-child > *',
+        'link_text' => 'a, .uk-link, .uk-button-default, .uk-pagination > * > *',
+        'highlight_text' => 'a:hover, .uk-link:hover, code, em, strong',
+        'control_text' => '.ws-toggle, .uk-input, .uk-select, .uk-subnav-pill > * > a',
+        'active_button_text' => '.ws-toggle[aria-pressed="true"]',
+        'dark_surface' => '.uk-button-primary',
+        'nav_text' => '.ws-footer',
+        'nav_active_text' => '.ws-footer a:hover',
+        'kb_notice_text' => 'blockquote > blockquote > blockquote p',
+    ];
+
+    /** The edge itself: drawn under the letters, so they keep their shape. */
+    private const string EDGE = '-webkit-text-stroke: 0.6px rgb(0 0 0 / 45%); paint-order: stroke fill;';
+
+    /** The colour settings as saved in user/config (theme defaults not merged), read once a request. */
+    private static ?array $saved = null;
+
+    /** The resolved palette, worked out once a request. */
+    private static ?array $palette = null;
+
     private const array FONT_TARGETS = [
         'default' => 'html',
         'body' => 'body',
@@ -102,6 +238,8 @@ class Wingspread extends Theme
     public function onThemeInitialized(): void
     {
         Blueprint::addAllowedDynamicCallable(self::class . '::storeOptions');
+        Blueprint::addAllowedDynamicCallable(self::class . '::colorDefault');
+        Blueprint::addAllowedDynamicCallable(self::class . '::dividerDefault');
     }
 
     /**
@@ -332,16 +470,16 @@ class Wingspread extends Theme
 
     /**
      * CSS for the current page's background image (see backgroundUrl): the image covers the page behind
-     * everything, and the product view. The Page Background colour stays underneath it. A frame in the
-     * Page Background colour, at the Frame Opacity, sits behind the main area of pages that have text,
-     * and behind the product view. A product's own Background Override is set on its product view as
+     * everything, and the product view. The Page Background colour stays underneath it. Where text sits
+     * over the image, a fade into Page Background at Background Fade Strength, feathered on every side,
+     * keeps it readable (on phones, above the copy where the artwork sits, and below it). A product's own Background Override is set on its product view as
      * --ws-product-bg (see products.html.twig) and replaces the page's image there.
      */
     public function backgroundCss(): string
     {
-        $opacity = $this->grav['config']->get('themes.wingspread.background_frame_opacity', 85);
-        $opacity = is_numeric($opacity) ? max(0, min(100, 0 + $opacity)) : 85;
-        $css = ":root { --ws-frame-opacity: {$opacity}%; }";
+        $strength = $this->grav['config']->get('themes.wingspread.background_frame_opacity', 85);
+        $strength = is_numeric($strength) ? max(0, min(100, 0 + $strength)) : 85;
+        $css = ":root { --ws-frame-opacity: {$strength}%; }";
 
         $image = $this->backgroundUrl();
         if ($image === null) {
@@ -349,52 +487,226 @@ class Wingspread extends Theme
         }
         $url = '"' . addcslashes($image, "\"\\\n\r") . '"';
 
+        // The Front page has no fade: its text has its own edge (base.style.css). The Products page
+        // fades behind its title, intro and filters only, so the cards sit on the image.
+        $faded = '.ws-main--text > .uk-section:not(.ws-socials):not(.ws-store-page) > .uk-container, .ws-product-modal .ws-product-frame, .ws-store__title, .ws-store__intro > *, .ws-store__filters';
+
         return $css . "\nbody, .wrapper { background: transparent; }\n"
             . "body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: url({$url}) center / cover no-repeat; pointer-events: none; }\n"
             . ".ws-product-modal .uk-modal-dialog { background: var(--ws-product-bg, url({$url})) center / cover no-repeat fixed, var(--ws-background); }\n"
             . ".ws-product-modal .uk-modal-close-full { background: transparent; }\n"
-            . ".ws-main--text > .uk-section:not(.ws-socials):not(.ws-store-page) > .uk-container, .ws-product-modal .ws-product-frame { background: color-mix(in srgb, var(--ws-background) var(--ws-frame-opacity), transparent); border-radius: 8px; padding-top: 30px; padding-bottom: 30px; }\n"
-            // Front and Products pages get no frame. The Front page's text is outlined instead (see
-            // base.style.css); each piece of Products text gets its own backing, and its filter sidebar a panel.
-            . ".ws-store__title, .ws-store__intro > * { background: color-mix(in srgb, var(--ws-background) var(--ws-frame-opacity), transparent); border-radius: 8px; padding: 0.25em 0.6em; }\n"
+            . ".ws-product-modal .ws-product-frame { padding-top: 30px; padding-bottom: 30px; }\n"
             . ".ws-store__intro > * { width: fit-content; max-width: 100%; }\n"
-            . ".ws-store__filters { background: color-mix(in srgb, var(--ws-background) var(--ws-frame-opacity), transparent); border-radius: 8px; padding: 20px; }";
+            . ":is({$faded}) { position: relative; z-index: 0; }\n"
+            . ":is({$faded})::before { " . self::FADE . ' }';
     }
 
+    /**
+     * The fade behind text over a background image: Page Background, reaching a feather's width past
+     * the text and feathered on every side (masked, so the colour itself stays one setting). Where the
+     * text spans a phone's screen, the side feathers fall off screen and the fade runs edge to edge.
+     */
+    private const string FADE = "content: ''; position: absolute; inset: calc(-1 * var(--ws-feather)); z-index: -1; pointer-events: none; background: var(--ws-fade); -webkit-mask: var(--ws-fade-mask); mask: var(--ws-fade-mask); -webkit-mask-composite: source-in; mask-composite: intersect;";
+
+    /**
+     * The colour settings as saved for the site (user/config/themes/wingspread.yaml and any environment
+     * copy), without the theme's own defaults, so a key is there only if it was saved.
+     */
+    private static function saved(): array
+    {
+        if (self::$saved === null) {
+            self::$saved = [];
+            $files = Grav::instance()['locator']->findResources('config://themes/wingspread.yaml');
+            foreach (array_reverse($files) as $file) {
+                self::$saved = array_replace_recursive(self::$saved, (array) CompiledYamlFile::instance($file)->content());
+            }
+        }
+
+        return self::$saved;
+    }
+
+    /** A colour as written for CSS, or null if it isn't one this theme writes (hex, functions, names). */
+    private static function cssColor(mixed $value): ?string
+    {
+        $value = trim(is_scalar($value) ? (string) $value : '');
+
+        return $value !== '' && preg_match('/^[#a-zA-Z0-9(),.%\s\/-]+$/', $value) ? $value : null;
+    }
+
+    /** A colour saved before the Colours panel, if it was changed from its old default. */
+    private static function legacy(array $colors, string $key): ?string
+    {
+        $value = self::cssColor($colors[$key] ?? null);
+        $old = self::LEGACY_DEFAULTS[$key] ?? null;
+
+        return $value !== null && ($old === null || strcasecmp($value, $old) !== 0) ? $value : null;
+    }
+
+    /**
+     * Each palette colour: as saved; else (never saved) from the settings it replaces, if one was
+     * changed from its old default; else the shipped default. A setting saved empty resets to the
+     * shipped default. A shared key saved at its old default counts as never saved.
+     *
+     * @return array<string, string>
+     */
+    public static function palette(): array
+    {
+        if (self::$palette !== null) {
+            return self::$palette;
+        }
+        $colors = (array) (self::saved()['colors'] ?? []);
+        $palette = [];
+        foreach (self::PALETTE as $key => $default) {
+            if (array_key_exists($key, $colors)) {
+                if (trim((string) (is_scalar($colors[$key]) ? $colors[$key] : '')) === '') {
+                    $palette[$key] = $default;
+                    continue;
+                }
+                $value = self::legacy($colors, $key);
+                if ($value !== null) {
+                    $palette[$key] = $value;
+                    continue;
+                }
+            }
+            $palette[$key] = $default;
+            foreach (self::LEGACY_SOURCES[$key] ?? [] as $source) {
+                $value = self::legacy($colors, $source);
+                if ($value !== null) {
+                    $palette[$key] = $value;
+                    break;
+                }
+            }
+        }
+
+        return self::$palette = $palette;
+    }
+
+    /** The Colours panel's default for a picker: the palette colour the site currently uses. */
+    public static function colorDefault(string $key): ?string
+    {
+        return self::palette()[$key] ?? null;
+    }
+
+    /**
+     * The divider stops: the saved list, sorted by position (equal positions keep their order), if it
+     * has at least two valid stops (a colour and a position from 0 to 100). Otherwise the shipped stops,
+     * each in the old palette colour it followed if the site changed that colour.
+     *
+     * @return list<array{color: string, position: float|int}>
+     */
+    public static function dividerStops(): array
+    {
+        $saved = self::saved()['divider_stops'] ?? null;
+        if (is_array($saved)) {
+            $stops = [];
+            foreach (array_values($saved) as $i => $stop) {
+                $color = self::cssColor(is_array($stop) ? ($stop['color'] ?? null) : null);
+                $position = is_array($stop) ? ($stop['position'] ?? null) : null;
+                if ($color !== null && is_numeric($position) && $position >= 0 && $position <= 100) {
+                    $stops[] = ['color' => $color, 'position' => 0 + $position, 'i' => $i];
+                }
+            }
+            if (count($stops) >= 2) {
+                usort($stops, fn ($a, $b) => [$a['position'], $a['i']] <=> [$b['position'], $b['i']]);
+
+                return array_map(fn ($s) => ['color' => $s['color'], 'position' => $s['position']], $stops);
+            }
+        }
+        $colors = (array) (self::saved()['colors'] ?? []);
+        $stops = self::DIVIDER;
+        foreach (self::LEGACY_DIVIDER as $i => $key) {
+            $stops[$i]['color'] = self::legacy($colors, $key) ?? $stops[$i]['color'];
+        }
+
+        return $stops;
+    }
+
+    /** The Banner gradient's divider list default in Admin: the stops the site currently uses. */
+    public static function dividerDefault(): array
+    {
+        return self::dividerStops();
+    }
+
+    /** Whether a colour is white or near-white (cream included): light, and close to grey. */
+    private static function nearWhite(string $color): bool
+    {
+        if (!preg_match('/^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i', $color, $m)) {
+            return strcasecmp($color, 'white') === 0;
+        }
+        $hex = $m[1];
+        if (strlen($hex) <= 4) {
+            $hex = preg_replace('/(.)/', '$1$1', $hex);
+        }
+        $rgb = array_map('hexdec', str_split(substr($hex, 0, 6), 2));
+
+        return min($rgb) >= 0xC0 && max($rgb) - min($rgb) <= 0x40;
+    }
+
+    /**
+     * CSS for the colours: the palette as variables, the divider gradient, the white-text edge, and the
+     * single-part colours saved before the Colours panel, which stay on the part they were set for.
+     */
     public function colorsCss(): string
     {
+        $palette = self::palette();
         $declarations = [];
+        foreach ($palette as $key => $value) {
+            if (strcasecmp($value, self::PALETTE[$key]) !== 0) {
+                $declarations[] = '--ws-' . str_replace('_', '-', $key) . ": {$value};";
+            }
+        }
+        $stops = self::dividerStops();
+        if ($stops !== self::DIVIDER) {
+            $declarations[] = '--ws-divider: linear-gradient(90deg, ' . implode(', ', array_map(fn ($s) => "{$s['color']} {$s['position']}%", $stops)) . ');';
+        }
+
+        // Single-part colours saved before the Colours panel, changed from their old defaults.
+        $colors = (array) (self::saved()['colors'] ?? []);
         $rules = [];
         $kbRules = [];
-        foreach ((array) $this->grav['config']->get('themes.wingspread.colors', []) as $name => $value) {
-            $value = trim((string) $value);
-            if (!preg_match('/^[a-z0-9_]+$/', (string) $name) || $value === '' || !preg_match('/^[#a-zA-Z0-9(),.%\s\/-]+$/', $value)) {
+        $edge = [];
+        foreach (array_keys($colors) as $name) {
+            $name = (string) $name;
+            if (!preg_match('/^[a-z0-9_]+$/', $name) || isset(self::PALETTE[$name])) {
+                continue;
+            }
+            $value = self::legacy($colors, $name);
+            if ($value === null) {
                 continue;
             }
             if (isset(self::KB_RULES[$name])) {
                 [$selector, $property] = self::KB_RULES[$name];
                 $kbRules[$name] = "{$selector} { {$property}: {$value}; }";
-                continue;
-            }
-            if (isset(self::TEXT_RULES[$name])) {
+            } elseif (isset(self::TEXT_RULES[$name])) {
                 $rules[] = self::TEXT_RULES[$name] . " { color: {$value}; }";
-                continue;
+                if (self::nearWhite($value)) {
+                    $edge[] = self::TEXT_RULES[$name];
+                }
+            } elseif ($name === 'front_outline') {
+                $rules[] = ".ws-socials__content, .ws-socials__text { -webkit-text-stroke: max(2px, 0.08em) {$value}; paint-order: stroke fill; }";
+            } elseif ($name === 'kb_chapter_rule') {
+                $declarations[] = "--ws-kb-chapter-rule: linear-gradient({$value}, {$value});";
+            } elseif ($name === 'product_text_bg') {
+                // Text Body Background: a panel behind the text of the maximized product view, at Text Body Transparency.
+                $transparency = $this->grav['config']->get('themes.wingspread.product_text_transparency', 0);
+                $opacity = 100 - (is_numeric($transparency) ? max(0, min(100, 0 + $transparency)) : 0);
+                $rules[] = ".ws-product-modal .ws-product__panel { background: color-mix(in srgb, {$value} {$opacity}%, transparent); border-radius: var(--ws-radius); padding-top: 20px; padding-right: var(--ws-product-buffer); padding-bottom: 20px; }";
+            } else {
+                $declarations[] = '--ws-' . str_replace('_', '-', $name) . ": {$value};";
             }
-            if ($name === 'kb_chapter_rule') {
-                $value = "linear-gradient({$value}, {$value})";
-            }
-            $declarations[] = '--ws-' . str_replace('_', '-', $name) . ': ' . $value . ';';
         }
 
-        if ($declarations) {
-            array_unshift($rules, ':root { ' . implode(' ', $declarations) . ' }');
+        // The fine edge on white and near-white text, role by role; other text has none.
+        $roles = [];
+        foreach (self::EDGE_TARGETS as $role => $selector) {
+            $roles[] = "{$selector} { " . (self::nearWhite($palette[$role]) ? self::EDGE : '-webkit-text-stroke: 0;') . ' }';
         }
-        // Text Body Background: a panel behind the text of the maximized product view, at Text Body Transparency.
-        if (preg_grep('/^--ws-product-text-bg:/', $declarations)) {
-            $transparency = $this->grav['config']->get('themes.wingspread.product_text_transparency', 0);
-            $opacity = 100 - (is_numeric($transparency) ? max(0, min(100, 0 + $transparency)) : 0);
-            $rules[] = ".ws-product-modal .ws-product__panel { background: color-mix(in srgb, var(--ws-product-text-bg) {$opacity}%, transparent); border-radius: 8px; padding-top: 20px; padding-right: var(--ws-product-buffer); padding-bottom: 20px; }";
+        if ($edge) {
+            $roles[] = implode(', ', $edge) . ' { ' . self::EDGE . ' }';
         }
+        $roles[] = '.ws-header, .ws-header *, .ws-mobile-nav, .ws-mobile-nav * { -webkit-text-stroke: 0 !important; }';
+
+        $css = $declarations ? [':root { ' . implode(' ', $declarations) . ' }'] : [];
         // In KB_RULES order, so hover and active rules come after the plain ones.
         foreach (array_keys(self::KB_RULES) as $name) {
             if (isset($kbRules[$name])) {
@@ -402,7 +714,7 @@ class Wingspread extends Theme
             }
         }
 
-        return implode("\n", $rules);
+        return implode("\n", array_merge($css, $roles, $rules));
     }
 
     /**

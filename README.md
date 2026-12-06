@@ -40,15 +40,18 @@ contact_email: 'me@example.com'   # footer "Contact Me" mailto link; hidden when
 terms_route: '/terms'             # footer "Terms & Conditions" link
 licence_route: '/licence'         # footer "Licence" link
 default_card_image: ''            # product card image when a product has none: media://… or a URL; empty uses images/default_card_image.jpg
-background_image: ''              # Global Background: image shown instead of the Background colour, except on docs; media://… or a URL
-background_frame_opacity: 85      # % opacity of the frame behind a page's text when a background image is shown
+background_image: ''              # Global Background: image shown behind every page except docs; media://… or a URL
+background_frame_opacity: 85      # Background Fade Strength: % of Page Background in the fade behind text over the image
 logo: ''                          # Logo Override: image shown instead of the favicon, beside the site title; media://… or a URL
 logo_size: 36                     # logo height in pt (Logo Override image, or the favicon without one)
 logo_underline: true              # underline the site title in the navigation bar
-colors:                           # see Colours below
-  accent: '#FF3D5A'
-  link_text: '#2E1A6A'
-  front_outline: '#FFFFFF'
+colors:                           # see Colours below; unset colours use the shipped palette
+  accent: '#EAB308'
+  link_text: '#C5ADD2'
+divider_stops:                    # the navigation bar's divider, left to right; position in % (0-100)
+  - { color: '#0A0A1A', position: 0 }
+  - { color: '#FF3D5A', position: 50 }
+  - { color: '#3A1A5A', position: 100 }
 fonts:                            # font files from the Media library; see Fonts below
   body: ['media://fonts/Inter-Regular.woff2', 'media://fonts/Inter-Bold.woff2']
   h1: ['media://fonts/Display-Black.woff2']
@@ -91,18 +94,43 @@ Each setting also has a **Size** in points (pt). Sizes don't fall back: an empty
 
 ## Colours
 
-The **Colours** sections of the theme settings use Admin2's colour picker, with an alpha slider for transparent colours.
+All the colours are in one **Colours** section of the theme settings, using Admin2's colour picker (with an alpha slider for transparent colours). Each picker starts at the colour the site uses now; clearing one returns it to the shipped palette. The shipped palette, and the divider's default stops, are defined once in `wingspread.php` (`PALETTE` and `DIVIDER`).
 
-* **Global Background** (in the Palette section) replaces the Background colour on every page and in the product view, except Docs and Chapter pages. Each page's **Background** setting (Options tab, on every Wingspread page template) picks what that page shows: **Global** (the Global Background; Docs and Chapter pages have none), **Image** (the page's **Background Override**, docs included; Global while it is empty) or **None** (the Background colour, with no image, even when a Global Background is set). A page saved with an override before this setting existed keeps showing its override. A product's override also shows in its product view on the products page, and a product set to None shows no image there. The image covers the window and stays still while the page scrolls. Empty uses the Background colour, which also shows while the image loads. With a background image shown, the main area of every page that has text sits in one frame of the Background colour, at **Background Frame Opacity** (0 to 100%, default 85); the product view gets the same frame. A page with no text gets no frame.
-Theme colours and text colours are kept apart: a palette colour never colours text, and a text colour never colours a background, border or icon.
+| Group | Colour | Default | Used for |
+| --- | --- | --- | --- |
+| Surfaces | Page Background | `#121220` | The page, and the colour beneath background images and fades |
+| | Card Surface | `#202443` | Product cards and code blocks |
+| | Dark Surface | `#121E29` | Media backdrops, the lightbox, and dark text on bright Accent or Highlight fills |
+| Controls | Control Fill | `#352B28` | Search, price fields, the sort menu, unselected filters, gallery category buttons |
+| | Control Border | `#D9BF97` | Input and filter outlines, scrollbars and subdued trim |
+| | Control Text | `#D9BF97` | Labels, placeholders and arrows on controls; lightbox icons |
+| | Active Button Colour | `#AD8753` | Pressed filters |
+| | Active Button Text | `#FFFFFF` | The label on pressed filters (their checkmark is Dark Surface) |
+| Accents | Accent | `#EAB308` | Primary actions and focus indicators |
+| | Highlight | `#FEE78A` | Primary button hover and text selection |
+| | Selected Content | `#FF3D5A` | The marker for the current page, category or subcategory |
+| | Detail Accent | `#BA4438` | The small rules beside the Products filter headings |
+| Text | Body Text | `#E3E3DB` | Body copy, card descriptions and lightbox captions |
+| | Headings | `#E3E3DB` | Headings, product titles and prices, and filter headings |
+| | Links | `#C5ADD2` | Content links and the Front page's icons and their text |
+| | Link Hover & Emphasis | `#E3E3DB` | Link hover, inline code and emphasized text |
+| | Navigation Text | `#FEE78A` | The site title, navigation and footer links |
+| | Active Navigation Text | `#EAB308` | Active and hovered navigation and footer links |
 
-* **Palette** (theme colours): Primary, Secondary, Tertiary (surfaces: cards and inputs), Background, Highlight, Subtle Highlight, Accent and Subtle Accent, then the icon colours Button Primary (icons on light backgrounds), Button Secondary (icons on dark backgrounds, such as the mobile menu button) and Button Highlight (hovered icons), which follow Primary, Subtle Highlight and Accent until set. Each field's help lists where it is used.
-* **Fonts** (text colours): Primary Text (text on Primary and Secondary, such as hovered navigation links), Secondary Text (navigation and footer links), Branding Text (the site title), Body Text, Header Text (heading 1, page titles, card titles), **Subheader Text** (a dropdown with Header 2 to 6 Text), Highlight Text (link hover, subtitles, inline code), Link Text (every link, including the text under the Front page icons) and Front Page Outline (the outline round the Front page's text). After them come overrides that each cover one kind of text: Default Text, Code Text, Navigation Bar Text, Footer Text, Button Text and Product Card Text.
-* **Content**, **Forms**, **Header, Footer and Media**, **Product Cards:** overrides for single parts of the site, such as code blocks, input borders, the After Dark switch, lightbox captions, card shadows and the store filter buttons. Their names end in Text when they colour text.
-* **Text Body Background** and **Text Body Transparency** (Product Cards): a panel behind the text of the maximized product view (title, description and store buttons), in that colour at that transparency (0 is solid, 100 invisible). Without a colour there is no panel.
-* **Knowledge Base:** the `docs` and `chapter` pages (background, text, headings, links, sidebar, breadcrumb, previous/next links, chapter title and its underline) and the Info, Warning, Note and Tip notices. Until changed, docs pages use the site and Fonts colours; a changed Knowledge Base colour takes precedence on docs pages.
+* **Banner gradient** (a dropdown): **Banner Top** (`#0E0B23`) and **Banner Bottom** (`#2C1966`) run down the navigation bar; Banner Bottom also fills the mobile menu and the footer. Under the bar is a 3px divider with its own list of colour stops, each a colour and a position from the left edge (0 to 100%). The stops are sorted by position (equal positions keep their order). With fewer than two valid stops the default six are used: `#0A0A1A` 0%, `#2E1A6A` 20%, `#FF3D5A` 40%, `#FFB347` 60%, `#FFF3C2` 80%, `#3A1A5A` 100%. The divider also underlines Knowledge Base chapter titles. Changing the banner background doesn't change the divider.
+* **Background Images:** **Global Background** is shown behind every page and in the product view, except Docs and Chapter pages. Each page's **Background** setting (Options tab, on every Wingspread page template) picks what that page shows: **Global** (the Global Background; Docs and Chapter pages have none), **Image** (the page's **Background Override**, docs included; Global while it is empty) or **None** (Page Background, with no image). A page saved with an override before this setting existed keeps showing its override. A product's override also shows in its product view, and a product set to None shows no image there. The image covers the window and stays still while the page scrolls. Where text sits over an image, it fades into Page Background behind the text, feathered on every side: **Background Fade Strength** (0 to 100%, default 85) is how much Page Background shows there. On the Products page only the title, intro and filters get the fade, so the cards sit on the image; the Front page has none. With no image, everything sits directly on Page Background.
+* **Advanced: Knowledge Base notices** (a dropdown): the text, label, stripe and background colours of the Info, Warning, Note and Tip notices. Everything else on Docs and Chapter pages follows the colours above.
+* **White text edge:** white and near-white text (cream included) outside the navigation bar gets a very fine black edge (0.6px at 45%, drawn under the letters) so it reads over any background. It follows whichever roles are white or near-white, including a custom white colour.
+* **After Dark switch:** its colours are in the After Dark plugin's **Toggle Colours** settings (v0.2.4 and later). Constellation Background keeps its own colours.
+* **Corners:** cards, buttons, controls and panels have a very small radius (3px), so they read as square.
 
-Each field shows the colour in use. A field you have not changed is not saved, so a colour that follows the palette (for example the inline code background, which is Subtle Highlight) keeps following it when the palette changes. A changed field has a revert arrow beside its label that returns it to its default. **Chapter Title Underline** shows black until set, as its default is the palette gradient.
+### Colours saved by earlier versions
+
+Before this, the theme had seven colour sections. Their settings are read, never rewritten:
+
+* A colour still at its old shipped default (for example the cream Background `#FFFAE4`) was never chosen, so it gives way to the new palette.
+* A colour changed from its old default carries over to the role that replaced it, until that role is saved: for example Primary to Banner Bottom, Secondary to Banner Top and Dark Surface, Navigation Bar Text to Navigation Text, Card Background to Card Surface, and the old palette colours to the divider stops they made up.
+* A changed colour for a single part (such as Footer Text, Product Card Text, an input border or a Knowledge Base link) keeps colouring that part, though it is no longer in the settings; remove it from `user/config/themes/wingspread.yaml` to return that part to its role. Changed After Dark switch colours from the theme also stay until removed. A changed Front Page Outline keeps outlining the Front page's text, and a Text Body Background keeps its panel in the product view (at Text Body Transparency).
 
 # Layout
 
@@ -125,7 +153,7 @@ The page content, then a set of icons, each a link to its destination, like a li
 * **Destination**: the URL the icon links to.
 * **Text** (optional): shown under the icon.
 
-Every icon sits in a square box of the same size (three to a row on phones) and is scaled to fit inside it, whatever its own shape. The boxes sit in a centred row and wrap onto the next row when the row is full, and the content and rows are centred vertically on the page. Links open in a new tab. The page's text and each icon's Text are bold, about twice the size of other pages' text (scaled down on narrow screens so a heading still fits), and outlined in **Front Page Outline** (white by default, in Colours: Fonts), so they read over any background. A Front page gets no frame.
+Every icon sits in a square box of the same size (three to a row on phones) and is scaled to fit inside it, whatever its own shape. The boxes sit in a centred row and wrap onto the next row when the row is full, and the content and rows are centred vertically on the page. Links open in a new tab. The page's text and each icon's Text are bold, about twice the size of other pages' text (scaled down on narrow screens so a heading still fits), and with the fine edge white text gets, so they read over any background. A Front page gets no fade.
 
 ``` yaml
 links:
@@ -190,7 +218,7 @@ subcategories:
 
 ## `products` and `product`
 
-The products page shows its visible child `product` pages as cards, with filters on the left and a sort menu level with the page title. Cards have slightly rounded corners. The filter buttons are filled with Subtle Highlight (override: **Category Unselected** in Product Cards) and turn Highlight when pressed. With a background image shown, the products page gets no frame: the title and each paragraph get their own backing, and the filter sidebar sits on a panel, in the Background colour at Background Frame Opacity. Clicking a card opens a modal that fills the screen, with a carousel of the product's images and videos. Thumbnails under the carousel select an item; video thumbnails show a play button. The mouse wheel zooms an image towards the pointer, and dragging pans a zoomed image. Slides keep a small gap between them as they move. On desktop the carousel takes two thirds of the width and the details sit in the right third; on mobile the details sit below. The carousel, thumbnails and text keep a small margin on both sides. The URL hash becomes `#product-<slug>`, so a link to `/products#product-<slug>` opens that product directly.
+The products page shows its visible child `product` pages as cards, with filters on the left and a sort menu level with the page title. Cards, filter buttons and fields have barely rounded corners. The search, price fields, sort menu and filter buttons are bronze controls (Control Fill, Control Border and Control Text); a pressed filter turns Active Button Colour with a checkmark, and keeps a separate focus ring. A short Detail Accent rule sits beside each filter heading. With a background image shown, the title, intro and filters fade into Page Background (see Colours). Clicking a card opens a modal that fills the screen, with a carousel of the product's images and videos. Thumbnails under the carousel select an item; video thumbnails show a play button. The mouse wheel zooms an image towards the pointer, and dragging pans a zoomed image. Slides keep a small gap between them as they move. On desktop the carousel takes two thirds of the width and the details sit in the right third; on mobile the details sit below. The carousel, thumbnails and text keep a small margin on both sides. The URL hash becomes `#product-<slug>`, so a link to `/products#product-<slug>` opens that product directly.
 
 ``` yaml
 title: 'Red Shoes'

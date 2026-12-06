@@ -1,76 +1,94 @@
-/* Eclipse palette. Theme colours fill backgrounds, borders, lines and icons; text colours are only used for text. */
+/* Colours. The Colours panel writes the palette's changes after this file (see wingspread.php), so the
+   values here are the shipped palette: near-black ink violet, midnight blue cards, dark bronze controls,
+   warm cream type and an antique-gold pressed filter, under a purple navigation bar. */
 :root {
-  /* Theme colours */
-  --ws-primary: #2E1A6A;
-  --ws-secondary: #0A0A1A;
-  --ws-tertiary: #FFFFFF;          /* surfaces: cards and form inputs */
-  --ws-background: #FFFAE4;        /* page background */
-  --ws-highlight: #FFB347;
-  --ws-subtle-highlight: #FFF3C2;
-  --ws-accent: #FF3D5A;
-  --ws-subtle-accent: #3A1A5A;
-  --ws-gradient: linear-gradient(90deg, var(--ws-secondary) 0%, var(--ws-primary) 20%, var(--ws-accent) 40%, var(--ws-highlight) 60%, var(--ws-subtle-highlight) 80%, var(--ws-subtle-accent) 100%);
+  /* Surfaces */
+  --ws-background: #121220;        /* the page, and the colour beneath background images and fades */
+  --ws-card-surface: #202443;      /* product cards and code blocks */
+  --ws-dark-surface: #121E29;      /* media backdrops, the lightbox, dark text on bright fills */
 
-  /* Text colours */
-  --ws-primary-text: #FFF3C2;      /* text on Primary and Secondary: hovered and active navigation and footer links */
-  --ws-secondary-text: #C0B2A8;    /* navigation and footer links */
-  --ws-branding-text: #FFF3C2;     /* the site title in the navigation bar */
-  --ws-body-text: #54545F;
-  --ws-header-text: #0A0A1A;       /* heading 1, page titles, card titles */
-  --ws-header2-text: #0A0A1A;
-  --ws-header3-text: #0A0A1A;
-  --ws-header4-text: #0A0A1A;
-  --ws-header5-text: #0A0A1A;
-  --ws-header6-text: #0A0A1A;
-  --ws-highlight-text: #C2304A;    /* link hover, subtitles, inline code */
-  --ws-link-text: #2E1A6A;
-  --ws-front-outline: #FFFFFF;     /* outline round the Front page's text */
+  /* Controls */
+  --ws-control-fill: #352B28;      /* search, price fields, sort menu, unselected filters */
+  --ws-control-border: #D9BF97;    /* input and filter outlines, scrollbar and subdued trim */
+  --ws-control-text: #D9BF97;      /* labels, placeholders and arrows on controls */
+  --ws-active-button: #AD8753;     /* pressed and selected filters */
+  --ws-active-button-text: #FFFFFF;
 
-  /* Icon colours (theme colours): each follows a palette colour until set */
-  --ws-button-primary: var(--ws-primary);              /* icons on light backgrounds */
-  --ws-button-secondary: var(--ws-subtle-highlight);   /* icons on dark backgrounds */
+  /* Accents */
+  --ws-accent: #EAB308;            /* primary actions and focus */
+  --ws-highlight: #FEE78A;         /* primary button hover and text selection */
+  --ws-selected-content: #FF3D5A;  /* marker for the current page, category or subcategory */
+  --ws-detail-accent: #BA4438;     /* small rules beside filter headings */
+
+  /* Text */
+  --ws-body-text: #E3E3DB;
+  --ws-header-text: #E3E3DB;       /* headings, product titles and prices, filter headings */
+  --ws-link-text: #C5ADD2;
+  --ws-highlight-text: #E3E3DB;    /* link hover, inline code, emphasis */
+  --ws-nav-text: #FEE78A;          /* wordmark, navigation and footer links */
+  --ws-nav-active-text: #EAB308;   /* active and hovered navigation and footer links */
+
+  /* Banner: the navigation bar's background top to bottom, and its divider (Banner gradient) */
+  --ws-banner-top: #0E0B23;
+  --ws-banner-bottom: #2C1966;     /* also the mobile menu and footer */
+  --ws-divider: linear-gradient(90deg, #0A0A1A 0%, #2E1A6A 20%, #FF3D5A 40%, #FFB347 60%, #FFF3C2 80%, #3A1A5A 100%);
+
+  /* Background images: the fade behind text, at Background Fade Strength (--ws-frame-opacity) */
+  --ws-fade: color-mix(in srgb, var(--ws-background) var(--ws-frame-opacity, 85%), transparent);
+  --ws-feather: 40px;
+
+  /* Corners of cards, buttons, controls and panels: barely rounded, so they read as square */
+  --ws-radius: 3px;
+  --ws-fade-mask: linear-gradient(90deg, transparent, #000 var(--ws-feather), #000 calc(100% - var(--ws-feather)), transparent), linear-gradient(180deg, transparent, #000 var(--ws-feather), #000 calc(100% - var(--ws-feather)), transparent);
+
+  /* Parts that follow a role. Each can still be set on its own by a setting saved before the
+     Colours panel, which the theme writes after this file. */
+  --ws-header2-text: var(--ws-header-text);
+  --ws-header3-text: var(--ws-header-text);
+  --ws-header4-text: var(--ws-header-text);
+  --ws-header5-text: var(--ws-header-text);
+  --ws-header6-text: var(--ws-header-text);
+  --ws-branding-text: var(--ws-nav-text);
+  --ws-button-primary: var(--ws-link-text);            /* icons */
+  --ws-button-secondary: var(--ws-nav-text);           /* the mobile menu button */
   --ws-button-highlight: var(--ws-accent);             /* hovered icons */
-
-  /* Site colours; the theme settings page writes overrides for these after this file */
-  --ws-scrollbar: color-mix(in srgb, var(--ws-subtle-accent) 45%, transparent);
-  --ws-blockquote-text: #999;
-  --ws-blockquote-cite-text: #666;
-  --ws-inline-code-bg: var(--ws-subtle-highlight);
+  --ws-scrollbar: color-mix(in srgb, var(--ws-control-border) 45%, transparent);
+  --ws-blockquote-text: var(--ws-body-text);
+  --ws-blockquote-cite-text: var(--ws-body-text);
+  --ws-inline-code-bg: var(--ws-control-fill);
   --ws-inline-code-text: var(--ws-highlight-text);
-  --ws-code-block-bg: #f6f6f6;
-  --ws-code-block-border: #ddd;
+  --ws-code-block-bg: var(--ws-card-surface);
+  --ws-code-block-border: var(--ws-control-border);
   --ws-code-block-text: var(--ws-link-text);
-  --ws-input-bg: var(--ws-tertiary);
-  --ws-input-border: #ddd;
+  --ws-input-bg: var(--ws-control-fill);
+  --ws-input-border: var(--ws-control-border);
   --ws-input-inset: rgba(0, 0, 0, 0.06);
-  --ws-input-border-hover: #c4c4c4;
-  --ws-input-border-focus: var(--ws-primary);
+  --ws-input-border-hover: var(--ws-control-border);
+  --ws-input-border-focus: var(--ws-accent);
   --ws-input-focus-glow: color-mix(in srgb, var(--ws-accent) 50%, transparent);
-  --ws-required-text: #F3443F;
+  --ws-required-text: var(--ws-selected-content);
   --ws-button-glow: color-mix(in srgb, var(--ws-accent) 25%, transparent);
-  --ws-toggle-track: color-mix(in srgb, var(--ws-subtle-highlight) 22%, transparent);
-  --ws-toggle-glow: color-mix(in srgb, var(--ws-accent) 45%, transparent);
-  --ws-footer-divider: color-mix(in srgb, var(--ws-subtle-highlight) 30%, transparent);
-  --ws-play-icon: #fff;
+  --ws-footer-divider: color-mix(in srgb, var(--ws-control-border) 30%, transparent);
+  --ws-play-icon: var(--ws-body-text);
   --ws-thumb-overlay: color-mix(in srgb, var(--ws-background) 45%, transparent);
-  --ws-caption-border: color-mix(in srgb, var(--ws-subtle-highlight) 18%, transparent);
-  --ws-caption-bg: color-mix(in srgb, var(--ws-secondary) 68%, transparent);
-  --ws-caption-bg-mobile: color-mix(in srgb, var(--ws-secondary) 60%, transparent);
-  --ws-caption-link-text: #FFB347;
-  --ws-card-bg: var(--ws-tertiary);
-  --ws-card-shadow: rgba(46, 26, 106, 0.12);
-  --ws-card-shadow-hover: color-mix(in srgb, var(--ws-primary) 25%, transparent);
+  --ws-caption-border: color-mix(in srgb, var(--ws-control-border) 18%, transparent);
+  --ws-caption-bg: color-mix(in srgb, var(--ws-dark-surface) 68%, transparent);
+  --ws-caption-bg-mobile: color-mix(in srgb, var(--ws-dark-surface) 60%, transparent);
+  --ws-caption-link-text: var(--ws-link-text);
+  --ws-card-bg: var(--ws-card-surface);
+  --ws-card-shadow: color-mix(in srgb, var(--ws-dark-surface) 12%, transparent);
+  --ws-card-shadow-hover: color-mix(in srgb, var(--ws-dark-surface) 25%, transparent);
   --ws-card-title-blur: rgba(0, 0, 0, 0.6);
-  --ws-card-subtitle-blur: color-mix(in srgb, var(--ws-highlight-text) 60%, transparent);
-  --ws-filter-border: #C0B2A8;
-  --ws-category-unselected: var(--ws-subtle-highlight);
-  --ws-filter-active-bg: var(--ws-highlight);
-  --ws-filter-active-text: var(--ws-header-text);
+  --ws-card-subtitle-blur: rgba(0, 0, 0, 0.6);
+  --ws-filter-border: var(--ws-control-border);
+  --ws-category-unselected: var(--ws-control-fill);
+  --ws-filter-active-bg: var(--ws-active-button);
+  --ws-filter-active-text: var(--ws-active-button-text);
 
-  /* Knowledge base: chapter underline and notices (other knowledge base colours are written as rules when set) */
-  --ws-kb-chapter-rule: var(--ws-gradient);
-  --ws-kb-notice-text: #666;
-  --ws-kb-notice-label: #fff;
+  /* Knowledge base: the chapter underline and the notices (Advanced: Knowledge Base notices) */
+  --ws-kb-chapter-rule: var(--ws-divider);
+  --ws-kb-notice-text: #666666;
+  --ws-kb-notice-label-text: #FFFFFF;
   --ws-kb-info-bar: #F0B37E;
   --ws-kb-info-bg: #FFF2DB;
   --ws-kb-warning-bar: rgba(217, 83, 79, 0.8);
@@ -137,13 +155,13 @@ blockquote > blockquote > blockquote {
     blockquote > blockquote > blockquote p:first-child:before {
       position: absolute;
       top: 2px;
-      color: var(--ws-kb-notice-label);
+      color: var(--ws-kb-notice-label-text);
       content: '';
       left: 10px; }
     blockquote > blockquote > blockquote p:first-child:after {
       position: absolute;
       top: 2px;
-      color: var(--ws-kb-notice-label);
+      color: var(--ws-kb-notice-label-text);
       left: 2rem;
       font-weight: bold;
       content: 'Info'; }
@@ -198,6 +216,8 @@ pre {
 textarea, input[type="email"], input[type="number"], input[type="password"], input[type="search"], input[type="tel"], input[type="text"], input[type="url"], input[type="color"], input[type="date"], input[type="datetime"], input[type="datetime-local"], input[type="month"], input[type="time"], input[type="week"], select[multiple=multiple] {
   background-color: var(--ws-input-bg);
   border: 1px solid var(--ws-input-border);
+  color: var(--ws-control-text);
+  border-radius: var(--ws-radius);
   box-shadow: inset 0 1px 3px var(--ws-input-inset); 
   width: 100%}
   textarea:hover, input[type="email"]:hover, input[type="number"]:hover, input[type="password"]:hover, input[type="search"]:hover, input[type="tel"]:hover, input[type="text"]:hover, input[type="url"]:hover, input[type="color"]:hover, input[type="date"]:hover, input[type="datetime"]:hover, input[type="datetime-local"]:hover, input[type="month"]:hover, input[type="time"]:hover, input[type="week"]:hover, select[multiple=multiple]:hover {
@@ -225,7 +245,7 @@ form input {
 /* Navigation bar */
 .ws-header {
   position: relative;
-  background: linear-gradient(180deg, var(--ws-secondary), var(--ws-primary));
+  background: linear-gradient(180deg, var(--ws-banner-top), var(--ws-banner-bottom));
 }
 
 .ws-header::after {
@@ -235,7 +255,7 @@ form input {
   right: 0;
   bottom: 0;
   height: 3px;
-  background: var(--ws-gradient);
+  background: var(--ws-divider);
 }
 
 .ws-header .uk-navbar-container:not(.uk-navbar-transparent) {
@@ -289,12 +309,12 @@ form input {
 }
 
 .ws-header .uk-navbar-nav > li > a {
-  color: var(--ws-secondary-text);
+  color: var(--ws-nav-text);
 }
 
 .ws-header .uk-navbar-nav > li > a:hover,
 .ws-header .uk-navbar-nav > li.uk-active > a {
-  color: var(--ws-primary-text);
+  color: var(--ws-nav-active-text);
 }
 
 /* The mobile menu button: an icon on the navigation bar */
@@ -313,7 +333,7 @@ form input {
   right: 15px;
   top: calc(50% + 0.8em);
   height: 2px;
-  background: var(--ws-accent);
+  background: var(--ws-selected-content);
   transform: scaleX(0);
   transition: transform var(--ws-duration) var(--ws-ease);
 }
@@ -329,26 +349,28 @@ form input {
 
 .ws-mobile-nav {
   padding: 10px 15px 18px;
-  background: var(--ws-primary);
+  background: var(--ws-banner-bottom);
 }
 
 .ws-mobile-nav .uk-nav-default > li > a {
-  color: var(--ws-secondary-text);
+  color: var(--ws-nav-text);
 }
 
 .ws-mobile-nav .uk-nav-default > li > a:hover,
 .ws-mobile-nav .uk-nav-default > li.uk-active > a {
-  color: var(--ws-primary-text);
+  color: var(--ws-nav-active-text);
 }
 
-/* After Dark toggle (grav-plugin-afterdark) in the navigation bar, or on narrow screens in the menu */
+/* After Dark toggle (grav-plugin-afterdark) in the navigation bar, or on narrow screens in the menu.
+   Its colours are the plugin's Toggle Colours settings (--afterdark-*); --ws-toggle-* are only set by
+   switch colours saved in this theme before those settings existed. */
 .ws-afterdark {
   padding: 0 0 0 15px;
 }
 
 :is(.ws-afterdark, .ws-mobile-nav__afterdark) .afterdark-toggle {
   gap: 10px;
-  color: var(--ws-secondary-text);
+  color: var(--afterdark-label, var(--ws-nav-text));
   font-size: 0.875rem;
   text-transform: uppercase;
   transition: opacity var(--ws-duration) var(--ws-ease);
@@ -372,26 +394,26 @@ form input {
 }
 
 :is(.ws-afterdark, .ws-mobile-nav__afterdark) .afterdark-toggle__track {
-  background-color: var(--ws-toggle-track);
+  background-color: var(--ws-toggle-track, var(--afterdark-track, #D9BF9738));
   transition: background-color 0.3s var(--ws-ease), box-shadow 0.3s var(--ws-ease);
 }
 
 :is(.ws-afterdark, .ws-mobile-nav__afterdark) .afterdark-toggle__knob {
-  background-color: var(--ws-subtle-highlight);
+  background-color: var(--afterdark-knob, var(--ws-control-text));
   transition: transform 0.3s var(--ws-ease);
 }
 
 :is(.ws-afterdark, .ws-mobile-nav__afterdark) #afterdark-show:checked ~ .afterdark-toggle__track {
-  background-color: var(--ws-accent);
-  box-shadow: 0 0 12px var(--ws-toggle-glow);
+  background-color: var(--afterdark-track-on, var(--ws-accent));
+  box-shadow: 0 0 12px var(--ws-toggle-glow, var(--afterdark-glow, transparent));
 }
 
 :is(.ws-afterdark, .ws-mobile-nav__afterdark) .afterdark-toggle:has(#afterdark-show:checked) {
-  color: var(--ws-primary-text);
+  color: var(--afterdark-label-on, var(--ws-nav-active-text));
 }
 
 :is(.ws-afterdark, .ws-mobile-nav__afterdark) .afterdark-toggle__input:focus-visible ~ .afterdark-toggle__track {
-  outline-color: var(--ws-highlight);
+  outline-color: var(--afterdark-focus, var(--ws-accent));
 }
 
 /* On narrow screens the switch sits in the menu (js/header.js moves it), in its own row under the
@@ -399,7 +421,7 @@ form input {
 .ws-mobile-nav__afterdark {
   margin-top: 12px;
   padding-top: 14px;
-  border-top: 1px solid color-mix(in srgb, var(--ws-secondary-text) 30%, transparent);
+  border-top: 1px solid var(--ws-footer-divider);
 }
 
 .ws-mobile-nav__afterdark:empty {
@@ -424,15 +446,16 @@ form input {
 /* Footer */
 .ws-footer {
   padding: 20px 0;
-  background: var(--ws-primary);
+  background: var(--ws-banner-bottom);
 }
 
 .ws-footer .uk-subnav > * > a {
-  color: var(--ws-secondary-text);
+  color: var(--ws-nav-text);
 }
 
-.ws-footer .uk-subnav > * > a:hover {
-  color: var(--ws-primary-text);
+.ws-footer .uk-subnav > * > a:hover,
+.ws-footer .uk-subnav > .uk-active > a {
+  color: var(--ws-nav-active-text);
 }
 
 .ws-footer .uk-subnav-divider > :nth-child(n+2):not(.uk-first-column)::before {
@@ -459,7 +482,7 @@ form input {
   display: block;
   aspect-ratio: 1;
   overflow: hidden;
-  background: var(--ws-secondary);
+  background: var(--ws-dark-surface);
 }
 
 .ws-gallery__item img,
@@ -495,7 +518,7 @@ form input {
   margin-left: 16px;
   padding: 14px 18px;
   border: 1px solid var(--ws-caption-border);
-  border-radius: 8px;
+  border-radius: var(--ws-radius);
   background: var(--ws-caption-bg);
   backdrop-filter: blur(6px);
 }
@@ -588,7 +611,7 @@ form input {
   display: block;
   width: 64px;
   height: 64px;
-  background: var(--ws-secondary);
+  background: var(--ws-dark-surface);
 }
 
 .ws-product__thumbs > * > ::after {
@@ -608,7 +631,7 @@ form input {
   right: 0;
   bottom: -4px;
   height: 2px;
-  background: var(--ws-accent);
+  background: var(--ws-selected-content);
   transform: scaleX(0);
   transition: transform var(--ws-duration) var(--ws-ease);
 }
@@ -705,14 +728,11 @@ form input {
   text-align: center;
 }
 
-/* The Front page's text: bold, about twice the size of other pages' (smaller on narrow screens, so a
-   heading still fits), outlined in Front Page Outline so it reads over any background. The outline is
-   drawn under the letters, so they keep their full shape. */
+/* The Front page's text: bold, and about twice the size of other pages' (smaller on narrow screens, so
+   a heading still fits). White and near-white text gets the same fine edge as elsewhere. */
 .ws-socials__content,
 .ws-socials__text {
   font-weight: 700;
-  -webkit-text-stroke: max(2px, 0.08em) var(--ws-front-outline);
-  paint-order: stroke fill;
 }
 
 .ws-socials__content {
@@ -924,7 +944,7 @@ a:hover, .uk-link:hover {
 
 ::selection {
   background: var(--ws-highlight);
-  color: var(--ws-header-text);
+  color: var(--ws-dark-surface);
 }
 
 :focus-visible {
@@ -932,50 +952,58 @@ a:hover, .uk-link:hover {
 }
 
 .uk-button {
+  border-radius: var(--ws-radius);
   transition: background-color var(--ws-duration) var(--ws-ease), color var(--ws-duration) var(--ws-ease), border-color var(--ws-duration) var(--ws-ease), box-shadow var(--ws-duration) var(--ws-ease);
 }
 
 .uk-button-primary {
   background-color: var(--ws-accent);
-  color: var(--ws-header-text);
+  color: var(--ws-dark-surface);
 }
 
 .uk-button-primary:hover,
 .uk-button-primary:focus {
   background-color: var(--ws-highlight);
-  color: var(--ws-header-text);
+  color: var(--ws-dark-surface);
   box-shadow: 0 4px 14px var(--ws-button-glow);
 }
 
 .uk-button-default {
-  border-color: var(--ws-primary);
+  border-color: var(--ws-control-border);
   color: var(--ws-link-text);
 }
 
 .uk-button-default:hover,
 .uk-button-default:focus {
-  background-color: var(--ws-subtle-highlight);
-  border-color: var(--ws-primary);
+  background-color: var(--ws-control-fill);
+  border-color: var(--ws-control-border);
   color: var(--ws-link-text);
 }
 
+/* Gallery category filters: bronze controls; the current category or sub-category (and the trail to
+   it) carries the Selected Content marker under its label. */
 .uk-subnav-pill > * > a,
 .uk-subnav-pill > * > :first-child {
-  color: var(--ws-body-text);
-  border-radius: 999px;
-  transition: background-color var(--ws-duration) var(--ws-ease), color var(--ws-duration) var(--ws-ease);
+  border: 1px solid var(--ws-control-border);
+  background-color: var(--ws-control-fill);
+  color: var(--ws-control-text);
+  border-radius: var(--ws-radius);
+  transition: background-color var(--ws-duration) var(--ws-ease), color var(--ws-duration) var(--ws-ease), border-color var(--ws-duration) var(--ws-ease);
 }
 
 .uk-subnav-pill > * > a:hover {
-  background-color: var(--ws-subtle-highlight);
-  color: var(--ws-link-text);
+  background-color: var(--ws-control-fill);
+  border-color: var(--ws-highlight);
+  color: var(--ws-highlight);
 }
 
 .uk-subnav-pill > .uk-active > a,
 .uk-subnav-pill > .ws-gallery-filter__trail > a,
 .uk-subnav-pill > .uk-active > :first-child {
-  background-color: var(--ws-primary);
-  color: var(--ws-primary-text);
+  background-color: var(--ws-control-fill);
+  color: var(--ws-header-text);
+  text-decoration: underline 2px var(--ws-selected-content);
+  text-underline-offset: 0.3em;
 }
 
 .uk-nav-default > li > a,
@@ -988,17 +1016,21 @@ a:hover, .uk-link:hover {
   color: var(--ws-highlight-text);
 }
 
+/* The current page in the Knowledge Base contents: Links colour, with the Selected Content marker. */
 .uk-nav-default > li.uk-active > a,
 .uk-nav-default .uk-nav-sub li.uk-active > a {
   color: var(--ws-link-text);
   font-weight: 600;
+  text-decoration: underline 2px var(--ws-selected-content);
+  text-underline-offset: 0.3em;
 }
 
 .uk-breadcrumb > * > * {
   color: var(--ws-body-text);
 }
 
-.uk-breadcrumb > :last-child > * {
+/* :is() matches UIkit's own rule for the current page (a span), so this colour wins. */
+.uk-breadcrumb > :last-child > :is(span, a:not([href]), *) {
   color: var(--ws-header-text);
 }
 
@@ -1037,10 +1069,31 @@ a:hover, .uk-link:hover {
 }
 
 .ws-product-modal--bg .ws-product-frame {
-  background: color-mix(in srgb, var(--ws-background) var(--ws-frame-opacity, 85%), transparent);
-  border-radius: 8px;
+  position: relative;
+  z-index: 0;
   padding-top: 30px;
   padding-bottom: 30px;
+}
+
+/* The fade into Page Background behind its text, feathered on every side.
+   The page's background rules (wingspread.php) give text over the site's image the same fade. */
+.ws-product-modal--bg .ws-product-frame::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--ws-feather));
+  z-index: -1;
+  pointer-events: none;
+  background: var(--ws-fade);
+  -webkit-mask: var(--ws-fade-mask);
+  mask: var(--ws-fade-mask);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* The fades reach past the text; nothing scrolls sideways for them. */
+.ws-main,
+.ws-product-modal .uk-modal-dialog {
+  overflow-x: clip;
 }
 
 .uk-slidenav {
@@ -1052,14 +1105,14 @@ a:hover, .uk-link:hover {
 }
 
 .pswp {
-  --pswp-bg: var(--ws-secondary);
-  --pswp-icon-color: var(--ws-subtle-highlight);
-  --pswp-icon-color-secondary: var(--ws-subtle-accent);
-  --pswp-icon-stroke-color: var(--ws-subtle-accent);
+  --pswp-bg: var(--ws-dark-surface);
+  --pswp-icon-color: var(--ws-control-text);
+  --pswp-icon-color-secondary: var(--ws-control-border);
+  --pswp-icon-stroke-color: var(--ws-control-border);
 }
 
 .pswp__dynamic-caption {
-  color: var(--ws-primary-text);
+  color: var(--ws-body-text);
 }
 
 .pswp__dynamic-caption a {

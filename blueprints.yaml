@@ -1,7 +1,7 @@
 name: Wingspread
 slug: wingspread
 type: theme
-version: 0.2.17
+version: 0.2.18
 description: "Wingspread is a portfolio, gallery, product and documentation theme for **Grav** CMS built with UIkit and PhotoSwipe"
 icon: list-alt
 author:
@@ -82,530 +82,264 @@ form:
       help: 'Underlines the site title in the navigation bar at all times. Disabled removes the underline, including on hover.'
     colors_section:
       type: section
-      title: 'Colours: Palette'
+      title: 'Colours'
       underline: true
-      text: 'The theme colours: backgrounds, borders, lines and icons. Text takes its colours from Colours: Fonts, never from these. The sections below override single parts; unchanged, they follow these colours.'
+      text: 'The site''s colours by role. Each picker starts at the colour the site uses now; clearing one returns it to the theme''s default. Colours for the After Dark switch are in the After Dark plugin''s settings, and Constellation Background has its own.'
       collapsible: true
       collapsed: true
       fields:
-        colors.primary:
-          type: colorpicker
-          label: 'Primary'
-          default: '#2E1A6A'
-          help: 'The bottom of the navigation bar, the mobile menu, the footer, default button borders and focused inputs.'
-        colors.secondary:
-          type: colorpicker
-          label: 'Secondary'
-          default: '#0A0A1A'
-          help: 'The top of the navigation bar and dark backgrounds: the lightbox, gallery tiles, card images and product thumbnails.'
-        colors.tertiary:
-          type: colorpicker
-          label: 'Tertiary'
-          default: '#FFFFFF'
-          help: 'Surfaces: product cards and form inputs.'
-        colors.background:
-          type: colorpicker
-          label: 'Background'
-          default: '#FFFAE4'
-          help: 'The page background, the frame behind text on a background image, and the product view.'
-        colors.highlight:
-          type: colorpicker
-          label: 'Highlight'
-          default: '#FFB347'
-          help: 'Primary button hover, pressed Products page filter buttons, text selection, the After Dark switch focus ring and the pressed lightbox caption button.'
-        colors.subtle_highlight:
-          type: colorpicker
-          label: 'Subtle Highlight'
-          default: '#FFF3C2'
-          help: 'Soft fills: inline code, default button hover, unselected Products page filter buttons, the After Dark switch knob, lightbox icons, and (blended) the switch track, footer divider and caption border.'
-        colors.accent:
-          type: colorpicker
-          label: 'Accent'
-          default: '#FF3D5A'
-          help: 'Primary buttons, the active navigation underline, the active product thumbnail, the After Dark switch when on, and focus rings.'
-        colors.subtle_accent:
-          type: colorpicker
-          label: 'Subtle Accent'
-          default: '#3A1A5A'
-          help: 'Scrollbar, lightbox icon outlines and the end of the gradient.'
-        colors.button_primary:
-          type: colorpicker
-          label: 'Button Primary'
-          default: '#2E1A6A'
-          help: 'Icons on light backgrounds: the close buttons, the docs previous/next arrows, icons in buttons, card store link icons and Front page UIkit icons. Default: Primary.'
-        colors.button_secondary:
-          type: colorpicker
-          label: 'Button Secondary'
-          default: '#FFF3C2'
-          help: 'Icons on dark backgrounds: the mobile menu button. Default: Subtle Highlight.'
-        colors.button_highlight:
-          type: colorpicker
-          label: 'Button Highlight'
-          default: '#FF3D5A'
-          help: 'Hovered icons. Default: Accent.'
-        background_image:
-          type: media
-          label: 'Global Background'
-          sources: [site, url]
-          help: 'Replaces the Background colour on every page and in the product view, except Docs and Chapter pages, from the Media library or a URL. A page''s Background Override (Options tab) replaces it on that page. Empty uses the Background colour.'
-        background_frame_opacity:
-          type: number
-          label: 'Background Frame Opacity'
-          append: '%'
-          default: 85
-          validate:
-            type: number
-            min: 0
-            max: 100
-          help: 'With a background image, the main area of a page with text sits in a frame of the Background colour at this opacity. Pages without text get no frame. 0 hides the frame.'
-    colors_fonts_section:
-      type: section
-      title: 'Colours: Fonts'
-      underline: true
-      text: 'Text colours. These colour only text; the theme colours are in Colours: Palette. An unchanged field is not saved and keeps the default given in its help.'
-      collapsible: true
-      collapsed: true
-      fields:
-        colors.primary_text:
-          type: colorpicker
-          label: 'Primary Text'
-          default: '#FFF3C2'
-          help: 'Text on Primary and Secondary: hovered and active navigation and footer links, lightbox captions and the After Dark label when on.'
-        colors.secondary_text:
-          type: colorpicker
-          label: 'Secondary Text'
-          default: '#C0B2A8'
-          help: 'Navigation, mobile menu and footer links, and the After Dark label.'
-        colors.branding_text:
-          type: colorpicker
-          label: 'Branding Text'
-          default: '#FFF3C2'
-          help: 'The site title in the navigation bar.'
-        colors.body_text:
-          type: colorpicker
-          label: 'Body Text'
-          default: '#54545F'
-          help: 'Body text, filter buttons, breadcrumbs and card store links.'
-        colors.header_text:
-          type: colorpicker
-          label: 'Header Text'
-          default: '#0A0A1A'
-          help: 'Heading 1, page titles, lead text, card titles and prices, and text on Highlight and Accent (primary buttons, pressed filter buttons, selected text).'
-        colors_subheader_section:
+        colors_surfaces_section:
           type: section
-          title: 'Subheader Text'
+          title: 'Surfaces'
+          fields:
+            colors.background:
+              type: colorpicker
+              label: 'Page Background'
+              default: '#121220'
+              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'background']
+              help: 'The page, and the colour beneath background images and fades.'
+            colors.card_surface:
+              type: colorpicker
+              label: 'Card Surface'
+              default: '#202443'
+              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'card_surface']
+              help: 'Product card bodies and code blocks.'
+            colors.dark_surface:
+              type: colorpicker
+              label: 'Dark Surface'
+              default: '#121E29'
+              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'dark_surface']
+              help: 'Media backdrops, the lightbox, and dark text on bright Accent or Highlight fills (primary buttons, selected text, the pressed filters checkmark).'
+        colors_controls_section:
+          type: section
+          title: 'Controls'
+          fields:
+            colors.control_fill:
+              type: colorpicker
+              label: 'Control Fill'
+              default: '#352B28'
+              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'control_fill']
+              help: 'Search, price fields, the sort menu, unselected categories and Free only, gallery category buttons and inline code.'
+            colors.control_border:
+              type: colorpicker
+              label: 'Control Border'
+              default: '#D9BF97'
+              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'control_border']
+              help: 'Resting input and filter outlines, scrollbars and subdued trim such as the footer divider.'
+            colors.control_text:
+              type: colorpicker
+              label: 'Control Text'
+              default: '#D9BF97'
+              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'control_text']
+              help: 'Resting labels, placeholders and arrows on controls, and lightbox icons.'
+            colors.active_button:
+              type: colorpicker
+              label: 'Active Button Colour'
+              default: '#AD8753'
+              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'active_button']
+              help: 'The fill of pressed and selected filters.'
+            colors.active_button_text:
+              type: colorpicker
+              label: 'Active Button Text'
+              default: '#FFFFFF'
+              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'active_button_text']
+              help: 'The label on pressed filters. White on the default antique gold measures about 3.3:1; #8B673D as the Active Button Colour gives about 5.1:1 (WCAG AA for normal text).'
+        colors_accents_section:
+          type: section
+          title: 'Accents'
+          fields:
+            colors.accent:
+              type: colorpicker
+              label: 'Accent'
+              default: '#EAB308'
+              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'accent']
+              help: 'Primary actions and focus indicators.'
+            colors.highlight:
+              type: colorpicker
+              label: 'Highlight'
+              default: '#FEE78A'
+              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'highlight']
+              help: 'Primary button hover and text selection.'
+            colors.selected_content:
+              type: colorpicker
+              label: 'Selected Content'
+              default: '#FF3D5A'
+              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'selected_content']
+              help: 'The marker for the current page, category or subcategory: the navigation underline, gallery categories, the active product thumbnail and the Knowledge Base contents.'
+            colors.detail_accent:
+              type: colorpicker
+              label: 'Detail Accent'
+              default: '#BA4438'
+              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'detail_accent']
+              help: 'The small rules beside the Products filter headings.'
+        colors_text_section:
+          type: section
+          title: 'Text'
+          text: 'White and near-white text outside the navigation bar gets a fine black edge so it reads over any background.'
+          fields:
+            colors.body_text:
+              type: colorpicker
+              label: 'Body Text'
+              default: '#E3E3DB'
+              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'body_text']
+              help: 'Body copy, card descriptions and lightbox captions.'
+            colors.header_text:
+              type: colorpicker
+              label: 'Headings'
+              default: '#E3E3DB'
+              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'header_text']
+              help: 'Headings 1 to 6, product titles and prices, and filter headings.'
+            colors.link_text:
+              type: colorpicker
+              label: 'Links'
+              default: '#C5ADD2'
+              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'link_text']
+              help: 'Content links, front page link labels and icons.'
+            colors.highlight_text:
+              type: colorpicker
+              label: 'Link Hover & Emphasis'
+              default: '#E3E3DB'
+              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'highlight_text']
+              help: 'Link hover, inline code and emphasized text.'
+            colors.nav_text:
+              type: colorpicker
+              label: 'Navigation Text'
+              default: '#FEE78A'
+              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'nav_text']
+              help: 'The site title, navigation and footer links, and the mobile menu button.'
+            colors.nav_active_text:
+              type: colorpicker
+              label: 'Active Navigation Text'
+              default: '#EAB308'
+              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'nav_active_text']
+              help: 'Active and hovered navigation and footer links.'
+        colors_banner_section:
+          type: section
+          title: 'Banner gradient'
+          text: 'The navigation bars background runs from Banner Top to Banner Bottom. The divider under it has its own colours, so changing the background doesnt recolour it.'
           collapsible: true
           collapsed: true
           fields:
-            colors.header2_text:
+            colors.banner_top:
               type: colorpicker
-              label: 'Header 2 Text'
-              default: '#0A0A1A'
-              help: 'Heading 2.'
-            colors.header3_text:
+              label: 'Banner Top'
+              default: '#0E0B23'
+              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'banner_top']
+              help: 'The top of the navigation bar.'
+            colors.banner_bottom:
               type: colorpicker
-              label: 'Header 3 Text'
-              default: '#0A0A1A'
-              help: 'Heading 3.'
-            colors.header4_text:
+              label: 'Banner Bottom'
+              default: '#2C1966'
+              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'banner_bottom']
+              help: 'The bottom of the navigation bar, the mobile menu and the footer.'
+            divider_stops:
+              type: list
+              label: 'Divider'
+              style: vertical
+              collapsed: false
+              help: 'The 3px line under the navigation bar, left to right, also used for the Knowledge Base chapter underline. Each colour sits at its position, measured from the left edge (0 to 100%). The stops are sorted by position; at least two are needed, otherwise the default stops are used.'
+              data-default@: '\Grav\Theme\Wingspread::dividerDefault'
+              fields:
+                .color:
+                  type: colorpicker
+                  label: 'Colour'
+                  validate:
+                    required: true
+                .position:
+                  type: number
+                  label: 'Position'
+                  append: '%'
+                  validate:
+                    type: number
+                    min: 0
+                    max: 100
+                    required: true
+        colors_background_section:
+          type: section
+          title: 'Background Images'
+          fields:
+            background_image:
+              type: media
+              label: 'Global Background'
+              sources: [site, url]
+              help: 'Shown behind every page and the product view, except Docs and Chapter pages, from the Media library or a URL. A page''s Background setting (Options tab) can use its own Background Override image instead, or none. Empty shows Page Background.'
+            background_frame_opacity:
+              type: number
+              label: 'Background Fade Strength'
+              append: '%'
+              default: 85
+              validate:
+                type: number
+                min: 0
+                max: 100
+              help: 'Where text sits over a background image, the image fades into Page Background behind it: at the sides on wide screens, from the top on phones. This is how much Page Background shows there. 0 turns the fade off.'
+        colors_kb_section:
+          type: section
+          title: 'Advanced: Knowledge Base notices'
+          text: 'The Info, Warning, Note and Tip notices on Docs and Chapter pages, which have their own coloured surfaces. Everything else on those pages follows the colours above.'
+          collapsible: true
+          collapsed: true
+          fields:
+            colors.kb_notice_text:
               type: colorpicker
-              label: 'Header 4 Text'
-              default: '#0A0A1A'
-              help: 'Heading 4.'
-            colors.header5_text:
+              label: 'Notice Body Text'
+              default: '#666666'
+              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'kb_notice_text']
+              help: 'The text of every notice.'
+            colors.kb_notice_label_text:
               type: colorpicker
-              label: 'Header 5 Text'
-              default: '#0A0A1A'
-              help: 'Heading 5.'
-            colors.header6_text:
+              label: 'Notice Label Text'
+              default: '#FFFFFF'
+              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'kb_notice_label_text']
+              help: 'The notices name on its stripe.'
+            colors.kb_info_bar:
               type: colorpicker
-              label: 'Header 6 Text'
-              default: '#0A0A1A'
-              help: 'Heading 6.'
-        colors.highlight_text:
-          type: colorpicker
-          label: 'Highlight Text'
-          default: '#C2304A'
-          help: 'Link hover, subtitles (card subtitles) and inline code.'
-        colors.link_text:
-          type: colorpicker
-          label: 'Link Text'
-          default: '#2E1A6A'
-          help: 'Links, including the text under the Front page icons, default button text and the close button.'
-        colors.front_outline:
-          type: colorpicker
-          label: 'Front Page Outline'
-          default: '#FFFFFF'
-          help: 'The outline round the Front page''s text (its content and the text under the icons), which keeps it readable over a background.'
-        colors.default_text:
-          type: colorpicker
-          label: 'Default Text'
-          default: '#54545F'
-          help: 'Override: the root text colour, under Body Text and the settings above. Default: Body Text.'
-        colors.code_text:
-          type: colorpicker
-          label: 'Code Text'
-          default: '#C2304A'
-          help: 'Override: inline code and code blocks; takes precedence over Inline Code Text and Code Block Text. Default: Highlight Text inline, Link Text in blocks.'
-        colors.navbar_text:
-          type: colorpicker
-          label: 'Navigation Bar Text'
-          default: '#C0B2A8'
-          help: 'Override: navigation links, the mobile menu links and the After Dark label. Hover and the active link stay Primary Text. Default: Secondary Text.'
-        colors.footer_text:
-          type: colorpicker
-          label: 'Footer Text'
-          default: '#C0B2A8'
-          help: 'Override: footer links; hover stays Primary Text. Default: Secondary Text.'
-        colors.button_text:
-          type: colorpicker
-          label: 'Button Text'
-          default: '#0A0A1A'
-          help: 'Override: the text of every button. Default: Header Text on primary buttons, Link Text on default buttons.'
-        colors.card_text:
-          type: colorpicker
-          label: 'Product Card Text'
-          default: '#0A0A1A'
-          help: 'Override: card title, subtitle and price. Default: Header Text title and price, Highlight Text subtitle.'
-    colors_content_section:
-      type: section
-      title: 'Colours: Content'
-      underline: true
-      text: 'An unchanged field is not saved and keeps the default given in its help.'
-      collapsible: true
-      collapsed: true
-      fields:
-        colors.blockquote_text:
-          type: colorpicker
-          default: '#999999'
-          label: 'Blockquote Text'
-          help: 'Default: #999.'
-        colors.blockquote_cite_text:
-          type: colorpicker
-          default: '#666666'
-          label: 'Blockquote Citation Text'
-          help: 'Default: #666.'
-        colors.inline_code_bg:
-          type: colorpicker
-          default: '#FFF3C2'
-          label: 'Inline Code Background'
-          help: 'Default: Subtle Highlight.'
-        colors.inline_code_text:
-          type: colorpicker
-          default: '#C2304A'
-          label: 'Inline Code Text'
-          help: 'Default: Highlight Text.'
-        colors.code_block_bg:
-          type: colorpicker
-          default: '#F6F6F6'
-          label: 'Code Block Background'
-          help: 'Default: #f6f6f6.'
-        colors.code_block_border:
-          type: colorpicker
-          default: '#DDDDDD'
-          label: 'Code Block Border'
-          help: 'Default: #ddd.'
-        colors.code_block_text:
-          type: colorpicker
-          default: '#2E1A6A'
-          label: 'Code Block Text'
-          help: 'Default: Link Text.'
-    colors_forms_section:
-      type: section
-      title: 'Colours: Forms'
-      underline: true
-      text: 'An unchanged field is not saved and keeps the default given in its help.'
-      collapsible: true
-      collapsed: true
-      fields:
-        colors.input_bg:
-          type: colorpicker
-          default: '#FFFFFF'
-          label: 'Input Background'
-          help: 'Default: Tertiary.'
-        colors.input_border:
-          type: colorpicker
-          default: '#DDDDDD'
-          label: 'Input Border'
-          help: 'Default: #ddd.'
-        colors.input_border_hover:
-          type: colorpicker
-          default: '#C4C4C4'
-          label: 'Input Border Hover'
-          help: 'Default: #c4c4c4.'
-        colors.input_border_focus:
-          type: colorpicker
-          default: '#2E1A6A'
-          label: 'Input Border Focus'
-          help: 'Default: Primary.'
-        colors.input_focus_glow:
-          type: colorpicker
-          default: '#FF3D5A80'
-          label: 'Input Focus Glow'
-          help: 'Default: Accent at 50%.'
-        colors.input_inset:
-          type: colorpicker
-          default: '#0000000F'
-          label: 'Input Inner Shadow'
-          help: 'Default: black at 6%.'
-        colors.required_text:
-          type: colorpicker
-          default: '#F3443F'
-          label: 'Required Marker Text'
-          help: 'Default: #F3443F.'
-        colors.button_glow:
-          type: colorpicker
-          default: '#FF3D5A40'
-          label: 'Primary Button Hover Glow'
-          help: 'Default: Accent at 25%.'
-    colors_header_footer_media_section:
-      type: section
-      title: 'Colours: Header, Footer and Media'
-      underline: true
-      text: 'An unchanged field is not saved and keeps the default given in its help.'
-      collapsible: true
-      collapsed: true
-      fields:
-        colors.toggle_track:
-          type: colorpicker
-          default: '#FFF3C238'
-          label: 'After Dark Switch Track'
-          help: 'Default: Subtle Highlight at 22%.'
-        colors.toggle_glow:
-          type: colorpicker
-          default: '#FF3D5A73'
-          label: 'After Dark Switch Glow'
-          help: 'Default: Accent at 45%.'
-        colors.footer_divider:
-          type: colorpicker
-          default: '#FFF3C24D'
-          label: 'Footer Divider'
-          help: 'Default: Subtle Highlight at 30%.'
-        colors.scrollbar:
-          type: colorpicker
-          default: '#3A1A5A73'
-          label: 'Scrollbar'
-          help: 'Default: Subtle Accent at 45%.'
-        colors.play_icon:
-          type: colorpicker
-          default: '#FFFFFF'
-          label: 'Video Play Icon'
-          help: 'Default: #fff.'
-        colors.thumb_overlay:
-          type: colorpicker
-          default: '#FFFAE473'
-          label: 'Product Thumbnail Overlay'
-          help: 'Default: Background at 45%.'
-        colors.caption_border:
-          type: colorpicker
-          default: '#FFF3C22E'
-          label: 'Lightbox Caption Border'
-          help: 'Default: Subtle Highlight at 18%.'
-        colors.caption_bg:
-          type: colorpicker
-          default: '#0A0A1AAD'
-          label: 'Lightbox Caption Background'
-          help: 'Default: Secondary at 68%.'
-        colors.caption_bg_mobile:
-          type: colorpicker
-          default: '#0A0A1A99'
-          label: 'Lightbox Caption Background (Mobile)'
-          help: 'Default: Secondary at 60%.'
-        colors.caption_link_text:
-          type: colorpicker
-          default: '#FFB347'
-          label: 'Lightbox Caption Link Text'
-          help: 'Links in lightbox captions. Default: #FFB347.'
-    colors_product_cards_section:
-      type: section
-      title: 'Colours: Product Cards'
-      underline: true
-      text: 'An unchanged field is not saved and keeps the default given in its help.'
-      collapsible: true
-      collapsed: true
-      fields:
-        colors.card_bg:
-          type: colorpicker
-          default: '#FFFFFF'
-          label: 'Card Background'
-          help: 'Default: Tertiary.'
-        colors.card_shadow:
-          type: colorpicker
-          default: '#2E1A6A1F'
-          label: 'Card Shadow'
-          help: 'Resting shadow. Default: Primary at 12%.'
-        colors.card_shadow_hover:
-          type: colorpicker
-          default: '#2E1A6A40'
-          label: 'Card Hover Shadow'
-          help: 'Default: Primary at 25%.'
-        colors.card_title_blur:
-          type: colorpicker
-          default: '#00000099'
-          label: 'Card Title Hover Blur'
-          help: 'Default: black at 60%.'
-        colors.card_subtitle_blur:
-          type: colorpicker
-          default: '#C2304A99'
-          label: 'Card Subtitle Hover Blur'
-          help: 'Default: Highlight Text at 60%.'
-        colors.filter_border:
-          type: colorpicker
-          default: '#C0B2A8'
-          label: 'Filter Button Border'
-          help: 'Store filter buttons. Default: #C0B2A8.'
-        colors.category_unselected:
-          type: colorpicker
-          label: 'Category Unselected'
-          help: 'The fill of unpressed store filter buttons. Default: Subtle Highlight.'
-        colors.filter_active_bg:
-          type: colorpicker
-          label: 'Active Filter Background'
-          help: 'Pressed store filter buttons. Default: Highlight.'
-        colors.filter_active_text:
-          type: colorpicker
-          label: 'Active Filter Text'
-          help: 'Text on pressed store filter buttons. Default: Header Text.'
-        colors.product_text_bg:
-          type: colorpicker
-          label: 'Text Body Background'
-          help: 'Background behind the text of the maximized product view (title, description and store buttons). Default: none.'
-        product_text_transparency:
-          type: number
-          label: 'Text Body Transparency'
-          append: '%'
-          default: 0
-          validate:
-            min: 0
-            max: 100
-          help: 'For the maximized product view: how see-through the Text Body Background is, from 0 (solid) to 100 (invisible).'
-    colors_knowledge_base_section:
-      type: section
-      title: 'Colours: Knowledge Base'
-      underline: true
-      text: 'Docs and chapter pages, and the Info, Warning, Note and Tip notices. An unchanged field is not saved and keeps the default given in its help.'
-      collapsible: true
-      collapsed: true
-      fields:
-        colors.kb_bg:
-          type: colorpicker
-          default: '#00000000'
-          label: 'Background'
-          help: 'Default: transparent (Background shows through).'
-        colors.kb_body_text:
-          type: colorpicker
-          default: '#54545F'
-          label: 'Body Text'
-          help: 'Default: Body Text.'
-        colors.kb_header_text:
-          type: colorpicker
-          default: '#0A0A1A'
-          label: 'Header Text'
-          help: 'Default: Header Text.'
-        colors.kb_link_text:
-          type: colorpicker
-          default: '#2E1A6A'
-          label: 'Link Text'
-          help: 'Default: Link Text.'
-        colors.kb_link_hover_text:
-          type: colorpicker
-          default: '#C2304A'
-          label: 'Link Hover Text'
-          help: 'Default: Highlight Text.'
-        colors.kb_home_text:
-          type: colorpicker
-          default: '#0A0A1A'
-          label: 'Sidebar Home Link Text'
-          help: 'Default: Header Text.'
-        colors.kb_sidebar_text:
-          type: colorpicker
-          default: '#54545F'
-          label: 'Sidebar Link Text'
-          help: 'Default: Body Text.'
-        colors.kb_sidebar_hover_text:
-          type: colorpicker
-          default: '#C2304A'
-          label: 'Sidebar Link Hover Text'
-          help: 'Default: Highlight Text.'
-        colors.kb_sidebar_active_text:
-          type: colorpicker
-          default: '#2E1A6A'
-          label: 'Sidebar Active Link Text'
-          help: 'Default: Link Text.'
-        colors.kb_breadcrumb_text:
-          type: colorpicker
-          default: '#54545F'
-          label: 'Breadcrumb Text'
-          help: 'Default: Body Text.'
-        colors.kb_breadcrumb_current_text:
-          type: colorpicker
-          default: '#0A0A1A'
-          label: 'Breadcrumb Current Page Text'
-          help: 'Default: Header Text.'
-        colors.kb_pagination_text:
-          type: colorpicker
-          default: '#2E1A6A'
-          label: 'Previous/Next Link Text'
-          help: 'Default: Link Text.'
-        colors.kb_chapter_title_text:
-          type: colorpicker
-          default: '#0A0A1A'
-          label: 'Chapter Title Text'
-          help: 'Default: Header Text.'
-        colors.kb_chapter_rule:
-          type: colorpicker
-          label: 'Chapter Title Underline'
-          help: 'Default: the palette gradient.'
-        colors.kb_notice_text:
-          type: colorpicker
-          default: '#666666'
-          label: 'Notice Text'
-          help: 'Default: #666.'
-        colors.kb_notice_label_text:
-          type: colorpicker
-          default: '#FFFFFF'
-          label: 'Notice Label Text'
-          help: 'Default: #fff.'
-        colors.kb_info_bar:
-          type: colorpicker
-          default: '#F0B37E'
-          label: 'Info Notice Bar'
-          help: 'Default: #F0B37E.'
-        colors.kb_info_bg:
-          type: colorpicker
-          default: '#FFF2DB'
-          label: 'Info Notice Background'
-          help: 'Default: #FFF2DB.'
-        colors.kb_warning_bar:
-          type: colorpicker
-          default: '#D9534FCC'
-          label: 'Warning Notice Bar'
-          help: 'Default: rgba(217, 83, 79, 0.8).'
-        colors.kb_warning_bg:
-          type: colorpicker
-          default: '#FAE2E2'
-          label: 'Warning Notice Background'
-          help: 'Default: #FAE2E2.'
-        colors.kb_note_bar:
-          type: colorpicker
-          default: '#6AB0DE'
-          label: 'Note Notice Bar'
-          help: 'Default: #6AB0DE.'
-        colors.kb_note_bg:
-          type: colorpicker
-          default: '#E7F2FA'
-          label: 'Note Notice Background'
-          help: 'Default: #E7F2FA.'
-        colors.kb_tip_bar:
-          type: colorpicker
-          default: '#5CB85CCC'
-          label: 'Tip Notice Bar'
-          help: 'Default: rgba(92, 184, 92, 0.8).'
-        colors.kb_tip_bg:
-          type: colorpicker
-          default: '#E6F9E6'
-          label: 'Tip Notice Background'
-          help: 'Default: #E6F9E6.'
+              label: 'Info Stripe'
+              default: '#F0B37E'
+              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'kb_info_bar']
+              help: 'The stripe of Info notices.'
+            colors.kb_info_bg:
+              type: colorpicker
+              label: 'Info Background'
+              default: '#FFF2DB'
+              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'kb_info_bg']
+              help: 'The background of Info notices.'
+            colors.kb_warning_bar:
+              type: colorpicker
+              label: 'Warning Stripe'
+              default: '#D9534FCC'
+              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'kb_warning_bar']
+              help: 'The stripe of Warning notices.'
+            colors.kb_warning_bg:
+              type: colorpicker
+              label: 'Warning Background'
+              default: '#FAE2E2'
+              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'kb_warning_bg']
+              help: 'The background of Warning notices.'
+            colors.kb_note_bar:
+              type: colorpicker
+              label: 'Note Stripe'
+              default: '#6AB0DE'
+              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'kb_note_bar']
+              help: 'The stripe of Note notices.'
+            colors.kb_note_bg:
+              type: colorpicker
+              label: 'Note Background'
+              default: '#E7F2FA'
+              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'kb_note_bg']
+              help: 'The background of Note notices.'
+            colors.kb_tip_bar:
+              type: colorpicker
+              label: 'Tip Stripe'
+              default: '#5CB85CCC'
+              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'kb_tip_bar']
+              help: 'The stripe of Tip notices.'
+            colors.kb_tip_bg:
+              type: colorpicker
+              label: 'Tip Background'
+              default: '#E6F9E6'
+              data-default@: ['\Grav\Theme\Wingspread::colorDefault', 'kb_tip_bg']
+              help: 'The background of Tip notices.'
     fonts_section:
       type: section
       title: Fonts

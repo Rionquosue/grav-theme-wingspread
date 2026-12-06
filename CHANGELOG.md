@@ -1,3 +1,20 @@
+# v0.2.18
+## 12/06/2026
+
+1. [](#new)
+    * A new palette by default: near-black ink violet page, midnight blue cards, dark bronze controls, warm cream text and antique-gold pressed filters, under a purple navigation bar
+    * One **Colours** section replaces the seven colour sections: Surfaces, Controls, Accents and Text, a **Banner gradient** dropdown (Banner Top and Bottom, and the divider as a list of colour stops, each with its own position), Background Images and an **Advanced: Knowledge Base notices** dropdown
+    * White and near-white text outside the navigation bar gets a very fine black edge
+    * Pressed filters show a checkmark; the current page, category and contents entry carry a Selected Content marker; filter headings have a small Detail Accent rule
+2. [](#improved)
+    * **Background Fade Strength** (formerly Background Frame Opacity, same value): text over a background image sits on a fade into Page Background, feathered on every side, instead of a frame
+    * Cards, buttons, controls and panels have barely rounded corners (3px), so they read as square
+    * The After Dark switch takes its colours from the After Dark plugin's new Toggle Colours settings
+    * Colours saved by earlier versions are kept: changed ones carry over to their new role or stay on their own part, and ones left at their old defaults give way to the new palette. Nothing in the site's settings is rewritten
+3. [](#bugfix)
+    * The current page in a breadcrumb takes the Headings colour (UIkit's grey won before)
+    * The Knowledge Base Notice Label Text colour now applies
+
 # v0.2.17
 ## 12/06/2026
 
