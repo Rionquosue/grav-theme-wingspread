@@ -1,3 +1,9 @@
+# Unreleased
+
+1. [](#improved)
+    * Unpressed Products page filter buttons are filled with Subtle Highlight, so they look clickable; the override is **Category Unselected** (Colours: Product Cards), which replaces the Button Background palette field
+    * The theme's CSS and JavaScript links carry its version (`?v=`), so browsers fetch the new files after an update
+
 # v0.2.14
 ## 12/04/2026
 

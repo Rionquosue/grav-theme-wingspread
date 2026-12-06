@@ -10,5 +10,5 @@
 
 {% block javascripts %}
   {{ parent() }}
-  {% do assets.addJsModule('theme://js/product.js') %}
+  {% do assets.addJsModule('theme://js/product.js?v=' ~ theme_version()) %}
 {% endblock %}

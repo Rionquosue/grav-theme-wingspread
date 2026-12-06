@@ -223,7 +223,7 @@ opacity: 0.6;
   padding: 4px 12px;
   border: 1px solid var(--ws-filter-border);
   border-radius: 999px;
-  background: var(--ws-button-bg);
+  background: var(--ws-category-unselected);
   color: var(--ws-body-text);
   font: inherit;
   font-size: 14px;

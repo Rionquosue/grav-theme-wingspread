@@ -91,7 +91,7 @@ form:
           type: colorpicker
           label: 'Tertiary'
           default: '#FFFFFF'
-          help: 'Surfaces: product cards, form inputs and, unless Button Background is set, the Products page filter buttons.'
+          help: 'Surfaces: product cards and form inputs.'
         colors.background:
           type: colorpicker
           label: 'Background'
@@ -106,7 +106,7 @@ form:
           type: colorpicker
           label: 'Subtle Highlight'
           default: '#FFF3C2'
-          help: 'Soft fills: inline code, default button and filter hover, the After Dark switch knob, lightbox icons, and (blended) the switch track, footer divider and caption border.'
+          help: 'Soft fills: inline code, default button hover, unselected Products page filter buttons, the After Dark switch knob, lightbox icons, and (blended) the switch track, footer divider and caption border.'
         colors.accent:
           type: colorpicker
           label: 'Accent'
@@ -132,10 +132,6 @@ form:
           label: 'Button Highlight'
           default: '#FF3D5A'
           help: 'Hovered icons. Default: Accent.'
-        colors.button_bg:
-          type: colorpicker
-          label: 'Button Background'
-          help: 'The body of the Products page filter buttons. Empty uses Tertiary; pressed buttons use Highlight.'
         background_image:
           type: media
           label: 'Global Background'
@@ -442,6 +438,10 @@ form:
           default: '#C0B2A8'
           label: 'Filter Button Border'
           help: 'Store filter buttons. Default: #C0B2A8.'
+        colors.category_unselected:
+          type: colorpicker
+          label: 'Category Unselected'
+          help: 'The fill of unpressed store filter buttons. Default: Subtle Highlight.'
         colors.filter_active_bg:
           type: colorpicker
           label: 'Active Filter Background'

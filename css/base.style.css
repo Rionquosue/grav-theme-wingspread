@@ -62,7 +62,7 @@
   --ws-card-title-blur: rgba(0, 0, 0, 0.6);
   --ws-card-subtitle-blur: color-mix(in srgb, var(--ws-highlight-text) 60%, transparent);
   --ws-filter-border: #C0B2A8;
-  --ws-button-bg: var(--ws-tertiary);
+  --ws-category-unselected: var(--ws-subtle-highlight);
   --ws-filter-active-bg: var(--ws-highlight);
   --ws-filter-active-text: var(--ws-header-text);
 
