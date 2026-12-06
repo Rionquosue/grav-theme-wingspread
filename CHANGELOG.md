@@ -1,3 +1,9 @@
+# v0.2.21
+## 12/06/2026
+
+1. [](#improved)
+    * The Front page's link labels get the fine black edge too, at Body Outline, whatever their colour
+
 # v0.2.20
 ## 12/06/2026
 

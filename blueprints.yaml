@@ -1,7 +1,7 @@
 name: Wingspread
 slug: wingspread
 type: theme
-version: 0.2.20
+version: 0.2.21
 description: "Wingspread is a portfolio, gallery, product and documentation theme for **Grav** CMS built with UIkit and PhotoSwipe"
 icon: list-alt
 author:
@@ -216,7 +216,7 @@ form:
                 min: 0
                 max: 5
                 step: 0.1
-              help: 'The width of the same edge on all other white and near-white text: body copy, descriptions, links and control labels. 0 turns it off.'
+              help: 'The width of the same edge on all other white and near-white text (body copy, descriptions, links and control labels) and on the Front page''s link labels, whatever their colour. 0 turns it off.'
         colors_banner_section:
           type: section
           title: 'Banner gradient'

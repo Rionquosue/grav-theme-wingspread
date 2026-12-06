@@ -731,6 +731,9 @@ form input {
   overflow-wrap: anywhere;
   font-size: calc(clamp(1.1rem, 4.5vw, 1.75rem) - var(--ws-size-step));
   text-align: center;
+  /* The white-text edge, whatever the link colour, at Body Outline */
+  -webkit-text-stroke: var(--ws-outline-body) rgb(0 0 0 / 45%);
+  paint-order: stroke fill;
 }
 
 /* The Front page's text: bold, and about twice the size of other pages' (smaller on narrow screens, so
