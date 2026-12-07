@@ -439,35 +439,34 @@ class Wingspread extends Theme
      * keeps it readable (on phones, above the copy where the artwork sits, and below it). A product's own Background Override is set on its product view as
      * --ws-product-bg (see products.html.twig) and replaces the page's image there.
      */
-    public function backgroundCss(): string
-    {
-        $strength = $this->grav['config']->get('themes.wingspread.background_frame_opacity', 85);
-        $strength = is_numeric($strength) ? max(0, min(100, 0 + $strength)) : 85;
-        $css = ":root { --ws-frame-opacity: {$strength}%; }";
+public function backgroundCss(): string
+{
+    $strength = $this->grav['config']->get('themes.wingspread.background_frame_opacity', 85);
+    $strength = is_numeric($strength) ? max(0, min(100, 0 + $strength)) : 85;
+    $css = ":root { --ws-frame-opacity: {$strength}%; }";
 
-        $image = $this->backgroundUrl();
-        if ($image === null) {
-            return $css;
-        }
-        $url = '"' . addcslashes($image, "\"\\\n\r") . '"';
-
-        // The Front page has no fade: its text has its own edge (base.style.css). The Products page
-        // fades behind its title, intro and filters only, so the cards sit on the image.
-        $faded = '.ws-main--text > .uk-section:not(.ws-socials):not(.ws-store-page) > .uk-container, .ws-product-modal .ws-product-frame, .ws-store__title, .ws-store__intro > *, .ws-store__filters';
-
-        return $css . "\nbody, .wrapper { background: transparent; }\n"
-            . "body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: url({$url}) center / cover no-repeat; pointer-events: none; }\n"
-            . "@media (max-width: 959px) {\n"
-            . "  body { position: relative; }\n"
-            . "  body::before { position: absolute; inset: 0 0 auto; height: 100vh; height: 100lvh; }\n"
-            . "}\n"
-            . ".ws-product-modal .uk-modal-dialog { background: var(--ws-product-bg, url({$url})) center / cover no-repeat fixed, var(--ws-background); }\n"
-            . ".ws-product-modal .uk-modal-close-full { background: transparent; }\n"
-            . ".ws-product-modal .ws-product-frame { padding-top: 30px; padding-bottom: 30px; }\n"
-            . ".ws-store__intro > * { width: fit-content; max-width: 100%; }\n"
-            . ":is({$faded}) { position: relative; z-index: 0; }\n"
-            . ":is({$faded})::before { " . self::FADE . ' }';
+    $image = $this->backgroundUrl();
+    if ($image === null) {
+        return $css;
     }
+    $url = '"' . addcslashes($image, "\"\\\n\r") . '"';
+
+    // The Front page uses outlined text. On Products, only the title, intro and filters get a fade.
+    $faded = '.ws-main--text > .uk-section:not(.ws-socials):not(.ws-store-page) > .uk-container, .ws-product-modal .ws-product-frame, .ws-store__title, .ws-store__intro > *, .ws-store__filters';
+
+    return $css . "\nbody, .wrapper { background: transparent; }\n"
+        . "body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: url({$url}) center / cover no-repeat; pointer-events: none; }\n"
+        . "@media (max-width: 959px) {\n"
+        . "  body { position: relative; }\n"
+        . "  body::before { position: absolute; inset: 0 0 auto; margin-inline: auto; width: 100%; max-width: 100%; height: 100vh; height: 100dvh; max-height: 100%; background-position: center; }\n"
+        . "}\n"
+        . ".ws-product-modal .uk-modal-dialog { background: var(--ws-product-bg, url({$url})) center / cover no-repeat fixed, var(--ws-background); }\n"
+        . ".ws-product-modal .uk-modal-close-full { background: transparent; }\n"
+        . ".ws-product-modal .ws-product-frame { padding-top: 30px; padding-bottom: 30px; }\n"
+        . ".ws-store__intro > * { width: fit-content; max-width: 100%; }\n"
+        . ":is({$faded}) { position: relative; z-index: 0; }\n"
+        . ":is({$faded})::before { " . self::FADE . ' }';
+}
 
     /**
      * The fade behind text over a background image: Page Background, reaching a feather's width past
