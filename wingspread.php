@@ -458,7 +458,7 @@ public function backgroundCss(): string
         . "body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: url({$url}) center / cover no-repeat; pointer-events: none; }\n"
         . "@media (max-width: 959px) {\n"
         . "  body { position: relative; }\n"
-        . "  body::before { position: absolute; inset: 0 0 auto; margin-inline: auto; width: 100%; max-width: 100%; height: 100vh; height: 100dvh; max-height: 100%; background-position: center; }\n"
+        . "  body::before { position: fixed; inset: 0 0 auto; margin-inline: auto; width: 100%; max-width: 100%; height: 100vh; height: 100dvh; max-height: 100%; background-position: center; }\n"
         . "}\n"
         . ".ws-product-modal .uk-modal-dialog { background: var(--ws-product-bg, url({$url})) center / cover no-repeat fixed, var(--ws-background); }\n"
         . ".ws-product-modal .uk-modal-close-full { background: transparent; }\n"
