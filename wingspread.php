@@ -457,6 +457,10 @@ class Wingspread extends Theme
 
         return $css . "\nbody, .wrapper { background: transparent; }\n"
             . "body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: url({$url}) center / cover no-repeat; pointer-events: none; }\n"
+            . "@media (max-width: 959px) {\n"
+            . "  body { position: relative; }\n"
+            . "  body::before { position: absolute; inset: 0 0 auto; height: 100vh; height: 100lvh; }\n"
+            . "}\n"
             . ".ws-product-modal .uk-modal-dialog { background: var(--ws-product-bg, url({$url})) center / cover no-repeat fixed, var(--ws-background); }\n"
             . ".ws-product-modal .uk-modal-close-full { background: transparent; }\n"
             . ".ws-product-modal .ws-product-frame { padding-top: 30px; padding-bottom: 30px; }\n"
