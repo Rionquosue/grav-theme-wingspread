@@ -1,7 +1,7 @@
 name: Wingspread
 slug: wingspread
 type: theme
-version: 0.2.31
+version: 0.2.32
 description: "Wingspread is a portfolio, gallery, product and documentation theme for **Grav** CMS built with UIkit and PhotoSwipe"
 icon: list-alt
 author:
