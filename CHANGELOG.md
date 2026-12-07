@@ -1,3 +1,9 @@
+# v0.2.33
+## 12/06/2026
+
+1. [](#new)
+    * **Mobile Logo Size** sets the mobile navigation logo or favicon height independently of **Desktop Logo Size**. Leaving it empty keeps the existing size.
+
 # v0.2.27
 ## 12/06/2026
 

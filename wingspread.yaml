@@ -14,7 +14,8 @@ logo: ''                    # media picker value (media://… or a URL) shown in
 background_image: ''        # media picker value (media://… or a URL) shown instead of the Background colour
 background_frame_opacity: 85 # Background Fade Strength: % of Page Background in the fade behind text over a background image
 in_page_navigation: true    # links swap in the next page's content instead of loading the whole page
-logo_size: ''               # logo height in pt (override image, or the favicon without one); empty uses the theme size
+logo_size: ''               # desktop logo height in pt; empty uses the theme size
+logo_size_mobile: ''        # mobile logo height in pt; empty follows the desktop size
 logo_underline: true        # underline the site title in the navigation bar
 
 # Colours: the shipped palette and the divider stops are defined once, in wingspread.php (PALETTE and

@@ -1,7 +1,7 @@
 name: Wingspread
 slug: wingspread
 type: theme
-version: 0.2.32
+version: 0.2.33
 description: "Wingspread is a portfolio, gallery, product and documentation theme for **Grav** CMS built with UIkit and PhotoSwipe"
 icon: list-alt
 author:
@@ -60,13 +60,22 @@ form:
       help: 'Image shown in the navigation bar in place of the site favicon, beside the site title. From the Media library or a URL. Empty shows the site favicon.'
     logo_size:
       type: number
-      label: 'Logo Size'
+      label: 'Desktop Logo Size'
       append: pt
       validate:
         type: number
         min: 1
         max: 500
       help: 'Height of the logo in points: the Logo Override image, or the site favicon when no override is set. Empty uses 36pt for the override image and 1.5 times the logo text size for the favicon.'
+    logo_size_mobile:
+      type: number
+      label: 'Mobile Logo Size'
+      append: pt
+      validate:
+        type: number
+        min: 1
+        max: 500
+      help: 'Height of the navigation logo in points on screens narrower than 960px. Applies to the Logo Override image or the favicon. Empty follows Desktop Logo Size.'
     logo_underline:
       type: toggle
       label: 'Underline Logo Text'

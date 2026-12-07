@@ -275,6 +275,8 @@ form input {
 }
 
 .ws-logo {
+  --ws-logo-height: var(--ws-logo-desktop-height);
+  --ws-logo-icon-width: var(--ws-logo-desktop-width);
   font-weight: bold;
   /* The bar grows with the logo and keeps this space above and below it */
   padding-top: 16px;
@@ -303,14 +305,14 @@ form input {
 .ws-logo__image {
   display: block;
   width: auto;
-  height: 36pt;
+  height: var(--ws-logo-height, 36pt);
   margin-right: 0.4em;
   object-fit: contain;
 }
 
 .ws-logo__icon {
-  width: 1.5em;
-  height: 1.5em;
+  width: var(--ws-logo-icon-width, 1.5em);
+  height: var(--ws-logo-height, 1.5em);
   margin-right: 0.4em;
   object-fit: contain;
 }
@@ -476,6 +478,11 @@ form input {
 }
 
 @media (max-width: 959px) {
+  .ws-logo {
+    --ws-logo-height: var(--ws-logo-mobile-height, var(--ws-logo-desktop-height));
+    --ws-logo-icon-width: var(--ws-logo-mobile-width, var(--ws-logo-desktop-width));
+  }
+
   .ws-afterdark {
     padding: 0;
   }
