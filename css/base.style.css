@@ -269,6 +269,13 @@ form input {
   background: transparent;
 }
 
+@media (min-width: 960px) {
+    .ws-header .uk-container {
+        padding-left: 10%;
+        padding-right: 10%;
+    }
+}
+
 .ws-header .uk-logo,
 .ws-header .uk-logo:hover {
   color: var(--ws-branding-text);
