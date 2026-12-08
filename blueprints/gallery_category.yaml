@@ -57,11 +57,11 @@ form:
                 .afterdark:
                   type: toggle
                   label: Afterdark
-                  default: 0
+                  default: false
                   highlight: 1
                   options:
-                    1: 'true'
-                    0: 'false'
+                    1: Enabled
+                    0: Disabled
                   validate:
                     type: bool
                 .media:
