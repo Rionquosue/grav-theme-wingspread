@@ -12,7 +12,11 @@ use Grav\Common\Page\Medium\Medium;
 use Grav\Common\Theme;
 use Grav\Common\File\CompiledYamlFile;
 use Grav\Common\Utils;
+use Grav\Common\Cache;
+use Grav\Common\Filesystem\Folder;
 use Twig\TwigFunction;
+use RocketTheme\Toolbox\Event\Event;
+use Symfony\Component\Yaml\Yaml;
 
 class Wingspread extends Theme
 {
@@ -139,6 +143,7 @@ class Wingspread extends Theme
         return [
             'onThemeInitialized' => ['onThemeInitialized', 0],
             'onTwigInitialized' => ['onTwigInitialized', 0],
+            'onAdminAfterSave'=> ['onAdminAfterSave',0],
         ];
     }
 
@@ -297,9 +302,79 @@ class Wingspread extends Theme
     /**
      * A gallery category's sub-categories: its visible child pages that use the gallery_category template.
      * Configured rows come first, followed by legacy entries and then unlisted children.
-     *
+     * On saving with configured sub-categories a child page with the appropriate contents will be automatically created.
      * @return list<PageInterface>
      */
+
+public function onAdminAfterSave(Event $event): void
+{
+    $page = $event['page'] ?? $event['object'] ?? null;
+
+    if (!$page instanceof PageInterface ||
+        $page->template() !== 'gallery_category') {
+        return;
+    }
+
+    $rows = $this->gallerySubcategoryRows($page);
+    $created = false;
+
+    foreach ($rows as $slug => $row) {
+        // Reject invalid folder names.
+        if (!preg_match('/^[a-zA-Z0-9_-]+$/', $slug)) {
+            continue;
+        }
+
+        // Check for existing numbered or unnumbered folders.
+        $exists = false;
+
+        foreach (glob($page->path() . '/*', GLOB_ONLYDIR) ?: [] as $dir) {
+            $name = preg_replace('/^\d+\./', '', basename($dir));
+
+            if ($name === $slug) {
+                $exists = true;
+                break;
+            }
+        }
+
+        if ($exists) {
+            continue;
+        }
+
+        $path = $page->path() . '/' . $slug;
+
+        Folder::create($path);
+
+        $header = [
+            'title' => $slug,
+            'visible' => true,
+            'published' => true,
+            'afterdark' => filter_var(
+                $row['afterdark'] ?? false,
+                FILTER_VALIDATE_BOOLEAN
+            ),
+        ];
+
+        $content = "---\n"
+            . Yaml::dump($header)
+            . "---\n";
+
+        if (file_put_contents(
+            $path . '/gallery_category.md',
+            $content
+        ) === false) {
+            throw new \RuntimeException(
+                "Could not create gallery subcategory: {$slug}"
+            );
+        }
+
+        $created = true;
+    }
+
+    if ($created) {
+        Cache::clearCache('standard');
+    }
+}
+
     public function gallerySubcategories(PageInterface $page): array
     {
         $children = [];
