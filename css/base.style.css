@@ -352,6 +352,21 @@ form input {
   .ws-header .ws-logo,
   .ws-header .uk-navbar-nav > li > a {
     white-space: nowrap;
+  .ws-header.ws-nav-collapsed .uk-navbar-nav {
+    display: none !important;
+}
+
+.ws-header.ws-nav-collapsed .ws-burger {
+    display: flex !important;
+}
+
+.ws-header.ws-nav-collapsed .ws-mobile-nav:not([hidden]) {
+    display: block !important;
+}
+
+.ws-header.ws-nav-collapsed {
+    --ws-nav-fit: 1 !important;
+}
   }
   .ws-header .ws-logo__text,
   .ws-header .ws-nav__label,

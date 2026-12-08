@@ -9,32 +9,67 @@
   const SPACE = 20;     // kept between the logo and the links, in px
   const TEXTS = '.ws-logo__text, .ws-nav__label, .ws-afterdark .afterdark-toggle__legend';
 
-  const fit = () => {
+    const fit = () => {
     const header = document.querySelector('.ws-header');
     const bar = header?.querySelector('.uk-navbar');
     const left = bar?.querySelector('.uk-navbar-left');
     const right = bar?.querySelector('.uk-navbar-right');
+
     if (!header) return;
+
+    header.classList.remove('ws-nav-collapsed');
+    document.dispatchEvent(new Event('wingspread:navfit'));
     header.style.removeProperty('--ws-nav-fit');
+
     if (!desktop.matches || !left || !right) return;
 
     let scale = 1;
-    // Texts scale in proportion; the rest (image, padding, gaps) doesn't, so two passes land on the size.
+
     for (let pass = 0; pass < 3; pass++) {
       const style = getComputedStyle(bar);
-      const available = bar.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - SPACE;
-      const needed = left.getBoundingClientRect().width + right.getBoundingClientRect().width;
+      const available = bar.clientWidth
+        - parseFloat(style.paddingLeft)
+        - parseFloat(style.paddingRight)
+        - SPACE;
+
+      const needed = left.getBoundingClientRect().width
+        + right.getBoundingClientRect().width;
+
       if (needed <= available + 0.5) break;
-      const texts = [...header.querySelectorAll(TEXTS)].reduce((sum, el) => sum + el.getBoundingClientRect().width, 0);
+
+      const texts = [...header.querySelectorAll(TEXTS)]
+        .reduce((sum, el) => sum + el.getBoundingClientRect().width, 0);
+
       if (texts <= 0) break;
-      const next = Math.max(MIN, scale * (available - (needed - texts)) / texts);
+
+      const next = Math.max(
+        MIN, scale * (available - (needed - texts)) / texts
+      );
+
       if (next >= scale) break;
+
       scale = Math.floor(next * 1000) / 1000;
       header.style.setProperty('--ws-nav-fit', String(scale));
+
       if (scale === MIN) break;
     }
-  };
 
+    const style = getComputedStyle(bar);
+    const available = bar.clientWidth
+      - parseFloat(style.paddingLeft)
+      - parseFloat(style.paddingRight)
+      - SPACE;
+
+    const needed = left.getBoundingClientRect().width
+      + right.getBoundingClientRect().width;
+
+    header.classList.toggle(
+      'ws-nav-collapsed',
+      needed > available + 0.5
+    );
+
+    document.dispatchEvent(new Event('wingspread:navfit'));
+  };
   let queued = false;
   const queue = () => {
     if (queued) return;

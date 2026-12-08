@@ -14,7 +14,9 @@
     if (fresh) menu.querySelectorAll('.afterdark-toggle').forEach((old) => old.remove());
     const toggle = fresh || menu.querySelector('.afterdark-toggle');
     if (!toggle) return;
-    if (narrow.matches) {
+    if (narrow.matches ||
+    document.querySelector('.ws-header')
+        ?.classList.contains('ws-nav-collapsed')) {
       if (toggle.parentElement !== menu) menu.append(toggle);
     } else if (toggle.parentElement !== bar) {
       bar.prepend(toggle);
@@ -22,5 +24,6 @@
   };
   place();
   narrow.addEventListener('change', place);
+  document.addEventListener('wingspread:navfit', place);
   document.addEventListener('wingspread:navigate', place);
 })();
