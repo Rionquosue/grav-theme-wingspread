@@ -58,7 +58,7 @@ form:
                   type: toggle
                   label: Afterdark
                   default: 0
-                  highlight 1
+                  highlight: 1
                   options:
                     1: 'true'
                     0: 'false'
