@@ -15,10 +15,10 @@
           <span class="ws-gallery__play" uk-icon="icon: play-circle; ratio: 2.5"></span>
       {% else %}
         <a class="ws-gallery__item" href="{{ m.url }}" data-pswp-width="{{ m.width ?: 1920 }}" data-pswp-height="{{ m.height ?: 1080 }}">
-            <img src="{{ m.medium ? m.medium.resize(600, 600).url : m.url }}" alt="{{ m.alt }}" loading="lazy">
+          <img src="{{ m.medium ? m.medium.resize(600, 600).url : m.url }}" alt="{{ m.alt }}" loading="lazy">
+      {% endif %}
           {% if description %}<div class="pswp-caption-content" hidden>{{ description|nl2br }}</div>{% endif %}
         </a>
-    </div>
   {% endfor %}
   {# Inside a section, every category below it is shown as a section too. #}
   {% set sectioned = sectioned or (category.header.subcategories.display ?? '') == 'section' %}
