@@ -19,6 +19,7 @@
       {% endif %}
           {% if description %}<div class="pswp-caption-content" hidden>{{ description|nl2br }}</div>{% endif %}
         </a>
+    </div>
   {% endfor %}
   {# Inside a section, every category below it is shown as a section too. #}
   {% set sectioned = sectioned or (category.header.subcategories.display ?? '') == 'section' %}
