@@ -406,7 +406,9 @@ class Wingspread extends Theme
             if (!\is_array($row)) {
                 continue;
             }
-            $slug = trim((string) ($row['slug'] ?? ''), " /");
+            $slug = strtolower(trim((string) ($row['slug'] ?? '')));
+            $slug = preg_replace('/[^a-z0-9_-]+/', '-', $slug);
+            $slug = trim($slug, '-');
             if ($slug !== '' && !isset($rows[$slug])) {
                 $rows[$slug] = $row;
             }
@@ -415,21 +417,35 @@ class Wingspread extends Theme
         return $rows;
     }
 
-    /** Resolve the parent editor's selection in the context of the page where it was picked. */
-    public function galleryMedia(PageInterface $page): array
-    {
-        $parent = $page->parent();
-        if ($parent && $parent->template() === 'gallery_category') {
-            $row = $this->gallerySubcategoryRows($parent)[$page->slug()] ?? [];
-            $items = $this->mediaReferences($row['media'] ?? null);
-            if ($items !== []) {
-                return $this->selectedPageMedia($parent, $items);
-            }
-        }
+public function galleryMedia(PageInterface $page): array
+{
+    $parent = $page->parent();
 
-        return $this->pageMedia($page, 'gallery');
+    if ($parent && $parent->template() === 'gallery_category') {
+        $row = $this->gallerySubcategoryRows($parent)[$page->slug()] ?? [];
+        $items = $this->mediaReferences($row['media'] ?? null);
+
+        $this->grav['log']->debug(
+            'Gallery slug: ' . $page->slug()
+            . ' | Row: ' . json_encode($row)
+            . ' | Media: ' . json_encode($items)
+        );
+
+        if ($items !== []) {
+            $media = $this->selectedPageMedia($parent, $items);
+
+            if ($media !== []) {
+                return $media;
+            }
+
+            $this->grav['log']->warning(
+                'Gallery media resolution failed: ' . $page->slug()
+            );
+        }
     }
 
+    return $this->pageMedia($page, 'gallery');
+}
     private function mediaReferences(mixed $value): array
     {
         $items = \is_string($value) ? explode(',', $value) : (array) $value;
