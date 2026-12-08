@@ -281,6 +281,7 @@ class Wingspread extends Theme
         $twig->addFunction(new TwigFunction('docs_sequence', $this->docsSequence(...)));
         $twig->addFunction(new TwigFunction('docs_trail', $this->docsTrail(...)));
         $twig->addFunction(new TwigFunction('page_media', $this->pageMedia(...)));
+        $twig->addFunction(new TwigFunction('gallery_media', $this->galleryMedia(...)));
         $twig->addFunction(new TwigFunction('gallery_subcategories', $this->gallerySubcategories(...)));
         $twig->addFunction(new TwigFunction('media_item', $this->mediaItem(...)));
         $twig->addFunction(new TwigFunction('theme_fonts_css', $this->fontsCss(...)));
@@ -295,8 +296,7 @@ class Wingspread extends Theme
 
     /**
      * A gallery category's sub-categories: its visible child pages that use the gallery_category template.
-     * Those named in the category's `subcategories.order` header (folder names without the number prefix)
-     * come first, in that order; the rest follow in folder order.
+     * Configured rows come first, followed by legacy entries and then unlisted children.
      *
      * @return list<PageInterface>
      */
@@ -309,9 +309,11 @@ class Wingspread extends Theme
             }
         }
 
-        $order = ((array) $page->header())['subcategories']['order'] ?? [];
+        $subcategories = ((array) $page->header())['subcategories'] ?? [];
+        $legacy = $subcategories['order'] ?? [];
+        $order = [...array_keys($this->gallerySubcategoryRows($page)), ...(array) $legacy];
         $ordered = [];
-        foreach (\is_array($order) ? $order : [$order] as $slug) {
+        foreach ($order as $slug) {
             $slug = trim((string) $slug, " /");
             if (isset($children[$slug])) {
                 $ordered[] = $children[$slug];
@@ -320,6 +322,61 @@ class Wingspread extends Theme
         }
 
         return [...$ordered, ...array_values($children)];
+    }
+
+    /** @return array<string, array> Configured rows keyed by child slug, in picker order. */
+    private function gallerySubcategoryRows(PageInterface $page): array
+    {
+        $rows = [];
+        foreach ((array) (((array) $page->header())['subcategories']['items'] ?? []) as $row) {
+            if (!\is_array($row)) {
+                continue;
+            }
+            $slug = trim((string) ($row['slug'] ?? ''), " /");
+            if ($slug !== '' && !isset($rows[$slug])) {
+                $rows[$slug] = $row;
+            }
+        }
+
+        return $rows;
+    }
+
+    /** Resolve the parent editor's selection in the context of the page where it was picked. */
+    public function galleryMedia(PageInterface $page): array
+    {
+        $parent = $page->parent();
+        if ($parent && $parent->template() === 'gallery_category') {
+            $row = $this->gallerySubcategoryRows($parent)[$page->slug()] ?? [];
+            $items = $this->mediaReferences($row['media'] ?? null);
+            if ($items !== []) {
+                return $this->selectedPageMedia($parent, $items);
+            }
+        }
+
+        return $this->pageMedia($page, 'gallery');
+    }
+
+    private function mediaReferences(mixed $value): array
+    {
+        $items = \is_string($value) ? explode(',', $value) : (array) $value;
+
+        return array_values(array_filter(array_map(
+            static fn ($item): string => \is_string($item) ? trim($item) : '',
+            $items
+        ), static fn (string $item): bool => $item !== ''));
+    }
+
+    private function selectedPageMedia(PageInterface $page, array $items): array
+    {
+        $media = [];
+        foreach ($items as $item) {
+            $entry = $this->mediaItem($item, $page);
+            if ($entry !== null && \in_array($entry['type'], ['image', 'video'], true)) {
+                $media[] = $entry;
+            }
+        }
+
+        return $media;
     }
 
     /**
@@ -333,24 +390,14 @@ class Wingspread extends Theme
      */
     public function pageMedia(PageInterface $page, string $field): array
     {
-        $header = (array) $page->header();
-        $items = $header[$field] ?? null;
-        if (\is_string($items)) {
-            $items = array_map('trim', explode(',', $items));
+        $items = $this->mediaReferences(((array) $page->header())[$field] ?? null);
+        if ($items !== []) {
+            return $this->selectedPageMedia($page, $items);
         }
 
         $media = [];
-        if (\is_array($items) && $items !== []) {
-            foreach ($items as $item) {
-                $entry = $this->mediaItem((string) $item, $page);
-                if ($entry !== null) {
-                    $media[] = $entry;
-                }
-            }
-        } else {
-            foreach ($page->media()->all() as $medium) {
-                $media[] = $this->mediumEntry($medium);
-            }
+        foreach ($page->media()->all() as $medium) {
+            $media[] = $this->mediumEntry($medium);
         }
 
         return array_values(array_filter($media, static fn (array $m): bool => \in_array($m['type'], ['image', 'video'], true)));

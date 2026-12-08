@@ -40,8 +40,23 @@ form:
               options:
                 tab: Tab (buttons)
                 section: Section (headings)
-            header.subcategories.order:
-              type: array
-              value_only: true
-              label: Sub-category Order
-              help: 'Folder names of the sub-categories, without the number prefix (e.g. 2026), in the order they show. Sub-categories not listed follow in folder order.'
+            header.subcategories.items:
+              type: list
+              label: Sub Categories
+              sort: true
+              btnLabel: Add Sub Category
+              style: vertical
+              help: Drag rows to set the display order. Unlisted child categories still appear after these rows.
+              fields:
+                .slug:
+                  type: text
+                  label: Child Folder
+                  help: The child Gallery Category folder name without its number prefix, for example 2026.
+                  validate:
+                    required: true
+                .media:
+                  type: media
+                  label: Gallery Media
+                  multiple: true
+                  sources: [page, site, url]
+                  help: Images and videos appear in picker order. An empty picker uses the child category's own Gallery Media.

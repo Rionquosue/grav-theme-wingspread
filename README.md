@@ -194,16 +194,21 @@ gallery:
     ...
 ```
 
-* The gallery page shows every category's media with an All / per-category filter. A category page shows only its own media.
-* **Sub-categories:** a Gallery Category page inside another category is a sub-category, at any depth. A category shows its own media first, then its sub-categories', each with the media of the categories inside it. The parent's `subcategories` header (Gallery tab in Admin2: **Sub-category Display** and **Sub-category Order**) sets how they show:
+* The gallery page shows every category's media with an All / per-category filter. A category page shows its own media and its sub-categories.
+* **Sub-categories:** a Gallery Category page inside another category is a sub-category, at any depth. A category shows its own media first, then its sub-categories', each with the media of the categories inside it. The parent's `subcategories` header (Gallery tab in Admin2: **Sub-category Display** and **Sub Categories**) sets how they show:
   * `display: tab` (the default): selecting the category shows a row of buttons below the category buttons, with All and one button per sub-category. A sub-category with sub-categories of its own adds a further row when selected.
   * `display: section`: the sub-categories show one after another, each under a heading with a break above it, in the All view, under the category's button and on the category's page. Categories inside a section show as sections too.
-  * `order`: folder names of the sub-categories, without the number prefix, in the order they show. Those not listed follow in folder order.
+  * `items`: add a row in **Sub Categories** for each child you want to configure. Enter its folder name without the number prefix, then use that row's **Gallery Media** picker to choose and order its images or videos. Drag sub-category rows to reorder them. The media picker can use files from the parent page, the site Media library or a URL. An empty picker uses the child page's own Gallery Media selection, or its folder media if it has no selection. Legacy `order` entries follow the configured rows, then any remaining children in folder order.
 
 ``` yaml
 subcategories:
   display: section
-  order: ['2026', '2025']
+  items:
+    - slug: '2026'
+      media:
+        - 'media://events/second.jpg'
+        - 'media://events/first.jpg'
+    - slug: '2025'
 ```
 
 ```

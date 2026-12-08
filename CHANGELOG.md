@@ -1,3 +1,9 @@
+# v0.2.34
+## 12/07/2026
+
+1. [](#improved)
+    * Give gallery subcategories their own ordered media pickers and draggable rows.
+
 # v0.2.33
 ## 12/06/2026
 

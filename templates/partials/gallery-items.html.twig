@@ -1,4 +1,4 @@
-{# Media grid for gallery category pages. Expects `categories` (list of pages); each lists its media in its `gallery` header.
+{# Media grid for gallery category pages. Expects `categories` (list of pages); media comes from its parent's subcategory picker or its own `gallery` header.
    A category's sub-categories (child gallery_category pages) follow its own media. With `subcategories.display: section`
    each sub-category's media sits under its own heading; with tab (the default) the filter shows a row of sub-category buttons.
    Each cell's data-category holds the path of its category and of every category above it, e.g. "events events/2026". #}
@@ -6,7 +6,7 @@
   {% import _self as gallery %}
   {% set path = (parent ? parent ~ '/' : '') ~ category.slug %}
   {% set tokens = (parent_tokens ? parent_tokens ~ ' ' : '') ~ path %}
-  {% for m in page_media(category, 'gallery') %}
+  {% for m in gallery_media(category) %}
     {% set description = m.description %}
     <div class="ws-gallery__cell" data-category="{{ tokens }}">
       {% if m.type == 'video' %}
