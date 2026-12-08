@@ -300,12 +300,10 @@ class Wingspread extends Theme
     }
 
     /**
-     * A gallery category's sub-categories: its visible child pages that use the gallery_category template.
-     * Configured rows come first, followed by legacy entries and then unlisted children.
-     * On saving with configured sub-categories a child page with the appropriate contents will be automatically created.
-     * @return list<PageInterface>
+     * Creates gallery subcategory folders when a gallery category page is saved.
+     * Reads configured subcategories from the page header and creates corresponding
+     * folders with gallery_category.md files for each valid entry.
      */
-
 public function onAdminAfterSave(Event $event): void
 {
     $page = $event['page'] ?? $event['object'] ?? null;
