@@ -339,7 +339,11 @@ class Wingspread extends Theme
                 $file = $dir . '/gallery_category.md';
                 if (is_file($file)) {
                     $content = file_get_contents($file);
-
+                    $this->grav['log']->warning(
+                        'Afterdark sync: ' . $slug
+                        . ' | Value: ' . var_export($row['afterdark'] ?? null, true)
+                        . ' | File: ' . $file
+                    );
                     $afterdark = filter_var(
                         $row['afterdark'] ?? false,
                         FILTER_VALIDATE_BOOLEAN
@@ -355,8 +359,11 @@ class Wingspread extends Theme
                         },
                         $content
                     );
-                    file_put_contents($file, $content);
-                    $created = true;
+                    if (file_put_contents($file, $content) === false) {
+                        throw new \RuntimeException(
+                            "Failed to update subcategory: {$slug}"
+                        );
+                    }
                 }
                 continue;
             }
