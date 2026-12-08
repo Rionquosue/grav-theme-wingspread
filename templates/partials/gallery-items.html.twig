@@ -15,8 +15,7 @@
           <span class="ws-gallery__play" uk-icon="icon: play-circle; ratio: 2.5"></span>
       {% else %}
         <a class="ws-gallery__item" href="{{ m.url }}" data-pswp-width="{{ m.width ?: 1920 }}" data-pswp-height="{{ m.height ?: 1080 }}">
-          <img src="{{ m.medium ? m.medium.cropZoom(600, 600).url : m.url }}" alt="{{ m.alt }}" loading="lazy">
-      {% endif %}
+            <img src="{{ m.medium ? m.medium.resize(600, 600).url : m.url }}" alt="{{ m.alt }}" loading="lazy">
           {% if description %}<div class="pswp-caption-content" hidden>{{ description|nl2br }}</div>{% endif %}
         </a>
     </div>

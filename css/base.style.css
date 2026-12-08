@@ -551,7 +551,7 @@ form input {
 .ws-gallery__item video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transition: opacity 0.35s var(--ws-ease), transform 0.35s var(--ws-ease);
 }
 
