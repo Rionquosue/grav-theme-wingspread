@@ -50,10 +50,20 @@ form:
               fields:
                 .slug:
                   type: text
-                  label: Child Folder
+                  label: Subcategory Name
                   help: The child Gallery Category folder name without its number prefix, for example 2026.
                   validate:
                     required: true
+                .afterdark:
+                  type: toggle
+                  label: Afterdark
+                  default: 0
+                  highlight 1
+                  options:
+                    1: 'true'
+                    0: 'false'
+                  validate:
+                    type: bool
                 .media:
                   type: media
                   label: Gallery Media
