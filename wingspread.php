@@ -336,6 +336,28 @@ class Wingspread extends Theme
             }
 
             if ($exists) {
+                $file = $dir . '/gallery_category.md';
+                if (is_file($file)) {
+                    $content = file_get_contents($file);
+
+                    $afterdark = filter_var(
+                        $row['afterdark'] ?? false,
+                        FILTER_VALIDATE_BOOLEAN
+                    );
+
+                    $content = preg_replace_callback(
+                        '/\A---\R(.*?)\R---(?=\R|$)/s',
+                        static function ($match) use ($afterdark) {
+                            $header = Yaml::parse($match[1]) ?? [];
+                            $header['afterdark'] = $afterdark;
+
+                            return "---\n" . Yaml::dump($header, 10) . "---";
+                        },
+                        $content
+                    );
+                    file_put_contents($file, $content);
+                    $created = true;
+                }
                 continue;
             }
 
