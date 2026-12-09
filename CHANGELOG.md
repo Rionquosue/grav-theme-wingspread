@@ -1,3 +1,9 @@
+# v0.2.69
+## 12/09/2026
+
+1. [](#new)
+    * Backdrop Blur setting (after the logo settings): how far the backdrop behind text over a background image softens out at its edges, 0-200px. 0 gives hard edges; the default stays 40px
+
 # v0.2.68
 ## 12/09/2026
 
