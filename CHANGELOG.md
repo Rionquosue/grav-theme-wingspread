@@ -1,3 +1,14 @@
+# v0.2.58
+## 12/09/2026
+
+1. [](#improved)
+    * The navigation bar is HTML and CSS only: logo and title on the left, navigation on the right, at full size, with the links collapsing into the menu button below 960px wide (a fixed breakpoint)
+    * The menu button is a label for a checkbox, so the menu opens and closes without JavaScript
+    * The After Dark switch sits in its own flexbox container at the end of the navigation bar at every width; only the switch itself uses JavaScript
+    * The site title's font and size settings sit directly beneath Underline Logo Text in the theme settings
+2. [](#removed)
+    * The navigation bar's fitting script (`js/navfit.js`) and shrinking, and the script that moved the After Dark switch into the menu (`js/header.js`)
+
 # v0.2.57
 ## 12/09/2026
 
