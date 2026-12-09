@@ -1,3 +1,14 @@
+# v0.2.60
+## 12/09/2026
+
+1. [](#improved)
+    * With After Dark enabled, the navigation bar collapses into the menu button up to 960px plus the After Dark switch's width (its container is a fixed 11.25rem), so the switch never crowds the bar
+    * When the bar is collapsed, the After Dark switch is the last row of the menu, shown with it; all CSS
+2. [](#bugfix)
+    * Logo Text Size and Navbar Text Size were overridden by the bar's own sizes; both now apply
+    * The logo text was always 0.875em instead of its 1.5em default
+    * Underline Logo Text is the only thing that underlines the site title: the link's underline no longer reaches it
+
 # v0.2.59
 ## 12/09/2026
 
