@@ -1,0 +1,107 @@
+// Functions run inside the page (page.evaluate). Each returns plain data for the checks in run.cjs.
+
+/**
+ * The navigation bar's geometry and state. Rounded to whole pixels so two loads compare exactly.
+ */
+function header() {
+    const h = document.querySelector('.ws-header');
+    if (!h) return null;
+    const bar = h.querySelector('.ws-header__bar');
+    const r = (el) => {
+        if (!el) return null;
+        const b = el.getBoundingClientRect();
+        return { l: Math.round(b.left), r: Math.round(b.right), t: Math.round(b.top), b: Math.round(b.bottom), w: Math.round(b.width), h: Math.round(b.height) };
+    };
+    const cs = getComputedStyle(h);
+    const bs = getComputedStyle(bar);
+    const visible = (el) => !!el && getComputedStyle(el).display !== 'none' && el.getClientRects().length > 0;
+    const title = h.querySelector('.ws-header__title .ws-logo__text');
+    const img = h.querySelector('.ws-logo__image, .ws-logo__icon');
+    return {
+        // The page area: the body's width, which leaves out the reserved scrollbar gutter (scrollbar-gutter: stable).
+        page: document.body.clientWidth,
+        viewport: window.innerWidth,
+        header: r(h),
+        bar: r(bar),
+        padL: parseFloat(bs.paddingLeft),
+        padR: parseFloat(bs.paddingRight),
+        logo: r(h.querySelector('.ws-header__logo')),
+        logoImg: r(img),
+        logoImgTransform: img ? getComputedStyle(img).transform : null,
+        title: r(h.querySelector('.ws-header__title')),
+        titleText: title?.textContent.trim(),
+        titleFont: title ? getComputedStyle(title).fontFamily : null,
+        titleLines: title ? Math.round(title.getBoundingClientRect().height / parseFloat(getComputedStyle(title).lineHeight || 1)) : 0,
+        nav: r(h.querySelector('.ws-header__nav')),
+        links: [...h.querySelectorAll('.uk-navbar-nav > li')].filter(visible).map((li) => li.textContent.trim()),
+        navFit: parseFloat(cs.getPropertyValue('--ws-nav-fit') || '1'),
+        logoFit: parseFloat(cs.getPropertyValue('--ws-logo-fit') || '1'),
+        fitted: h.classList.contains('ws-nav-fitted'),
+        collapsed: h.classList.contains('ws-nav-collapsed'),
+        burger: visible(h.querySelector('.ws-burger')),
+        linksShown: visible(h.querySelector('.uk-navbar-nav')),
+        toggleIn: h.querySelector('.afterdark-toggle')?.closest('.ws-mobile-nav__afterdark, .ws-afterdark')?.className.split(' ').pop() ?? null,
+        barOverflow: bar.scrollWidth - bar.clientWidth,
+    };
+}
+
+/**
+ * Anything that makes the page scroll sideways or reaches past the right edge of the page where nothing
+ * clips it. Elements inside a box that clips them (overflow other than visible) are only reported when
+ * that box itself sticks out.
+ */
+function overflow() {
+    const doc = document.documentElement;
+    const width = document.body.clientWidth;
+    const out = [];
+    const clipped = (el) => {
+        for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+            const s = getComputedStyle(p);
+            if (s.overflowX !== 'visible' || s.overflow === 'hidden' || s.contain.includes('paint')) {
+                const b = p.getBoundingClientRect();
+                if (b.right <= width + 1 && b.left >= -1) return true;
+            }
+        }
+        return false;
+    };
+    for (const el of document.body.querySelectorAll('*')) {
+        if (el.closest('dialog:not([open]), [hidden], .uk-modal:not(.uk-open), .pswp, script, style, template')) continue;
+        const s = getComputedStyle(el);
+        if (s.display === 'none' || s.visibility === 'hidden' || s.position === 'fixed') continue;
+        const b = el.getBoundingClientRect();
+        if (b.width === 0 || b.height === 0) continue;
+        // Past the left edge only counts for elements without child elements: a list pulled left by a
+        // negative margin (UIkit subnavs) has nothing drawn there, and its items are checked themselves.
+        const pastLeft = b.left < -1 && el.childElementCount === 0;
+        if ((b.right > width + 1 || pastLeft) && !clipped(el)) {
+            const name = el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.') : '');
+            out.push(`${name} [${Math.round(b.left)}–${Math.round(b.right)} of ${width}]`);
+        }
+    }
+    return {
+        scroll: Math.max(doc.scrollWidth, document.body.scrollWidth) - width,
+        canScrollX: (() => { const x = window.scrollX; window.scrollTo(10000, window.scrollY); const moved = window.scrollX; window.scrollTo(x, window.scrollY); return moved; })(),
+        offenders: [...new Set(out)].slice(0, 8),
+    };
+}
+
+/** Media drawn cropped: object-fit cover (or fill that distorts) on images and videos, with the selector path. */
+function cropped() {
+    const out = [];
+    for (const el of document.querySelectorAll('img, video')) {
+        if (el.closest('[hidden], dialog:not([open])')) continue;
+        const s = getComputedStyle(el);
+        const b = el.getBoundingClientRect();
+        if (!b.width || !b.height) continue;
+        const natural = el.naturalWidth ? el.naturalWidth / el.naturalHeight : el.videoWidth ? el.videoWidth / el.videoHeight : 0;
+        const box = b.width / b.height;
+        // Only a box whose shape differs from the media's crops (cover) or squashes it (fill).
+        const differs = natural && Math.abs(natural - box) / natural > 0.03;
+        if ((s.objectFit === 'cover' || s.objectFit === 'fill') && differs) {
+            out.push({ cls: (el.parentElement?.className || '') + ' > ' + el.tagName.toLowerCase(), fit: s.objectFit, src: (el.currentSrc || el.src || '').split('/').pop() });
+        }
+    }
+    return out;
+}
+
+module.exports = { header, overflow, cropped };
