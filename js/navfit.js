@@ -92,4 +92,6 @@
   document.fonts?.ready.then(queue);
   window.addEventListener('load', queue);
   document.addEventListener('wingspread:navigate', queue);
+  // Switching After Dark swaps the navigation links, which changes what has to fit.
+  document.addEventListener('afterdark:change', queue);
 })();
