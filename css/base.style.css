@@ -364,6 +364,11 @@ form input {
   font-size: clamp(0.8em, 2.8cqw, 1em);
 }
 
+/* With the links collapsed into the menu button, the logo, title and button return to full size. */
+.ws-header.ws-nav-collapsed :is(.ws-header__logo, .ws-header__title, .ws-header__nav) {
+  font-size: 1em;
+}
+
 /* UIkit's sizes in rem and px, in em here so they follow the boxes. */
 .ws-header__bar :is(.uk-navbar-item, .uk-navbar-nav > li > a, .uk-navbar-toggle) {
   font-size: 0.875em;
