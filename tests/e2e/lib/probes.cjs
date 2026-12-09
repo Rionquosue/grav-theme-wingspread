@@ -41,8 +41,9 @@ function header() {
         })(),
         nav: r(h.querySelector('.ws-header__nav')),
         links: [...h.querySelectorAll('.uk-navbar-nav > li')].filter(visible).map((li) => li.textContent.trim()),
-        navFit: parseFloat(cs.getPropertyValue('--ws-nav-fit') || '1'),
-        logoFit: parseFloat(cs.getPropertyValue('--ws-logo-fit') || '1'),
+        // The scales the browser applied (worked out in CSS from the bar's width).
+        navFit: Math.round(parseFloat(getComputedStyle(h.querySelector('.ws-logo__text')).zoom || '1') * 1000) / 1000,
+        logoFit: (() => { const a = h.querySelector('.ws-logo:not(.ws-logo__text)'); return a ? Math.round(parseFloat(getComputedStyle(a).zoom || '1') * 1000) / 1000 : 1; })(),
         fitted: h.classList.contains('ws-nav-fitted'),
         collapsed: h.classList.contains('ws-nav-collapsed'),
         burger: visible(h.querySelector('.ws-burger')),

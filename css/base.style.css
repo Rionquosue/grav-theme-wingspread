@@ -344,8 +344,30 @@ form input {
   padding-left: 20px;
 }
 
-/* The shrink factors from js/navfit.js (1 = full size). Zoom scales each box as a whole, text, images
-   and spacing alike. The After Dark dialogs stay outside the zoomed parts. */
+/* The shrink factors (1 = full size), worked out by the browser from the bar's width on every frame, so
+   resizing the window needs no script. js/navfit.js only measures the boxes at full size and at their
+   limits when their content changes (page, fonts, links, logo size) and stores what each scale needs:
+     --ws-fit-nav-c + --ws-fit-nav-k * scale   the room the three boxes need while the title and
+                                               navigation shrink (logo at full size)
+     --ws-fit-logo-c - --ws-fit-logo-k * (1 - scale)   the room they need while the logo shrinks (title and
+                                               navigation at half size)
+     --ws-fit-title-c, --ws-fit-title-k        collapsed: the room beside the logo and menu button, and the
+                                               title's longest word, which scales down only if it can't fit
+   --ws-room is the space between the 10% gaps in pixels as a plain number (tan(atan2()) turns a length
+   into a number), less 1px for rounding. Zoom scales each box as a whole, text, images and spacing alike.
+   The After Dark dialogs stay outside the zoomed parts. */
+.ws-header {
+  container-type: inline-size;
+  --ws-room: calc(tan(atan2(100cqw, 1px)) * 0.8 - 1);
+  --ws-nav-fit: clamp(0.5, calc((var(--ws-room) - var(--ws-fit-nav-c, 0)) / var(--ws-fit-nav-k, 1)), 1);
+  --ws-logo-fit: clamp(0.8, calc(1 - (var(--ws-fit-logo-c, 0) - var(--ws-room)) / var(--ws-fit-logo-k, 1)), 1);
+}
+
+.ws-header.ws-nav-collapsed {
+  --ws-nav-fit: clamp(0.05, calc((var(--ws-room) - var(--ws-fit-title-c, 0)) / var(--ws-fit-title-k, 1)), 1);
+  --ws-logo-fit: 1;
+}
+
 .ws-header .ws-logo:not(.ws-logo__text) { zoom: var(--ws-logo-fit, 1); }
 .ws-header .ws-logo__text,
 .ws-header .uk-navbar-nav,
