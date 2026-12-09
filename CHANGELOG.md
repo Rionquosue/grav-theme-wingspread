@@ -1,3 +1,9 @@
+# v0.2.63
+## 12/09/2026
+
+1. [](#bugfix)
+    * With After Dark enabled, the navigation bar collapses until the bar itself has room for the After Dark switch (960px + 18.75rem of page: its 15rem width, as the bar is 80% of the page)
+
 # v0.2.62
 ## 12/09/2026
 
