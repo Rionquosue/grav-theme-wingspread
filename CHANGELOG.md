@@ -1,3 +1,9 @@
+# v0.2.59
+## 12/09/2026
+
+1. [](#improved)
+    * Request guard: the public site takes only page views. Any method other than GET or HEAD, and any Grav task or action (a form field or `/task:` in the address), is refused (405 or 403) unless the visitor is signed in as an administrator. The API keeps its own sign-in, and the After Dark switch is handled before this by its plugin
+
 # v0.2.58
 ## 12/09/2026
 
