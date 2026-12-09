@@ -1,3 +1,10 @@
+# v0.2.62
+## 12/09/2026
+
+1. [](#bugfix)
+    * Removing a row from a gallery category's Sub Categories list and saving deletes that sub-category's page, so it leaves the gallery. Child categories that were never in the list stay
+    * The site title is vertically centred on the navigation text
+
 # v0.2.61
 ## 12/09/2026
 
