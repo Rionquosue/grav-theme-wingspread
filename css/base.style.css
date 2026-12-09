@@ -426,6 +426,14 @@ form input {
   display: none;
 }
 
+/* The dropdown opening out of the menu button (from its top right corner). */
+@keyframes ws-menu-open {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
 .ws-header .uk-logo,
 .ws-header .uk-logo:hover {
   color: var(--ws-branding-text);

@@ -1,14 +1,17 @@
 {#- The collapsed navigation bar: the links collapse into the menu button, and the title wraps between
     words beside it. The menu is a dropdown from the menu button, right-aligned under it and laid over
     the page, so nothing else moves or resizes: the links, then the After Dark container as its last
-    row. Hidden until the menu button is checked. `p` selects the header these rules apply to. -#}
+    row. Hidden until the menu button is checked, then it grows out of the button: its top right corner
+    sits just under the button's icon (the icon is centred in the navigation box and `icon_bottom` px
+    below that centre), and it opens from there. A small rounded edge in the divider's gradient outlines
+    it. `p` selects the header these rules apply to. -#}
 {{ p }} .uk-navbar-nav { display: none; }
 {{ p }} .ws-burger { display: flex; }
 {{ p }} .ws-nav-toggle { display: block; }
 {{ p }} .ws-logo__text { white-space: normal; overflow-wrap: normal; }
 {{ p }} .ws-header__nav { position: relative; }
-{{ p }} .ws-mobile-nav { display: none; position: absolute; top: 100%; right: 0; z-index: 1; box-sizing: border-box; width: max-content; min-width: 12rem; max-width: 80vw; text-align: right; }
-{{ p }} .ws-nav-toggle:checked ~ .uk-navbar-container .ws-mobile-nav { display: block; animation: uk-fade 0.3s ease-out, uk-slide-top-small 0.3s ease-out; }
+{{ p }} .ws-mobile-nav { display: none; position: absolute; top: calc(50% + {{ icon_bottom }}px); right: 0; z-index: 1; box-sizing: border-box; width: max-content; min-width: 12rem; max-width: 80vw; text-align: right; border: 1px solid transparent; border-radius: 4px; background: linear-gradient(var(--ws-banner-bottom), var(--ws-banner-bottom)) padding-box, var(--ws-divider) border-box; transform-origin: top right; }
+{{ p }} .ws-nav-toggle:checked ~ .uk-navbar-container .ws-mobile-nav { display: block; animation: ws-menu-open 0.2s ease-out; }
 {{ p }} .ws-mobile-nav > .uk-nav { display: block; }
 {{ p }} .ws-mobile-nav .uk-nav > li > a { justify-content: flex-end; }
 {{ p }} .ws-mobile-nav .ws-afterdark { display: flex; justify-content: flex-end; width: auto; min-height: 0; padding: 0.5rem 0 0; font-size: 1rem; }

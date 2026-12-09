@@ -36,11 +36,14 @@
   {%- set nav_width = nav_width + 1.0714 * 0.875 * bar + label|length * capitals * nav_size + (0.7143 + 2.75) * nav_size -%}
 {%- endif -%}
 
+{#- The menu button's icon is 1.4286em of the navigation text; the dropdown starts 4px below it. -#}
+{%- set icon_bottom = (1.4286 * nav_size / 2 + 4)|round(2) -%}
+
 {#- The bar is 80% of the page; 17px more for a scrollbar. -#}
 {%- set breakpoint = ((logo_width + title_width + nav_width) / 0.8 + 17)|round(0, 'ceil') -%}
 <style>
-{% include 'partials/navbar-collapse.css.twig' with {p: '.ws-header--collapsed'} %}
+{% include 'partials/navbar-collapse.css.twig' with {p: '.ws-header--collapsed', icon_bottom: icon_bottom} %}
 @media (max-width: {{ breakpoint }}px) {
-{% include 'partials/navbar-collapse.css.twig' with {p: '.ws-header:not(.ws-header--measured)'} %}
+{% include 'partials/navbar-collapse.css.twig' with {p: '.ws-header:not(.ws-header--measured)', icon_bottom: icon_bottom} %}
 }
 </style>
