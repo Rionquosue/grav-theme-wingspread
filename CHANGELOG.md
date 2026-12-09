@@ -1,3 +1,9 @@
+# v0.2.50
+## 12/09/2026
+
+1. [](#new)
+    * Gallery categories have their own **Afterdark** switch (Enabled | Disabled) on the Gallery tab, so a whole top-level category can be After Dark only, not just sub-categories
+
 # v0.2.34
 ## 12/07/2026
 

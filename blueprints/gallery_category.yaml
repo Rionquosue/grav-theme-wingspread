@@ -27,6 +27,17 @@ form:
           type: tab
           title: Gallery
           fields:
+            header.afterdark:
+              type: toggle
+              label: Afterdark
+              help: 'Enabled shows this whole category, with everything in it, only after the After Dark toggle is switched on. For a sub-category, the Afterdark switch on its row in the parent category sets this too when the parent is saved.'
+              default: false
+              highlight: 1
+              options:
+                1: Enabled
+                0: Disabled
+              validate:
+                type: bool
             header.gallery:
               type: media
               label: Gallery Media
