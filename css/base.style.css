@@ -348,20 +348,21 @@ form input {
   flex: none;
   justify-content: flex-end;
   margin-left: auto;
-  padding-left: 20px;
+  padding-left: 1.25em; /* 20px */
 }
 
-/* Sizes are relative units: each box's font size is a share of the bar's width (cqw), and everything
-   inside the boxes is in em, so text, images and spacing scale together. The title and navigation are
-   full size down to half size; past that point (where 2.8cqw takes over from 1.4cqw) the logo shrinks
-   to 80%. */
+/* Everything inside the boxes is in em, so text, images and spacing scale together with each box's
+   font size. The boxes are full size, justified left (logo, title) and right (navigation). Only once
+   they collide does js/navfit.js set --ws-fit: the share of the bar's width (in cqw) that equals full
+   size at the width where they met. From there the title and navigation shrink with the bar down to
+   half size, and then (where twice --ws-fit takes over) the logo shrinks to 80%. */
 .ws-header__title,
 .ws-header__nav {
-  font-size: clamp(0.5em, 1.4cqw, 1em);
+  font-size: clamp(0.5em, var(--ws-fit, 1em), 1em);
 }
 
 .ws-header__logo {
-  font-size: clamp(0.8em, 2.8cqw, 1em);
+  font-size: clamp(0.8em, calc(2 * var(--ws-fit, 1em)), 1em);
 }
 
 /* With the links collapsed into the menu button, the logo, title and button return to full size. */
@@ -397,7 +398,14 @@ form input {
   white-space: nowrap;
 }
 
+/* The title stays on one line beside the links; with the links collapsed into the menu button (or no
+   JavaScript to collapse them) it wraps between words. */
 .ws-header .ws-logo__text {
+  white-space: nowrap;
+}
+
+.ws-header.ws-nav-collapsed .ws-logo__text,
+.ws-header:not(.ws-nav-fitted) .ws-logo__text {
   white-space: normal;
   overflow-wrap: normal;
 }

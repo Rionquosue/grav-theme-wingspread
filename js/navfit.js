@@ -1,6 +1,10 @@
-// The navigation bar's layout and sizes are all CSS (css/base.style.css): a fixed-width flex row whose
-// boxes scale with its width. This script only switches the links into the menu button when they no
-// longer fit in the bar, and back once the bar is wider than the width at which they stopped fitting.
+// The navigation bar's layout and sizes are CSS (css/base.style.css): a fixed-width flex row, logo and
+// title on the left and navigation on the right, all at full size. This script only acts at the two
+// thresholds the CSS can't detect:
+//   1. the boxes collide at full size: it sets --ws-fit, the share of the bar's width (cqw) equal to
+//      full size at that width, and the CSS shrinks them with the bar from there;
+//   2. they still collide at their smallest: it collapses the links into the menu button, and shows
+//      them again once the bar is wider than the width they needed.
 (() => {
   if (window.wsNavFitBound) return;
   window.wsNavFitBound = true;
@@ -8,7 +12,7 @@
   const bar = header?.querySelector('.ws-header__bar');
   if (!bar) return;
 
-  let openAt = 0; // the bar width the links need; 0 = not collapsed
+  let openAt = 0; // while collapsed: the bar width the links need
   let shown = null;
   const set = (collapsed) => {
     header.classList.add('ws-nav-fitted');
@@ -20,24 +24,28 @@
   };
   const overflows = () => bar.scrollWidth > bar.clientWidth + 1;
 
-  // Shows the links, and collapses them again if they overflow the bar.
-  const check = () => {
+  const fit = () => {
+    header.style.removeProperty('--ws-fit');
     set(false);
-    if (overflows()) { openAt = bar.scrollWidth; set(true); } else openAt = 0;
+    openAt = 0;
+    if (!overflows()) return; // full size fits
+    const em = parseFloat(getComputedStyle(bar).fontSize);
+    header.style.setProperty('--ws-fit', `${(100 * em) / bar.scrollWidth}cqw`);
+    if (overflows()) { openAt = bar.scrollWidth; set(true); }
   };
 
   new ResizeObserver(() => {
-    if (openAt ? bar.clientWidth >= openAt : overflows()) check();
+    if (openAt ? bar.clientWidth >= openAt : overflows()) fit();
   }).observe(bar);
 
-  // Content changes that change what the links need: recheck once each.
+  // Content changes that change what the boxes need: fit again once each.
   let queued = false;
   const queue = () => {
     if (queued) return;
     queued = true;
-    requestAnimationFrame(() => { queued = false; check(); });
+    requestAnimationFrame(() => { queued = false; fit(); });
   };
-  check();
+  fit();
   document.fonts?.ready.then(queue);
   window.addEventListener('load', queue);
   document.addEventListener('wingspread:navigate', queue);
