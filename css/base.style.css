@@ -1084,6 +1084,26 @@ form input {
   height: 100%;
 }
 
+/* Product page: the carousel is no wider than its first image at full height, and sits against the
+   details column. */
+.ws-product__carousel[style*="--ws-product-media-max"] {
+  max-width: var(--ws-product-media-max);
+  margin-left: auto; /* centred when stacked */
+  margin-right: auto;
+}
+
+/* UIkit fixes the slide strip at 100% wide, so its negative gap margins would only shift it 12px left;
+   without them each image is centred in the box, and the slides' padding still parts them as they move. */
+.ws-product__carousel[style*="--ws-product-media-max"] .uk-slideshow-items {
+  margin: 0;
+}
+
+@media (min-width: 960px) {
+  .ws-product__carousel[style*="--ws-product-media-max"] {
+    margin-right: var(--ws-product-buffer);
+  }
+}
+
 /* Product view: a buffer on both sides of the carousel, thumbnails and text */
 .ws-product {
   --ws-product-buffer: clamp(12px, 2vw, 32px);

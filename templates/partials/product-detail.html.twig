@@ -1,9 +1,14 @@
 {# Carousel and details for one product. Expects `product`; `modal` fills the screen. #}
 {% set media = page_media(product, 'carousel') %}
+{# On the product page the carousel takes the first image's shape (at most 640px tall), so the image
+   fills it instead of sitting in a 4:3 box with empty sides, and it sits beside the details. #}
+{% set first = media|first %}
+{% set ratio_w = first.width ?: 4 %}
+{% set ratio_h = first.height ?: 3 %}
 <div class="ws-product uk-grid-large" uk-grid>
   <div class="ws-product__media-column uk-width-2-3@m">
     {% if media %}
-      <div class="ws-product__carousel" uk-slideshow="{{ modal ? 'ratio: false' : 'ratio: 4:3' }}; animation: slide; easing: cubic-bezier(0.22, 0.61, 0.36, 1)">
+      <div class="ws-product__carousel" {% if not modal %}style="--ws-product-media-max: {{ (640 * ratio_w / ratio_h)|round }}px" {% endif %}uk-slideshow="{{ modal ? 'ratio: false' : 'ratio: ' ~ ratio_w ~ ':' ~ ratio_h ~ '; max-height: 640' }}; animation: slide; easing: cubic-bezier(0.22, 0.61, 0.36, 1)">
         <div class="uk-position-relative uk-visible-toggle" tabindex="-1">
           <div class="uk-slideshow-items">
             {% for m in media %}
