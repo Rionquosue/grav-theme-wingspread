@@ -48,8 +48,8 @@
       {% if product.header.subtitle %}<p class="uk-text-lead uk-margin-small-top">{{ product.header.subtitle }}</p>{% endif %}
       <div class="ws-product__details">{{ product.content|raw }}</div>
       <div class="ws-product__links uk-margin-medium-top">
-        {% for store in product.header.stores ?? [] %}
-          {% set icon = store_icon(store.store ?? '') %}
+        {% for store in store_links(product) %}
+          {% set icon = store_icon(store.store) %}
           <a class="uk-button uk-button-primary uk-margin-small-right uk-margin-small-bottom" href="{{ store.url }}" target="_blank" rel="noopener">
             {% if icon %}<img class="ws-product__store-icon" src="{{ icon.url }}" alt=""> {% endif %}{{ store.store }}
           </a>
