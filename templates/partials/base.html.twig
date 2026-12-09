@@ -57,6 +57,8 @@
         </ul>
       </div>
     </header>
+    {# Right after the header, so the bar is measured before the page is first shown. #}
+    <script src="{{ url('theme://js/navbar-fit.js') }}"></script>
 
     {# Rendered first so the main area can be marked when it has text (the Background Image frame uses it) #}
     {% set main_html = block('content') %}
