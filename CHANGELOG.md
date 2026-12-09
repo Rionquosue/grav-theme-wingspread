@@ -1,3 +1,10 @@
+# v0.2.67
+## 12/09/2026
+
+1. [](#improved)
+    * The menu button expands into the dropdown: when open, the dropdown wraps around the button (in its top right corner), then the links and the After Dark switch, all right-aligned with even space around them
+    * The dropdown's outline is 3px, as wide as the divider under the header, in the divider's colours run corner to corner
+
 # v0.2.66
 ## 12/09/2026
 
