@@ -40,7 +40,8 @@
               </div>
             {% endif %}
             <a class="uk-navbar-toggle ws-burger uk-hidden@m" href="#ws-mobile-nav" uk-toggle="target: #ws-mobile-nav; animation: uk-animation-slide-top-small" aria-label="{{ 'THEME_WINGSPREAD.MENU'|t }}" aria-controls="ws-mobile-nav">
-              <span uk-navbar-toggle-icon></span>
+              {# The icon is in the page itself, so the button shows without JavaScript. #}
+              <svg class="ws-burger__icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect y="3" width="20" height="2" fill="currentColor"/><rect y="9" width="20" height="2" fill="currentColor"/><rect y="15" width="20" height="2" fill="currentColor"/></svg>
             </a>
           </div>
         </div>

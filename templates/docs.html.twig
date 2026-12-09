@@ -28,9 +28,10 @@
     <div class="uk-container">
       <div class="uk-grid-large" uk-grid>
         <aside class="uk-width-1-4@m">
-          <button class="uk-button uk-button-default uk-width-1-1 uk-hidden@m" type="button" uk-toggle="target: #ws-docs-nav; cls: uk-visible@m" aria-controls="ws-docs-nav">
+          {# A link to the contents, so it also opens them without JavaScript (css/base.style.css: :target). #}
+          <a class="uk-button uk-button-default uk-width-1-1 uk-hidden@m" href="#ws-docs-nav" role="button" uk-toggle="target: #ws-docs-nav; cls: uk-visible@m" aria-controls="ws-docs-nav">
             <span uk-icon="icon: list"></span> {{ 'THEME_WINGSPREAD.DOCS_CONTENTS'|t }}
-          </button>
+          </a>
           <nav id="ws-docs-nav" class="ws-docs__nav uk-visible@m">
             <a class="ws-docs__home{{ docs_home.active ? ' uk-active' }}" href="{{ docs_home.url }}">{{ docs_home.menu }}</a>
             <ul class="uk-nav uk-nav-default">

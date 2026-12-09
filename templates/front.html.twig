@@ -24,7 +24,7 @@
                     {%- if image %}
                       <img class="ws-socials__icon" src="{{ image.url }}" alt="">
                     {%- else %}
-                      <span class="ws-socials__icon ws-socials__icon--uikit" uk-icon="icon: {{ uk_icon }}; ratio: 4"></span>
+                      <span class="ws-socials__icon ws-socials__icon--uikit" uk-icon="icon: {{ uk_icon }}; ratio: 4"><span class="ws-icon-fallback" aria-hidden="true">{{ link.title ?: link.text ?: host }}</span></span>
                     {%- endif %}
                   </span>
                 {%- endif %}

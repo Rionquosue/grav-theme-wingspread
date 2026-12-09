@@ -100,7 +100,8 @@
                    data-stores="{{ product_stores|map(s => s.store)|json_encode|e('html_attr') }}"
                    data-price="{{ price }}" data-sales="{{ info.sales ?? 0 }}" data-released="{{ released }}">
                 <div class="card">
-                  <a class="card__link" href="#product-{{ product.slug }}" uk-toggle aria-label="{{ product.title }}"></a>
+                  {# Opens the product view; without JavaScript the link goes to the product's own page. #}
+                  <a class="card__link" href="{{ product.url }}" uk-toggle="target: #product-{{ product.slug }}" aria-label="{{ product.title }}"></a>
                   <div class="card__thumb">
                     <img src="{{ thumb ? (thumb.medium ? thumb.medium.cropZoom(800, 600).url : thumb.url) : default_card_url }}" alt="">
                   </div>
@@ -114,7 +115,7 @@
                           {% for store in product_stores %}
                             {% set icon = store_icon(store.store) %}
                             <a class="card__store" href="{{ store.url }}" target="_blank" rel="noopener" title="{{ store.store }}" aria-label="{{ store.store }}"{% if not icon %} uk-icon="icon: link; ratio: 1.8"{% endif %}>
-                              {%- if icon %}<img class="card__store-icon" src="{{ icon.url }}" alt="">{% endif -%}
+                              {%- if icon %}<img class="card__store-icon" src="{{ icon.url }}" alt="">{% else %}<span class="ws-icon-fallback" aria-hidden="true">{{ store.store }}</span>{% endif -%}
                             </a>
                           {% endfor %}
                         </span>

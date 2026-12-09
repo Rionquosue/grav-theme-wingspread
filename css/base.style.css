@@ -614,6 +614,23 @@ form input {
   }
 }
 
+/* Without JavaScript, the menu button and the documentation's Contents button are plain links to the
+   menu and the contents; following them shows what they point to. (With JavaScript, UIkit opens them
+   instead and the links aren't followed.) */
+/* Icons drawn by UIkit's script (uk-icon) carry their name as text, shown only until the icon is drawn,
+   so the links they stand for can still be seen and followed without JavaScript. */
+.uk-icon > .ws-icon-fallback {
+  display: none;
+}
+
+#ws-mobile-nav:target {
+  display: block !important; /* over UIkit's [hidden] rule */
+}
+
+#ws-docs-nav:target {
+  display: block !important;
+}
+
 /* Footer */
 .ws-footer {
   padding: 20px 0;
