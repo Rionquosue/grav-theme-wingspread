@@ -351,19 +351,42 @@ form input {
   padding-left: 20px;
 }
 
-/* Sizes follow the bar's width, worked out by the browser: the title and navigation shrink from full
-   size at --ws-header-full-width down to half size; the logo then shrinks to 80%. tan(atan2(a, b)) is
-   a / b as a plain number. Zoom scales each box as a whole, text, images and spacing alike. */
-.ws-header {
-  --ws-header-full-width: 1200px;
-  --ws-nav-fit: clamp(0.5, tan(atan2(100cqw, var(--ws-header-full-width))), 1);
-  --ws-logo-fit: clamp(0.8, tan(atan2(100cqw, var(--ws-header-full-width) * 0.5)), 1);
+/* Sizes are relative units: each box's font size is a share of the bar's width (cqw), and everything
+   inside the boxes is in em, so text, images and spacing scale together. The title and navigation are
+   full size down to half size; past that point (where 2.8cqw takes over from 1.4cqw) the logo shrinks
+   to 80%. */
+.ws-header__title,
+.ws-header__nav {
+  font-size: clamp(0.5em, 1.4cqw, 1em);
 }
 
-.ws-header .ws-logo:not(.ws-logo__text) { zoom: var(--ws-logo-fit, 1); }
-.ws-header .ws-logo__text,
-.ws-header .uk-navbar-nav,
-.ws-header .ws-afterdark > .afterdark-toggle { zoom: var(--ws-nav-fit, 1); }
+.ws-header__logo {
+  font-size: clamp(0.8em, 2.8cqw, 1em);
+}
+
+/* UIkit's sizes in rem and px, in em here so they follow the boxes. */
+.ws-header__bar :is(.uk-navbar-item, .uk-navbar-nav > li > a, .uk-navbar-toggle) {
+  font-size: 0.875em;
+  min-height: 5.7143em; /* 80px */
+}
+
+.ws-header__bar .uk-logo {
+  font-size: 1.5em;
+}
+
+.ws-header__bar .uk-navbar-nav {
+  gap: 1.875em; /* 30px */
+}
+
+.ws-header__bar .ws-afterdark .afterdark-toggle {
+  font-size: 1em;
+  gap: 0.7143em; /* 10px */
+}
+
+.ws-header__bar .ws-burger__icon {
+  width: 1.4286em; /* 20px */
+  height: 1.4286em;
+}
 
 .ws-header .uk-navbar-nav > li > a {
   white-space: nowrap;
@@ -379,7 +402,7 @@ form input {
 .ws-header.ws-nav-fitted:not(.ws-nav-collapsed) .ws-burger,
 .ws-header.ws-nav-fitted:not(.ws-nav-collapsed) .ws-mobile-nav { display: none !important; }
 .ws-header.ws-nav-fitted:not(.ws-nav-collapsed) .ws-afterdark > .afterdark-toggle { display: flex !important; }
-.ws-header.ws-nav-fitted:not(.ws-nav-collapsed) .ws-afterdark { padding-left: calc(15px * var(--ws-nav-fit, 1)) !important; }
+.ws-header.ws-nav-fitted:not(.ws-nav-collapsed) .ws-afterdark { padding-left: 1.0714em !important; } /* 15px */
 .ws-header.ws-nav-collapsed .uk-navbar-nav { display: none !important; }
 .ws-header.ws-nav-collapsed .ws-burger { display: flex !important; }
 .ws-header.ws-nav-collapsed .ws-mobile-nav:not([hidden]) { display: block !important; }
@@ -393,9 +416,9 @@ form input {
   --ws-logo-height: var(--ws-logo-desktop-height);
   --ws-logo-icon-width: var(--ws-logo-desktop-width);
   font-weight: bold;
-  /* The bar grows with the logo and keeps this space above and below it */
-  padding-top: 16px;
-  padding-bottom: 19px;
+  /* The bar grows with the logo and keeps this space above and below it (16px and 19px at full size) */
+  padding-top: 0.6667em;
+  padding-bottom: 0.7917em;
 }
 
 /* The 10% gap is the only space at the bar's ends; the image keeps its small space before the title. */
@@ -427,7 +450,7 @@ form input {
 .ws-logo__image {
   display: block;
   width: auto;
-  height: var(--ws-logo-height, 36pt);
+  height: var(--ws-logo-height, 2em); /* 36pt */
   margin-right: 0.4em;
   object-fit: contain;
 }

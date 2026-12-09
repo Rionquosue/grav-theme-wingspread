@@ -6,15 +6,16 @@
 {% set logo_zoom = theme.logo_zoom ?? 100 %}
 {% set logo_style -%}
   {%- if desktop_size > 0 -%}
-    --ws-logo-desktop-height: {{ desktop_size }}pt; --ws-logo-desktop-width: auto;
+    --ws-logo-desktop-height: {{ desktop_size / 18 }}em; --ws-logo-desktop-width: auto;
   {%- endif -%}
   {%- if mobile_size > 0 -%}
-    --ws-logo-mobile-height: {{ mobile_size }}pt; --ws-logo-mobile-width: auto;
+    --ws-logo-mobile-height: {{ mobile_size / 18 }}em; --ws-logo-mobile-width: auto;
   {%- endif -%}
   {%- if logo_zoom > 0 and logo_zoom != 100 -%}
     --ws-logo-zoom: {{ logo_zoom / 100 }};
   {%- endif -%}
 {%- endset %}
+{# Logo sizes are in em of the logo (18pt at full size), so they scale with the bar. #}
 {# Two of the navigation bar's three boxes: the logo image and the site title, each linking home. #}
 <div class="ws-header__logo"{% if logo_style %} style="{{ logo_style }}"{% endif %}>
   {%- if (logo and logo.type in ['image', 'animated', 'vector']) or favicon -%}
