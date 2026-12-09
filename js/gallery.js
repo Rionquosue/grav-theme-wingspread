@@ -81,6 +81,15 @@ const initGallery = () => {
   // Items hidden by the category filter are left out of the lightbox.
   const filter = gallery.closest('[uk-filter]');
   if (filter) {
+    // The filter buttons are links to their category pages for when JavaScript doesn't run; here
+    // UIkit filters in place instead, so the link isn't followed (UIkit only cancels empty links).
+    // Listening once per filter element: it is replaced when navigate.js swaps the page.
+    if (!filter.dataset.wsLinksHandled) {
+      filter.dataset.wsLinksHandled = '';
+      filter.addEventListener('click', (event) => {
+        if (event.target instanceof Element && event.target.closest('[uk-filter-control] > a')) event.preventDefault();
+      });
+    }
     // UIkit sets the buttons' active state right after beforeFilter.
     UIkit.util.on(filter, 'beforeFilter', () => queueMicrotask(() => updateSubcategories(filter)));
     updateSubcategories(filter);

@@ -698,6 +698,13 @@ form input {
   }
 }
 
+/* Error pages: the onward links, wrapping with an even gap. */
+.ws-error__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 /* Without JavaScript, the documentation's Contents button is a plain link to the contents; following it
    shows them. (With JavaScript, UIkit opens them instead and the link isn't followed.) */
 /* Icons drawn by UIkit's script (uk-icon) carry their name as text, shown only until the icon is drawn,
