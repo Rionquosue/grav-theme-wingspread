@@ -97,6 +97,21 @@ form:
       validate:
         type: bool
       help: 'Underlines the site title in the navigation bar at all times. Disabled removes the underline, including on hover.'
+    fonts.logo:
+      type: media
+      label: 'Logo Text'
+      multiple: true
+      sources: [site]
+      help: 'The site title at the top left.'
+    font_size.logo:
+      type: number
+      label: 'Logo Text Size'
+      append: pt
+      validate:
+        type: number
+        min: 1
+        max: 500
+      help: 'Font size in points. Empty uses the theme size.'
     colors_section:
       type: section
       title: 'Colours'
@@ -501,21 +516,6 @@ form:
         font_size.navbar:
           type: number
           label: 'Navigation Bar Size'
-          append: pt
-          validate:
-            type: number
-            min: 1
-            max: 500
-          help: 'Font size in points. Empty uses the theme size.'
-        fonts.logo:
-          type: media
-          label: 'Logo Text'
-          multiple: true
-          sources: [site]
-          help: 'The site title at the top left.'
-        font_size.logo:
-          type: number
-          label: 'Logo Text Size'
           append: pt
           validate:
             type: number
