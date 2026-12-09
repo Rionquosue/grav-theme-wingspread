@@ -116,6 +116,9 @@ html {
   color: var(--ws-body-text);
   background: var(--ws-background);
   scrollbar-color: var(--ws-scrollbar) var(--ws-background);
+  /* Keep the scrollbar's space whether or not the page scrolls, so the layout and navigation bar
+     keep their width when content changes height (e.g. switching gallery categories). */
+  scrollbar-gutter: stable;
 }
 
 body {
