@@ -1,0 +1,46 @@
+{#- When the navigation bar collapses (see partials/navbar-collapse.css.twig for how).
+    js/navbar-fit.js measures the bar and adds .ws-header--collapsed when its boxes don't fit (and
+    .ws-header--measured once it runs). Until then, and without JavaScript, a breakpoint stands in: the
+    page width at which the bar should still hold the logo, title and navigation, estimated here from the
+    theme settings and the page's text. Sizes in px; pt is 4/3 px. -#}
+{%- set sizes = theme_config.font_size ?? {} -%}
+{#- The bar's font: body text, 1rem plus the 2pt --ws-size-step. -#}
+{%- set bar = 16 + 2 * 4 / 3 -%}
+{%- set nav_size = (sizes.navbar ?? 0) > 0 ? sizes.navbar * 4 / 3 : 0.875 * bar -%}
+{%- set logo_size = (sizes.logo ?? 0) > 0 ? sizes.logo * 4 / 3 : 1.5 * bar -%}
+{#- Average letter widths, in em: capitals (navigation and After Dark text is upper case) and mixed case.
+    Slightly generous, so the estimate errs toward collapsing early rather than crowding. -#}
+{%- set capitals = 0.7 -%}
+{%- set mixed = 0.62 -%}
+
+{#- Logo image: its height (Logo Size, else 2em of the logo text), and its width from its proportions. -#}
+{%- set logo = media_item(theme_config.logo ?? '') -%}
+{%- set logo_height = (theme_config.logo_size ?? 0) > 0 ? theme_config.logo_size / 18 * logo_size : 2 * logo_size -%}
+{%- set logo_width = 0 -%}
+{%- if logo and logo.type in ['image', 'animated', 'vector'] -%}
+  {%- set logo_width = logo.width and logo.height ? logo_height * logo.width / logo.height : logo_height -%}
+{%- elseif site_favicon() -%}
+  {%- set logo_width = (theme_config.logo_size ?? 0) > 0 ? logo_height : 1.5 * logo_size -%}
+{%- endif -%}
+
+{%- set title_width = site.title|length * mixed * logo_size -%}
+
+{#- Links: their text, with 1.875em of the bar's font between them; the box starts with 1.25em padding. -#}
+{%- set letters = 0 -%}
+{%- for p in nav_pages -%}{%- set letters = letters + p.menu|length -%}{%- endfor -%}
+{%- set nav_width = 1.25 * bar + letters * capitals * nav_size + max(nav_pages|length - 1, 0) * 1.875 * bar -%}
+
+{#- After Dark: 1.0714em padding, its label, a 0.7143em gap and the 2.75em switch. -#}
+{%- if config.plugins.afterdark.enabled -%}
+  {%- set label = config.plugins.afterdark.toggle_label ?: 'AFTERDARK.BAR_LABEL'|t -%}
+  {%- set nav_width = nav_width + 1.0714 * 0.875 * bar + label|length * capitals * nav_size + (0.7143 + 2.75) * nav_size -%}
+{%- endif -%}
+
+{#- The bar is 80% of the page; 17px more for a scrollbar. -#}
+{%- set breakpoint = ((logo_width + title_width + nav_width) / 0.8 + 17)|round(0, 'ceil') -%}
+<style>
+{% include 'partials/navbar-collapse.css.twig' with {p: '.ws-header--collapsed', pad: '.ws-header--collapsed.ws-header--afterdark'} %}
+@media (max-width: {{ breakpoint }}px) {
+{% include 'partials/navbar-collapse.css.twig' with {p: '.ws-header:not(.ws-header--measured)', pad: '.ws-header--afterdark:not(.ws-header--measured)'} %}
+}
+</style>

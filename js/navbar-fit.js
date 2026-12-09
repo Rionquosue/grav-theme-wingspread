@@ -1,6 +1,7 @@
 // Collapses the navigation bar into the menu button when its three boxes (logo, title, navigation)
 // don't fit the bar's full width. CSS does all the collapsing (.ws-header--collapsed in
-// css/base.style.css); this only measures. Without it, the CSS falls back to fixed breakpoints.
+// partials/navbar-collapse.css.twig); this only measures. Without it, the breakpoint Twig estimates
+// (partials/navbar-breakpoint.html.twig) stands in.
 (() => {
   const header = document.querySelector('.ws-header');
   const bar = header && header.querySelector('.ws-header__bar');
