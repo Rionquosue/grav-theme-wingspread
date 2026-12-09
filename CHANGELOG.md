@@ -1,3 +1,9 @@
+# v0.2.54
+## 12/09/2026
+
+1. [](#improved)
+    * The navigation bar resizes smoothly with the window: its shrinking is worked out by the browser's CSS from the bar's width, and the script only measures the bar when its content changes (page, fonts, links, After Dark)
+
 # v0.2.53
 ## 12/09/2026
 
