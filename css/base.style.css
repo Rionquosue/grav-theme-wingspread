@@ -304,14 +304,9 @@ form input {
   background: transparent;
 }
 
-/* The bar: a 10% gap on each side of the page, then three boxes in a row: the logo, the site title and
-   the navigation (links, After Dark switch, menu button). js/navfit.js sizes them to fit on one line:
-   first the title and navigation shrink together, down to half size; only then the logo shrinks, down
-   to 80%; past that the links collapse into the menu button and everything returns to full size. */
-/* The bar is a fixed-width div: exactly 80% of the page, with a 10% margin on each side. It is the
-   container everything in it is sized against (100cqw = its width), and its three boxes can't extend
-   past it: the logo and title boxes may narrow, and the navigation sits against its right edge, so
-   nothing reaches into the margins whatever the scripts have or haven't measured. */
+/* The bar is a fixed-width div: exactly 80% of the page, with a 10% margin on each side. It is a flex row
+   of three boxes (logo, site title, navigation) and the container everything in it is sized against
+   (100cqw = its width). The boxes never shrink below their content, so they can't overlap. */
 .ws-header .ws-header__bar {
   display: flex;
   flex-wrap: nowrap;
@@ -326,61 +321,43 @@ form input {
   container-type: inline-size;
 }
 
+/* Without JavaScript nothing collapses the links between 960px and the width they need, so the
+   navigation wraps onto a line of its own rather than leave the bar. */
+.ws-header:not(.ws-nav-fitted) .ws-header__bar {
+  flex-wrap: wrap;
+}
+
 .ws-header__logo,
 .ws-header__title,
 .ws-header__nav {
   display: flex;
   align-items: center;
-  min-width: 0;
 }
 
 .ws-header__logo {
-  flex: 0 1 auto;
+  flex: none;
 }
 
+/* The title takes the room between the logo and the navigation, and wraps between words when it runs
+   out; it never narrows past its longest word. */
 .ws-header__title {
   flex: 0 1 auto;
 }
 
-/* With the links in the menu, the title may narrow and wrap beside the menu button. */
-.ws-header.ws-nav-collapsed .ws-header__title,
-.ws-header:not(.ws-nav-fitted) .ws-header__title {
-  flex: 0 1 auto;
-}
-
 .ws-header__nav {
-  flex: 0 1 auto;
+  flex: none;
   justify-content: flex-end;
   margin-left: auto;
   padding-left: 20px;
 }
 
-/* js/navfit.js measures the boxes at their natural widths. */
-.ws-header.ws-nav-measuring :is(.ws-header__logo, .ws-header__title, .ws-header__nav) {
-  flex: none;
-}
-
-/* The shrink factors (1 = full size), worked out by the browser from the bar's width on every frame, so
-   resizing the window needs no script. js/navfit.js only measures the boxes at full size and at their
-   limits when their content changes (page, fonts, links, logo size) and stores what each scale needs:
-     --ws-fit-nav-c + --ws-fit-nav-k * scale   the room the three boxes need while the title and
-                                               navigation shrink (logo at full size)
-     --ws-fit-logo-c - --ws-fit-logo-k * (1 - scale)   the room they need while the logo shrinks (title and
-                                               navigation at half size)
-     --ws-fit-title-c, --ws-fit-title-k        collapsed: the room beside the logo and menu button, and the
-                                               title's longest word, which scales down only if it can't fit
-   --ws-room is the bar's width in pixels as a plain number (tan(atan2()) turns a length into a number;
-   100cqw is the bar's width, as the bar is the container), less 1px for rounding. Zoom scales each box as a whole, text, images and spacing alike.
-   The After Dark dialogs stay outside the zoomed parts. */
+/* Sizes follow the bar's width, worked out by the browser: the title and navigation shrink from full
+   size at --ws-header-full-width down to half size; the logo then shrinks to 80%. tan(atan2(a, b)) is
+   a / b as a plain number. Zoom scales each box as a whole, text, images and spacing alike. */
 .ws-header {
-  --ws-room: calc(tan(atan2(100cqw, 1px)) - 1);
-  --ws-nav-fit: clamp(0.5, calc((var(--ws-room) - var(--ws-fit-nav-c, 0)) / var(--ws-fit-nav-k, 1)), 1);
-  --ws-logo-fit: clamp(0.8, calc(1 - (var(--ws-fit-logo-c, 0) - var(--ws-room)) / var(--ws-fit-logo-k, 1)), 1);
-}
-
-.ws-header.ws-nav-collapsed {
-  --ws-nav-fit: clamp(0.05, calc((var(--ws-room) - var(--ws-fit-title-c, 0)) / var(--ws-fit-title-k, 1)), 1);
-  --ws-logo-fit: 1;
+  --ws-header-full-width: 1200px;
+  --ws-nav-fit: clamp(0.5, tan(atan2(100cqw, var(--ws-header-full-width))), 1);
+  --ws-logo-fit: clamp(0.8, tan(atan2(100cqw, var(--ws-header-full-width) * 0.5)), 1);
 }
 
 .ws-header .ws-logo:not(.ws-logo__text) { zoom: var(--ws-logo-fit, 1); }
@@ -388,19 +365,16 @@ form input {
 .ws-header .uk-navbar-nav,
 .ws-header .ws-afterdark > .afterdark-toggle { zoom: var(--ws-nav-fit, 1); }
 
-.ws-header .ws-logo,
 .ws-header .uk-navbar-nav > li > a {
   white-space: nowrap;
 }
 
-/* With the links in the menu, a long title wraps beside the menu button instead of widening the bar. */
-.ws-header.ws-nav-collapsed .ws-logo__text,
-.ws-header:not(.ws-nav-fitted) .ws-logo__text {
+.ws-header .ws-logo__text {
   white-space: normal;
   overflow-wrap: normal;
 }
 
-/* Once js/navfit.js has run it alone decides between the links and the menu button, at any width. */
+/* js/navfit.js switches between the links and the menu button when the links no longer fit. */
 .ws-header.ws-nav-fitted:not(.ws-nav-collapsed) .uk-navbar-nav { display: flex !important; }
 .ws-header.ws-nav-fitted:not(.ws-nav-collapsed) .ws-burger,
 .ws-header.ws-nav-fitted:not(.ws-nav-collapsed) .ws-mobile-nav { display: none !important; }
