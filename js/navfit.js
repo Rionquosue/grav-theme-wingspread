@@ -22,7 +22,12 @@
     // js/header.js moves the After Dark switch between the bar and the menu on this event.
     document.dispatchEvent(new Event('wingspread:navfit'));
   };
-  const overflows = () => bar.scrollWidth > bar.clientWidth + 1;
+  // The three boxes can't shrink below their content, so they collide when their widths add up to more
+  // than the bar. Only the boxes count: anything else that reaches past the bar's edge (the logo's
+  // zoom, a link's underline, a positioned part of the After Dark switch) is drawing, not a collision.
+  const boxes = [...bar.querySelectorAll(':scope > :is(.ws-header__logo, .ws-header__title, .ws-header__nav)')];
+  const needed = () => boxes.reduce((sum, box) => sum + box.getBoundingClientRect().width, 0);
+  const overflows = () => needed() > bar.clientWidth + 1;
 
   const fit = () => {
     header.style.removeProperty('--ws-fit');
@@ -30,8 +35,8 @@
     openAt = 0;
     if (!overflows()) return; // full size fits
     const em = parseFloat(getComputedStyle(bar).fontSize);
-    header.style.setProperty('--ws-fit', `${(100 * em) / bar.scrollWidth}cqw`);
-    if (overflows()) { openAt = bar.scrollWidth; set(true); }
+    header.style.setProperty('--ws-fit', `${(100 * em) / needed()}cqw`);
+    if (overflows()) { openAt = needed(); set(true); }
   };
 
   new ResizeObserver(() => {
