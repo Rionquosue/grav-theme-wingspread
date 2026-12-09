@@ -1112,6 +1112,121 @@ form input {
   }
 }
 
+/* Product carousel without JavaScript (html:not(.ws-js), see partials/base.html.twig): the slides are a
+   strip to swipe or scroll through, snapping to one slide at a time. Each slide has links to the
+   slides either side of it (shown on hover or focus, like UIkit's arrows), and each thumbnail links
+   to its slide. The current thumbnail follows the strip as it scrolls where the browser supports
+   scroll-target-group, and otherwise the last thumbnail or arrow followed. With JavaScript, UIkit's
+   slideshow runs the carousel and none of this applies. */
+html:not(.ws-js) .ws-product__carousel .uk-slideshow-items {
+  display: flex;
+  aspect-ratio: var(--ws-product-ratio, 4 / 3);
+  max-height: 640px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  touch-action: auto; /* UIkit's pan-y leaves sideways swipes to its JavaScript */
+  scrollbar-width: thin;
+  scrollbar-color: var(--ws-scrollbar) transparent;
+}
+
+html:not(.ws-js) .ws-product__carousel .uk-slideshow-items > * {
+  position: relative;
+  display: block;
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  /* Following a link to a slide brings the carousel into view below the sticky header. */
+  scroll-margin-top: 25vh;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.ws-js) .ws-product__carousel .uk-slideshow-items {
+    scroll-behavior: smooth;
+  }
+}
+
+/* UIkit's own arrows and the thumbnails' play icons need JavaScript; each slide's links stand in for the arrows. */
+html:not(.ws-js) .ws-product__carousel [uk-slideshow-item="previous"],
+html:not(.ws-js) .ws-product__carousel [uk-slideshow-item="next"],
+html.ws-js .ws-product__step {
+  display: none;
+}
+
+html:not(.ws-js) .ws-product__thumbs {
+  scroll-target-group: auto;
+}
+
+@supports selector(:target-current) {
+  html:not(.ws-js) .ws-product__thumbs > * > :target-current::after {
+    opacity: 0;
+  }
+
+  html:not(.ws-js) .ws-product__thumbs > * > :target-current::before {
+    transform: scaleX(1);
+  }
+}
+
+/* Elsewhere: the first thumbnail, until a slide is followed to (for up to 24 slides). */
+@supports not selector(:target-current) {
+  html:not(.ws-js) .ws-product__carousel:not(:has(.uk-slideshow-items > :target)) .ws-product__thumbs > :first-child > *::after,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(1):target) .ws-product__thumbs > :nth-child(1) > *::after,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(2):target) .ws-product__thumbs > :nth-child(2) > *::after,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(3):target) .ws-product__thumbs > :nth-child(3) > *::after,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(4):target) .ws-product__thumbs > :nth-child(4) > *::after,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(5):target) .ws-product__thumbs > :nth-child(5) > *::after,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(6):target) .ws-product__thumbs > :nth-child(6) > *::after,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(7):target) .ws-product__thumbs > :nth-child(7) > *::after,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(8):target) .ws-product__thumbs > :nth-child(8) > *::after,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(9):target) .ws-product__thumbs > :nth-child(9) > *::after,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(10):target) .ws-product__thumbs > :nth-child(10) > *::after,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(11):target) .ws-product__thumbs > :nth-child(11) > *::after,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(12):target) .ws-product__thumbs > :nth-child(12) > *::after,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(13):target) .ws-product__thumbs > :nth-child(13) > *::after,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(14):target) .ws-product__thumbs > :nth-child(14) > *::after,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(15):target) .ws-product__thumbs > :nth-child(15) > *::after,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(16):target) .ws-product__thumbs > :nth-child(16) > *::after,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(17):target) .ws-product__thumbs > :nth-child(17) > *::after,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(18):target) .ws-product__thumbs > :nth-child(18) > *::after,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(19):target) .ws-product__thumbs > :nth-child(19) > *::after,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(20):target) .ws-product__thumbs > :nth-child(20) > *::after,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(21):target) .ws-product__thumbs > :nth-child(21) > *::after,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(22):target) .ws-product__thumbs > :nth-child(22) > *::after,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(23):target) .ws-product__thumbs > :nth-child(23) > *::after,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(24):target) .ws-product__thumbs > :nth-child(24) > *::after {
+    opacity: 0;
+  }
+
+  html:not(.ws-js) .ws-product__carousel:not(:has(.uk-slideshow-items > :target)) .ws-product__thumbs > :first-child > *::before,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(1):target) .ws-product__thumbs > :nth-child(1) > *::before,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(2):target) .ws-product__thumbs > :nth-child(2) > *::before,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(3):target) .ws-product__thumbs > :nth-child(3) > *::before,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(4):target) .ws-product__thumbs > :nth-child(4) > *::before,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(5):target) .ws-product__thumbs > :nth-child(5) > *::before,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(6):target) .ws-product__thumbs > :nth-child(6) > *::before,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(7):target) .ws-product__thumbs > :nth-child(7) > *::before,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(8):target) .ws-product__thumbs > :nth-child(8) > *::before,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(9):target) .ws-product__thumbs > :nth-child(9) > *::before,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(10):target) .ws-product__thumbs > :nth-child(10) > *::before,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(11):target) .ws-product__thumbs > :nth-child(11) > *::before,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(12):target) .ws-product__thumbs > :nth-child(12) > *::before,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(13):target) .ws-product__thumbs > :nth-child(13) > *::before,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(14):target) .ws-product__thumbs > :nth-child(14) > *::before,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(15):target) .ws-product__thumbs > :nth-child(15) > *::before,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(16):target) .ws-product__thumbs > :nth-child(16) > *::before,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(17):target) .ws-product__thumbs > :nth-child(17) > *::before,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(18):target) .ws-product__thumbs > :nth-child(18) > *::before,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(19):target) .ws-product__thumbs > :nth-child(19) > *::before,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(20):target) .ws-product__thumbs > :nth-child(20) > *::before,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(21):target) .ws-product__thumbs > :nth-child(21) > *::before,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(22):target) .ws-product__thumbs > :nth-child(22) > *::before,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(23):target) .ws-product__thumbs > :nth-child(23) > *::before,
+  html:not(.ws-js) .ws-product__carousel:has(.uk-slideshow-items > :nth-child(24):target) .ws-product__thumbs > :nth-child(24) > *::before {
+    transform: scaleX(1);
+  }
+}
+
 /* Product view: a buffer on both sides of the carousel, thumbnails and text */
 .ws-product {
   --ws-product-buffer: clamp(12px, 2vw, 32px);

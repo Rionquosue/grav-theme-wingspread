@@ -74,6 +74,11 @@ const bindCarousel = (carousel) => {
     const frame = event.target.querySelector?.('.ws-product__zoom');
     if (frame) reset(frame);
   });
+  // The thumbnails link to their slides for when JavaScript doesn't run (see product-detail.html.twig);
+  // here UIkit shows the slide instead, so the link isn't followed.
+  carousel.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('.ws-product__thumbs a')) event.preventDefault();
+  });
 };
 
 // Zoom resets when the product modal closes, and the URL hash follows the open product so it can be shared.
