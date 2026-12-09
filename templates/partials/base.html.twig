@@ -40,7 +40,7 @@
               {# The icon is in the page itself, so the button shows without JavaScript. #}
               <svg class="ws-burger__icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect y="3" width="20" height="2" fill="currentColor"/><rect y="9" width="20" height="2" fill="currentColor"/><rect y="15" width="20" height="2" fill="currentColor"/></svg>
             </label>
-            {# The After Dark switch's container: a fixed-width flexbox at the end of the navigation bar; below the breakpoint, the menu's last row (css/base.style.css). #}
+            {# The After Dark switch's container: a flexbox, as wide as its text, at the end of the navigation bar; below the breakpoint, the menu's last row (css/base.style.css). #}
             {% if config.plugins.afterdark.enabled %}
               <div class="uk-navbar-item ws-afterdark">
                 {% include 'partials/afterdark-toggle.html.twig' %}

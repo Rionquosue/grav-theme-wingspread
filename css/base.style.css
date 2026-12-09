@@ -552,9 +552,8 @@ form input {
   display: flex;
   flex: none;
   align-items: center;
-  justify-content: flex-end;
   box-sizing: border-box;
-  width: 11.25rem; /* fixed, so the breakpoint below can add exactly this much */
+  width: max-content; /* always as wide as its text, whatever the font and Navbar Text Size */
   padding: 0 0 0 1.0714em; /* 15px */
 }
 
@@ -562,8 +561,9 @@ form input {
    menu button, the title wraps between words beside it, and the After Dark container leaves the bar to
    become the menu's last row (hidden until the menu button is checked, then placed at the foot of the
    header, in room the menu keeps for it). With After Dark enabled (Twig adds .ws-header--afterdark), the
-   same rules apply up to 960px plus the After Dark container's width (11.25rem, above). Media queries
-   can't take a class, so the rules are written once for each breakpoint. */
+   same rules apply up to 960px plus 15rem, an estimate of the After Dark container's width (a media
+   query can't read it). Media queries can't take a class, so the rules are written once for each
+   breakpoint. */
 @media (max-width: 959px) {
   .ws-header .uk-navbar-nav { display: none; }
   .ws-header .ws-burger { display: flex; }
@@ -593,7 +593,7 @@ form input {
   .ws-header--afterdark .ws-mobile-nav { padding-bottom: calc(18px + 3rem); }
 }
 
-@media (max-width: calc(959px + 11.25rem)) {
+@media (max-width: calc(959px + 15rem)) {
   .ws-header--afterdark .uk-navbar-nav { display: none; }
   .ws-header--afterdark .ws-burger { display: flex; }
   .ws-header--afterdark .ws-nav-toggle { display: block; }
