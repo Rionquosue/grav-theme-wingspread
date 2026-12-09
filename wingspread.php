@@ -14,6 +14,7 @@ use Grav\Common\File\CompiledYamlFile;
 use Grav\Common\Utils;
 use Grav\Common\Cache;
 use Grav\Common\Filesystem\Folder;
+use Grav\Framework\Psr7\Response;
 use Twig\TwigFunction;
 use RocketTheme\Toolbox\Event\Event;
 use Symfony\Component\Yaml\Yaml;
@@ -141,7 +142,8 @@ class Wingspread extends Theme
     public static function getSubscribedEvents(): array
     {
         return [
-            'onThemeInitialized' => ['onThemeInitialized', 0],
+            // Runs before every other listener, and before Grav handles tasks, actions and the API.
+            'onThemeInitialized' => [['guardRequest', 100000], ['onThemeInitialized', 0]],
             'onTwigInitialized' => ['onTwigInitialized', 0],
             'onAdminAfterSave'=> ['onAdminAfterSave',0],
         ];
@@ -154,6 +156,42 @@ class Wingspread extends Theme
         ['label' => 'Terms & Conditions', 'link' => '/terms'],
         ['label' => 'Licence', 'link' => '/licence'],
     ];
+
+    /**
+     * The public site takes only plain page views. Anything that would act on the server is refused unless
+     * the visitor is signed in as an administrator:
+     *   - any method other than GET or HEAD (POST, PUT, DELETE, ...) to a page, and
+     *   - a task or action (`task=`/`action=` in a form, or `/task:...` in the address), on any method.
+     * The After Dark switch's own POST is handled earlier by its plugin, so it never reaches this. The API
+     * has its own sign-in (Admin2 talks only to it), so its address is left to it. The admin page itself
+     * is guarded like any other: it only needs GET.
+     */
+    public function guardRequest(): void
+    {
+        $config = $this->grav['config'];
+        $route = '/' . trim((string) $this->grav['uri']->route(), '/');
+        $api = '/' . trim((string) $config->get('plugins.api.route'), '/');
+        if ($api !== '/' && ($route === $api || str_starts_with($route, $api . '/'))) {
+            return;
+        }
+
+        $method = strtoupper($this->grav['request']->getMethod());
+        $acts = $this->grav['task'] !== null || $this->grav['action'] !== null;
+        if (!$acts && ($method === 'GET' || $method === 'HEAD')) {
+            return;
+        }
+
+        $user = $this->grav['user'] ?? null;
+        if ($user && $user->authenticated && ($user->authorize('admin.super') || $user->authorize('admin.login'))) {
+            return;
+        }
+
+        $this->grav->close(new Response(
+            $method === 'GET' || $method === 'HEAD' ? 403 : 405,
+            ['Content-Type' => 'text/plain; charset=utf-8', 'Cache-Control' => 'no-store', 'Allow' => 'GET, HEAD'],
+            'Not allowed.'
+        ));
+    }
 
     public function onThemeInitialized(): void
     {
