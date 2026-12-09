@@ -12,7 +12,7 @@ Bundled libraries:
 * PhotoSwipe 5.4.4
 * PhotoSwipe Dynamic Caption plugin 1.2.7
 * PhotoSwipe Video plugin 1.0.2
-* hls.js 1.7.5 (Apache-2.0, `js/libs/hls/LICENSE`): plays HLS (`.m3u8`) videos in browsers without native HLS; loaded only on pages that have one
+* hls.js 1.7.5 (Apache-2.0, `js/libs/hls/LICENSE`): plays HLS (`.m3u8`) videos in browsers without native HLS; preloaded with every page
 
 Optional:
 

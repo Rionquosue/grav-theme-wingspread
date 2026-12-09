@@ -21,6 +21,9 @@
     {% if background_css %}<style>{{ background_css|raw }}</style>{% endif %}
     {% set colors_css = theme_colors_css() %}
     {% if colors_css %}<style>{{ colors_css|raw }}</style>{% endif %}
+    {# hls.js loads with every page, so js/hls-video.js has it ready for HLS videos. #}
+    <link rel="modulepreload" href="{{ url('theme://js/libs/hls/hls.min.mjs') }}">
+    <link rel="modulepreload" href="{{ url('theme://js/hls-video.js') }}">
   </head>
 <body class="{% block body_classes %}{% endblock %}">
   <div class="wrapper">

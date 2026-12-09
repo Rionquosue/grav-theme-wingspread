@@ -1,8 +1,8 @@
 // HLS videos (.m3u8 playlists). Twig writes an HLS video as a typed <source>
 // (partials/video.html.twig): without JavaScript, browsers with native HLS (Safari, iOS, recent Chrome)
 // play it, and the others skip it without fetching it, showing an empty player rather than an error.
-// With JavaScript, an HLS video in a browser without native HLS is played by hls.js, loaded only when a
-// page has one. Other videos are left to the browser.
+// With JavaScript, an HLS video in a browser without native HLS is played by hls.js, which every page
+// preloads (partials/base.html.twig). Other videos are left to the browser.
 const HLS = /\.m3u8(?:$|[?#])/i;
 const HLS_TYPE = 'application/vnd.apple.mpegurl';
 const players = new Map(); // video element -> its hls.js player (null while hls.js loads)
