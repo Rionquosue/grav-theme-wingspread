@@ -1,3 +1,21 @@
+# v0.2.68
+## 12/09/2026
+
+1. [](#improved)
+    * Menu dropdown: links are centred; it closes on a click outside it (without JavaScript too) and on Escape; the menu button is a 44px target; the dropdown never runs past the bottom of the window
+    * The After Dark age and blocked dialogs are a centred card in the theme's colours, outlined with the divider gradient, with theme buttons
+    * Gallery filter buttons link to their category pages, so they work without JavaScript; the selected one is marked as current for screen readers
+    * Gallery sub-category buttons are smaller with a fainter outline, so they read as secondary to the category row
+    * Gallery thumbnails always have a name: their alt text, else their description, else the category title
+    * Product page: the carousel takes the first image's shape (at most 640px tall) and sits beside the details, instead of a fixed 4:3 box with empty sides; images are never cropped
+    * Product thumbnails are fitted whole in their square, on 80% black, instead of cropped
+    * Product filter toggles are uppercase like the other buttons; filter headings are h2 (same look)
+    * Error pages link onward: home, products and documentation
+2. [](#bugfix)
+    * The product page and modal showed blank store buttons for rows without a store or link; they use the same store list as the products page
+    * The product page had no h1: the title is h1 there (h2 in the modal), with the same look
+    * The sort menu showed no focus: its focus border now applies, with the theme's focus glow
+
 # v0.2.67
 ## 12/09/2026
 
