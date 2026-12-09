@@ -1,0 +1,12 @@
+{# A <video> for a media URL. An HLS playlist (.m3u8) is a typed <source>: browsers that can't play HLS
+   natively skip it without fetching it, so they show an empty player instead of an error, and
+   js/hls-video.js plays it through hls.js. Other videos keep a plain src (a type such as
+   video/quicktime would make some browsers skip files they can play). `attrs` are the element's other
+   attributes, written as they are. #}
+{% macro video(url, attrs) %}
+  {%- if url matches '/\\.m3u8(?:$|[?#])/i' -%}
+    <video {{ attrs|raw }}><source src="{{ url }}" type="application/vnd.apple.mpegurl"></video>
+  {%- else -%}
+    <video src="{{ url }}" {{ attrs|raw }}></video>
+  {%- endif -%}
+{% endmacro %}

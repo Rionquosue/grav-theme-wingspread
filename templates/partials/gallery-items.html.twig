@@ -4,6 +4,7 @@
    Each cell's data-category holds the path of its category and of every category above it, e.g. "events events/2026". #}
 {% macro cells(category, parent, parent_tokens, depth, sectioned) %}
   {% import _self as gallery %}
+  {% import 'partials/video.html.twig' as videos %}
   {% set path = (parent ? parent ~ '/' : '') ~ category.slug %}
   {% set tokens = (parent_tokens ? parent_tokens ~ ' ' : '') ~ path %}
   {% for m in gallery_media(category) %}
@@ -13,7 +14,7 @@
     <div class="ws-gallery__cell" data-category="{{ tokens }}">
       {% if m.type == 'video' %}
         <a class="ws-gallery__item ws-gallery__item--video" href="{{ m.url }}" data-pswp-type="video" aria-label="{{ label }}" data-pswp-width="{{ m.width ?: 1920 }}" data-pswp-height="{{ m.height ?: 1080 }}">
-          <video src="{{ m.url }}#t=0.1" muted playsinline preload="metadata"></video>
+          {{ videos.video(m.url ~ '#t=0.1', 'muted playsinline preload="metadata"') }}
           <span class="ws-gallery__play" uk-icon="icon: play-circle; ratio: 2.5"></span>
       {% else %}
         <a class="ws-gallery__item" href="{{ m.url }}" data-pswp-width="{{ m.width ?: 1920 }}" data-pswp-height="{{ m.height ?: 1080 }}">

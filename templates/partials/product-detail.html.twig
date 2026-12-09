@@ -1,4 +1,5 @@
 {# Carousel and details for one product. Expects `product`; `modal` fills the screen. #}
+{% import 'partials/video.html.twig' as videos %}
 {% set media = page_media(product, 'carousel') %}
 {# On the product page the carousel takes the first image's shape (at most 640px tall), so the image
    fills it instead of sitting in a 4:3 box with empty sides, and it sits beside the details. #}
@@ -14,7 +15,7 @@
             {% for m in media %}
               <div>
                 {% if m.type == 'video' %}
-                  <video class="ws-product__media" src="{{ m.url }}" controls playsinline preload="metadata" uk-video="autoplay: false"></video>
+                  {{ videos.video(m.url, 'class="ws-product__media" controls playsinline preload="metadata" uk-video="autoplay: false"') }}
                 {% else %}
                   <div class="ws-product__zoom">
                     <img class="ws-product__media" src="{{ m.url }}" alt="{{ m.alt ?: product.title }}">
@@ -34,7 +35,7 @@
               <li uk-slideshow-item="{{ loop.index0 }}">
                 <a class="ws-product__thumb" href aria-label="{{ m.alt ?: product.title }}">
                   {% if m.type == 'video' %}
-                    <video src="{{ m.url }}#t=0.1" muted playsinline preload="metadata" aria-hidden="true"></video>
+                    {{ videos.video(m.url ~ '#t=0.1', 'muted playsinline preload="metadata" aria-hidden="true"') }}
                     <span class="ws-product__play" uk-icon="icon: play-circle; ratio: 1.2"></span>
                   {% else %}
                     <img src="{{ m.medium ? m.medium.cropResize(160, 160).url : m.url }}" alt="">
