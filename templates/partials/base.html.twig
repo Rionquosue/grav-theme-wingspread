@@ -41,22 +41,25 @@
               {# The icon is in the page itself, so the button shows without JavaScript. #}
               <svg class="ws-burger__icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect y="3" width="20" height="2" fill="currentColor"/><rect y="9" width="20" height="2" fill="currentColor"/><rect y="15" width="20" height="2" fill="currentColor"/></svg>
             </label>
-            {# The After Dark switch's container: a flexbox, as wide as its text, at the end of the navigation bar; below the breakpoint, the menu's last row (css/base.style.css). #}
-            {% if config.plugins.afterdark.enabled %}
-              <div class="uk-navbar-item ws-afterdark">
-                {% include 'partials/afterdark-toggle.html.twig' %}
-              </div>
-            {% endif %}
+            {# The menu: a dropdown under the menu button when the bar is collapsed, holding the links and the
+               After Dark switch's container (a flexbox, as wide as its text) as its last row. When the bar
+               isn't collapsed, the menu box gives way (display: contents) and only the After Dark container
+               shows, at the end of the navigation bar. All CSS: css/base.style.css. #}
+            <div id="ws-mobile-nav" class="ws-mobile-nav">
+              <ul class="uk-nav uk-nav-default" data-afterdark-region="mobile-nav">
+                {% for p in nav_pages %}
+                  <li class="{{ p.active or p.activeChild ? 'uk-active' }}"><a href="{{ p.url }}">{{ p.menu }}</a></li>
+                {% endfor %}
+              </ul>
+              {% if config.plugins.afterdark.enabled %}
+                <div class="uk-navbar-item ws-afterdark">
+                  {% include 'partials/afterdark-toggle.html.twig' %}
+                </div>
+              {% endif %}
+            </div>
           </div>
         </div>
       </nav>
-      <div id="ws-mobile-nav" class="ws-mobile-nav">
-        <ul class="uk-nav uk-nav-default" data-afterdark-region="mobile-nav">
-          {% for p in nav_pages %}
-            <li class="{{ p.active or p.activeChild ? 'uk-active' }}"><a href="{{ p.url }}">{{ p.menu }}</a></li>
-          {% endfor %}
-        </ul>
-      </div>
     </header>
     {# Right after the header, so the bar is measured before the page is first shown. #}
     <script src="{{ url('theme://js/navbar-fit.js') }}"></script>

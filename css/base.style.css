@@ -415,7 +415,14 @@ form input {
   outline-offset: 2px;
 }
 
+/* The menu box gives way while the bar isn't collapsed: its links are hidden, and the After Dark container
+   inside it is a flex item of the navigation, at the end of the bar. Collapsed, it's the menu button's
+   dropdown (partials/navbar-collapse.css.twig). */
 .ws-mobile-nav {
+  display: contents;
+}
+
+.ws-mobile-nav > .uk-nav {
   display: none;
 }
 
@@ -549,7 +556,7 @@ form input {
 }
 
 /* After Dark toggle (grav-plugin-afterdark): Twig puts its container, a flexbox, at the end of the
-   navigation bar at every width. Only the switch itself uses JavaScript (the plugin's). Its colours are the plugin's Toggle Colours settings (--afterdark-*); --ws-toggle-* are only set by
+   navigation bar, inside the menu box (the dropdown's last row when the bar is collapsed). Only the switch itself uses JavaScript (the plugin's). Its colours are the plugin's Toggle Colours settings (--afterdark-*); --ws-toggle-* are only set by
    switch colours saved in this theme before those settings existed. */
 .ws-header .ws-afterdark {
   display: flex;

@@ -39,8 +39,8 @@
 {#- The bar is 80% of the page; 17px more for a scrollbar. -#}
 {%- set breakpoint = ((logo_width + title_width + nav_width) / 0.8 + 17)|round(0, 'ceil') -%}
 <style>
-{% include 'partials/navbar-collapse.css.twig' with {p: '.ws-header--collapsed', pad: '.ws-header--collapsed.ws-header--afterdark'} %}
+{% include 'partials/navbar-collapse.css.twig' with {p: '.ws-header--collapsed'} %}
 @media (max-width: {{ breakpoint }}px) {
-{% include 'partials/navbar-collapse.css.twig' with {p: '.ws-header:not(.ws-header--measured)', pad: '.ws-header--afterdark:not(.ws-header--measured)'} %}
+{% include 'partials/navbar-collapse.css.twig' with {p: '.ws-header:not(.ws-header--measured)'} %}
 }
 </style>
