@@ -253,10 +253,19 @@ form input {
 }
 
 /* Navigation bar */
-.ws-header {
+/* The bar is as wide as the visible page (--ws-page-width, set by js/navfit.js from the page's own width,
+   scrollbar excluded), not the body or wrapper, so content wider than the page can't stretch or shift it.
+   This also holds while UIkit's sticky header is fixed, which otherwise copies a width in pixels. */
+.ws-header,
+.ws-header.uk-sticky-fixed {
   position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--ws-page-width, 100%) !important;
+  max-width: var(--ws-page-width, 100%);
   background: linear-gradient(180deg, var(--ws-banner-top), var(--ws-banner-bottom));
 }
+
 
 .ws-header::after {
   content: '';
