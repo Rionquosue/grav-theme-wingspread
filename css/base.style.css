@@ -450,10 +450,13 @@ form input {
    remove. A link's underline doesn't reach inside an inline-block, so the title sits in one and
    only the Underline Logo Text option underlines it. The link is a block, not UIkit's flex item:
    inside a flexbox the title would be made a block, and the link's underline would reach it. Its
-   box (.ws-header__title) centres it instead. */
+   box (.ws-header__title) centres it instead, so it has no vertical padding (.ws-logo's is uneven and
+   would put the title's centre off the navigation text's). */
 .ws-header .uk-navbar-item.ws-logo__text {
   display: block;
   min-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
 }
 
 .ws-header .ws-logo__title {
