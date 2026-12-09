@@ -32,6 +32,7 @@ class Wingspread extends Theme
     private const array SIZE_TARGETS = [
         'h1' => 'h1, .uk-h1, .uk-article-title, .ws-chapter h1',
         'navbar' => '.uk-navbar-nav > li > a, .uk-navbar-toggle, .ws-mobile-nav .uk-nav > li > a, .ws-afterdark .afterdark-toggle',
+        'logo' => '.ws-header__bar .uk-logo',
         'footer' => '.ws-footer, .ws-footer .uk-subnav > * > :first-child',
     ];
 

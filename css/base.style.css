@@ -353,13 +353,16 @@ form input {
 
 /* Everything inside the boxes is in em, so text, images and spacing follow each box's font size. */
 /* UIkit's sizes in rem and px, in em here so they follow the boxes. */
-.ws-header__bar :is(.uk-navbar-item, .uk-navbar-nav > li > a, .uk-navbar-toggle) {
+/* The logo isn't in this rule: it would outrank the logo's own size and the Logo Text Size setting. */
+.ws-header__bar :is(.uk-navbar-item:not(.uk-logo), .uk-navbar-nav > li > a, .uk-navbar-toggle) {
   font-size: 0.875em;
   min-height: 5.7143em; /* 80px */
 }
 
+/* 18pt unless Logo Text Size is set (its rule uses this selector and comes later in the page). */
 .ws-header__bar .uk-logo {
   font-size: 1.5em;
+  min-height: 3.3333em; /* 80px */
 }
 
 .ws-header__bar .uk-navbar-nav {
@@ -461,12 +464,21 @@ form input {
 
 /* Firefox's "Always underline links" setting forces an underline on the link that `none` can't
    remove. A link's underline doesn't reach inside an inline-block, so the title sits in one and
-   only the Underline Logo Text option underlines it. */
-.ws-logo__title {
-  display: inline-block;
+   only the Underline Logo Text option underlines it. The link is a block, not UIkit's flex item:
+   inside a flexbox the title would be made a block, and the link's underline would reach it. Its
+   box (.ws-header__title) centres it instead. */
+.ws-header .uk-navbar-item.ws-logo__text {
+  display: block;
+  min-height: 0;
 }
 
-.ws-logo--underline .ws-logo__title {
+.ws-header .ws-logo__title {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.ws-header .ws-logo--underline .ws-logo__title,
+.ws-header .ws-logo--underline:hover .ws-logo__title {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -556,6 +568,38 @@ form input {
   display: flex;
   align-items: center;
   padding: 0 0 0 1.0714em; /* 15px */
+}
+
+/* Below the breakpoint the container leaves the bar and becomes the menu's last row: hidden until the
+   menu button is checked, then placed at the foot of the header, in room the menu keeps for it. */
+@media (max-width: 959px) {
+  .ws-header .ws-header__bar {
+    position: static;
+  }
+
+  .ws-header .ws-afterdark {
+    display: none;
+  }
+
+  .ws-nav-toggle:checked ~ .uk-navbar-container .ws-afterdark {
+    display: flex;
+    position: absolute;
+    left: 15px;
+    right: 15px;
+    bottom: 18px;
+    z-index: 1; /* above the menu's background, which comes later in the page */
+    box-sizing: border-box;
+    height: 3rem;
+    min-height: 0;
+    padding: 0.5rem 0 0;
+    font-size: 1rem;
+    justify-content: flex-start;
+    animation: uk-fade 0.3s ease-out, uk-slide-top-small 0.3s ease-out;
+  }
+
+  .ws-header:has(.ws-afterdark) .ws-mobile-nav {
+    padding-bottom: calc(18px + 3rem);
+  }
 }
 
 .ws-afterdark .afterdark-toggle {
