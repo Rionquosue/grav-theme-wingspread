@@ -1,3 +1,12 @@
+# v0.2.57
+## 12/09/2026
+
+1. [](#improved)
+    * The navigation bar stays at full size, logo and title on the left and navigation on the right, until its boxes collide; only then do they shrink with the bar (the title and navigation to half size, then the logo to 80%)
+    * The title stays on one line beside the links
+2. [](#bugfix)
+    * The links no longer collapse into the menu button while there is room for them
+
 # v0.2.56
 ## 12/09/2026
 
