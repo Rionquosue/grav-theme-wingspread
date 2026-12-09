@@ -827,7 +827,9 @@ public function backgroundCss(): string
         }
         $stops = self::dividerStops();
         if ($stops !== self::DIVIDER) {
-            $declarations[] = '--ws-divider: linear-gradient(90deg, ' . implode(', ', array_map(fn ($s) => "{$s['color']} {$s['position']}%", $stops)) . ');';
+            $list = implode(', ', array_map(fn ($s) => "{$s['color']} {$s['position']}%", $stops));
+            $declarations[] = "--ws-divider: linear-gradient(90deg, {$list});";
+            $declarations[] = "--ws-divider-diagonal: linear-gradient(135deg, {$list});";
         }
 
         // The edge's width: Body Outline, and Heading Outline on headings (and what they contain).

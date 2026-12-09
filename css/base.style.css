@@ -32,6 +32,7 @@
   --ws-banner-top: #0E0B23;
   --ws-banner-bottom: #2C1966;     /* also the mobile menu and footer */
   --ws-divider: linear-gradient(90deg, #0A0A1A 0%, #2E1A6A 20%, #FF3D5A 40%, #FFB347 60%, #FFF3C2 80%, #3A1A5A 100%);
+  --ws-divider-diagonal: linear-gradient(135deg, #0A0A1A 0%, #2E1A6A 20%, #FF3D5A 40%, #FFB347 60%, #FFF3C2 80%, #3A1A5A 100%); /* the same stops, corner to corner (the menu's outline) */
 
   /* Background images: the fade behind text, at Background Fade Strength (--ws-frame-opacity) */
   --ws-fade: color-mix(in srgb, var(--ws-background) var(--ws-frame-opacity, 85%), transparent);
