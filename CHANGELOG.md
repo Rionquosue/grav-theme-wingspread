@@ -1,3 +1,10 @@
+# v0.2.51
+## 12/09/2026
+
+1. [](#bugfix)
+    * The page keeps the scrollbar's space whether or not it scrolls, so the layout and navigation bar no longer change width when switching gallery categories
+    * The navigation bar re-fits after switching After Dark, when its links change
+
 # v0.2.50
 ## 12/09/2026
 
