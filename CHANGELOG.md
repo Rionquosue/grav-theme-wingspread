@@ -1,3 +1,11 @@
+# v0.2.64
+## 12/09/2026
+
+1. [](#improved)
+    * The navigation bar collapses into the menu button exactly when the logo, title and navigation (After Dark included) stop fitting the bar's full width. A small script (`js/navbar-fit.js`) only measures and sets one class; the collapsing is all CSS
+    * Without JavaScript, and until the script runs, Twig estimates the breakpoint from the theme's font sizes, the logo's proportions and the title, link and After Dark text, and writes it into the page, replacing the fixed 960px breakpoints
+    * The collapse rules are in one place (`templates/partials/navbar-collapse.css.twig`), used for both
+
 # v0.2.63
 ## 12/09/2026
 
