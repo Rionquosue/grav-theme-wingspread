@@ -1,3 +1,11 @@
+# v0.2.61
+## 12/09/2026
+
+1. [](#bugfix)
+    * The After Dark switch's container is as wide as its text, so larger fonts and Navbar Text Sizes no longer overflow it
+2. [](#improved)
+    * With After Dark enabled, the navigation bar collapses up to 960px plus 15rem, an estimate of the switch's width
+
 # v0.2.60
 ## 12/09/2026
 
