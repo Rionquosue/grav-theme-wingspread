@@ -383,18 +383,9 @@ form input {
   white-space: nowrap;
 }
 
-/* Fixed breakpoint, UIkit's @m (960px): at 960px and wider the links show (uk-visible@m) and the title
-   stays on one line; below it the links collapse into the menu button (uk-hidden@m) and the title wraps
-   between words beside it. */
+/* Above the breakpoint (see "Collapsed navigation bar" below) the title stays on one line. */
 .ws-header .ws-logo__text {
   white-space: nowrap;
-}
-
-@media (max-width: 959px) {
-  .ws-header .ws-logo__text {
-    white-space: normal;
-    overflow-wrap: normal;
-  }
 }
 
 /* The menu button is a label for a checkbox: checking it shows the menu, no script needed. The
@@ -413,10 +404,10 @@ form input {
   cursor: pointer;
 }
 
-@media (min-width: 960px) {
-  .ws-nav-toggle {
-    display: none;
-  }
+/* The menu button and its checkbox only exist below the breakpoint. */
+.ws-header .ws-nav-toggle,
+.ws-header .ws-burger {
+  display: none;
 }
 
 .ws-nav-toggle:focus-visible ~ .uk-navbar-container .ws-burger {
@@ -426,13 +417,6 @@ form input {
 
 .ws-mobile-nav {
   display: none;
-}
-
-@media (max-width: 959px) {
-  .ws-nav-toggle:checked ~ .ws-mobile-nav {
-    display: block;
-    animation: uk-fade 0.3s ease-out, uk-slide-top-small 0.3s ease-out;
-  }
 }
 
 .ws-header .uk-logo,
@@ -566,29 +550,39 @@ form input {
    switch colours saved in this theme before those settings existed. */
 .ws-header .ws-afterdark {
   display: flex;
+  flex: none;
   align-items: center;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  width: 11.25rem; /* fixed, so the breakpoint below can add exactly this much */
   padding: 0 0 0 1.0714em; /* 15px */
 }
 
-/* Below the breakpoint the container leaves the bar and becomes the menu's last row: hidden until the
-   menu button is checked, then placed at the foot of the header, in room the menu keeps for it. */
+/* Collapsed navigation bar. Fixed breakpoint, UIkit's @m (960px): below it the links collapse into the
+   menu button, the title wraps between words beside it, and the After Dark container leaves the bar to
+   become the menu's last row (hidden until the menu button is checked, then placed at the foot of the
+   header, in room the menu keeps for it). With After Dark enabled (Twig adds .ws-header--afterdark), the
+   same rules apply up to 960px plus the After Dark container's width (11.25rem, above). Media queries
+   can't take a class, so the rules are written once for each breakpoint. */
 @media (max-width: 959px) {
-  .ws-header .ws-header__bar {
-    position: static;
+  .ws-header .uk-navbar-nav { display: none; }
+  .ws-header .ws-burger { display: flex; }
+  .ws-header .ws-nav-toggle { display: block; }
+  .ws-header .ws-logo__text { white-space: normal; overflow-wrap: normal; }
+  .ws-header .ws-nav-toggle:checked ~ .ws-mobile-nav {
+    display: block;
+    animation: uk-fade 0.3s ease-out, uk-slide-top-small 0.3s ease-out;
   }
-
-  .ws-header .ws-afterdark {
-    display: none;
-  }
-
-  .ws-nav-toggle:checked ~ .uk-navbar-container .ws-afterdark {
+  .ws-header .ws-header__bar { position: static; }
+  .ws-header .ws-afterdark { display: none; }
+  .ws-header .ws-nav-toggle:checked ~ .uk-navbar-container .ws-afterdark {
     display: flex;
     position: absolute;
     left: 15px;
     right: 15px;
     bottom: 18px;
     z-index: 1; /* above the menu's background, which comes later in the page */
-    box-sizing: border-box;
+    width: auto;
     height: 3rem;
     min-height: 0;
     padding: 0.5rem 0 0;
@@ -596,10 +590,36 @@ form input {
     justify-content: flex-start;
     animation: uk-fade 0.3s ease-out, uk-slide-top-small 0.3s ease-out;
   }
+  .ws-header--afterdark .ws-mobile-nav { padding-bottom: calc(18px + 3rem); }
+}
 
-  .ws-header:has(.ws-afterdark) .ws-mobile-nav {
-    padding-bottom: calc(18px + 3rem);
+@media (max-width: calc(959px + 11.25rem)) {
+  .ws-header--afterdark .uk-navbar-nav { display: none; }
+  .ws-header--afterdark .ws-burger { display: flex; }
+  .ws-header--afterdark .ws-nav-toggle { display: block; }
+  .ws-header--afterdark .ws-logo__text { white-space: normal; overflow-wrap: normal; }
+  .ws-header--afterdark .ws-nav-toggle:checked ~ .ws-mobile-nav {
+    display: block;
+    animation: uk-fade 0.3s ease-out, uk-slide-top-small 0.3s ease-out;
   }
+  .ws-header--afterdark .ws-header__bar { position: static; }
+  .ws-header--afterdark .ws-afterdark { display: none; }
+  .ws-header--afterdark .ws-nav-toggle:checked ~ .uk-navbar-container .ws-afterdark {
+    display: flex;
+    position: absolute;
+    left: 15px;
+    right: 15px;
+    bottom: 18px;
+    z-index: 1;
+    width: auto;
+    height: 3rem;
+    min-height: 0;
+    padding: 0.5rem 0 0;
+    font-size: 1rem;
+    justify-content: flex-start;
+    animation: uk-fade 0.3s ease-out, uk-slide-top-small 0.3s ease-out;
+  }
+  .ws-header--afterdark .ws-mobile-nav { padding-bottom: calc(18px + 3rem); }
 }
 
 .ws-afterdark .afterdark-toggle {

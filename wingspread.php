@@ -31,7 +31,8 @@ class Wingspread extends Theme
     /** Selectors for a setting's font size where they differ from FONT_TARGETS (elements that set their own size). */
     private const array SIZE_TARGETS = [
         'h1' => 'h1, .uk-h1, .uk-article-title, .ws-chapter h1',
-        'navbar' => '.uk-navbar-nav > li > a, .uk-navbar-toggle, .ws-mobile-nav .uk-nav > li > a, .ws-afterdark .afterdark-toggle',
+        // Prefixed to outrank the bar's own em sizes in css/base.style.css.
+        'navbar' => '.ws-header .ws-header__bar :is(.uk-navbar-nav > li > a, .uk-navbar-toggle), .ws-mobile-nav .uk-nav > li > a, .ws-header .ws-header__bar .ws-afterdark .afterdark-toggle',
         'logo' => '.ws-header__bar .uk-logo',
         'footer' => '.ws-footer, .ws-footer .uk-subnav > * > :first-child',
     ];

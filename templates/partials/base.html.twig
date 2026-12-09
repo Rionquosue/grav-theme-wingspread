@@ -23,7 +23,7 @@
   </head>
 <body class="{% block body_classes %}{% endblock %}">
   <div class="wrapper">
-    <header class="ws-header" uk-sticky>
+    <header class="ws-header{{ config.plugins.afterdark.enabled ? ' ws-header--afterdark' }}" uk-sticky>
       {# The menu button's state: a checkbox the button is a label for (see css/base.style.css). #}
       <input class="ws-nav-toggle" type="checkbox" id="ws-nav-toggle" aria-controls="ws-mobile-nav" aria-label="{{ 'THEME_WINGSPREAD.MENU'|t }}">
       <nav class="uk-navbar-container">
@@ -31,16 +31,16 @@
         <div class="uk-container uk-container-expand uk-navbar ws-header__bar">
           {% include 'partials/logo.html.twig' %}
           <div class="ws-header__nav">
-            <ul class="uk-navbar-nav uk-visible@m" data-afterdark-region="nav">
+            <ul class="uk-navbar-nav" data-afterdark-region="nav">
               {% for p in nav_pages %}
                 <li class="{{ p.active or p.activeChild ? 'uk-active' }}"><a href="{{ p.url }}"><span class="ws-nav__label">{{ p.menu }}</span></a></li>
               {% endfor %}
             </ul>
-            <label class="uk-navbar-toggle ws-burger uk-hidden@m" for="ws-nav-toggle" aria-hidden="true">
+            <label class="uk-navbar-toggle ws-burger" for="ws-nav-toggle" aria-hidden="true">
               {# The icon is in the page itself, so the button shows without JavaScript. #}
               <svg class="ws-burger__icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect y="3" width="20" height="2" fill="currentColor"/><rect y="9" width="20" height="2" fill="currentColor"/><rect y="15" width="20" height="2" fill="currentColor"/></svg>
             </label>
-            {# The After Dark switch's container: a flexbox at the end of the navigation bar, at every width. #}
+            {# The After Dark switch's container: a fixed-width flexbox at the end of the navigation bar; below the breakpoint, the menu's last row (css/base.style.css). #}
             {% if config.plugins.afterdark.enabled %}
               <div class="uk-navbar-item ws-afterdark">
                 {% include 'partials/afterdark-toggle.html.twig' %}
@@ -49,7 +49,7 @@
           </div>
         </div>
       </nav>
-      <div id="ws-mobile-nav" class="ws-mobile-nav uk-hidden@m">
+      <div id="ws-mobile-nav" class="ws-mobile-nav">
         <ul class="uk-nav uk-nav-default" data-afterdark-region="mobile-nav">
           {% for p in nav_pages %}
             <li class="{{ p.active or p.activeChild ? 'uk-active' }}"><a href="{{ p.url }}">{{ p.menu }}</a></li>
