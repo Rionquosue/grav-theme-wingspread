@@ -37,7 +37,7 @@
                     <video src="{{ m.url }}#t=0.1" muted playsinline preload="metadata" aria-hidden="true"></video>
                     <span class="ws-product__play" uk-icon="icon: play-circle; ratio: 1.2"></span>
                   {% else %}
-                    <img src="{{ m.medium ? m.medium.cropZoom(160, 160).url : m.url }}" alt="">
+                    <img src="{{ m.medium ? m.medium.cropResize(160, 160).url : m.url }}" alt="">
                   {% endif %}
                 </a>
               </li>
