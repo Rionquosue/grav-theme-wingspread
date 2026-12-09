@@ -2,9 +2,13 @@
     words beside it. The menu is a dropdown laid over the page, so nothing else moves or resizes. Hidden
     until the menu button is checked; then the button expands into it: the dropdown opens from the
     button's corner and wraps around it, the button in its top right corner (above it, so it still
-    closes the menu; it is clipped to that corner, so the links below it stay clickable), then the links and the After Dark container as its last row, all right-aligned.
-    Everything inside keeps `space` px from the edges and from the button. The outline is as wide as
-    the divider under the header (3px), in the divider's colours, corner to corner.
+    closes the menu; clipped to that corner, so the links below it stay clickable), then the links,
+    centred, and the After Dark container as its last row, right-aligned, at the links' text size.
+    Everything inside keeps `space` px from the edges and from the button. The button is 44px wide for
+    touch, its icon kept at the right. The dropdown stops 8px short of the bottom of the window: the
+    links scroll inside it, with the button and After Dark always in view. While it is open, a
+    transparent label for the checkbox covers the rest of the window, so a click or tap outside closes it. The outline is as wide as the
+    divider under the header (3px), in the divider's colours, corner to corner.
     `p` selects the header these rules apply to; `icon` is the button's icon size in px (centred in
     the navigation box). -#}
 {{ p }} .uk-navbar-nav { display: none; }
@@ -12,9 +16,10 @@
 {{ p }} .ws-nav-toggle { display: block; }
 {{ p }} .ws-logo__text { white-space: normal; overflow-wrap: normal; }
 {{ p }} .ws-header__nav { position: relative; }
-{{ p }} .ws-burger { position: relative; z-index: 2; clip-path: inset(calc(50% - {{ icon / 2 + space }}px) 0); }
-{{ p }} .ws-mobile-nav { display: none; position: absolute; top: calc(50% - {{ icon / 2 + space + 3 }}px); right: -{{ space + 3 }}px; z-index: 1; box-sizing: border-box; width: max-content; min-width: 12rem; max-width: 80vw; padding: {{ icon + 2 * space }}px {{ space }}px {{ space }}px; text-align: right; border: 3px solid transparent; border-radius: 4px; background: linear-gradient(var(--ws-banner-bottom), var(--ws-banner-bottom)) padding-box, var(--ws-divider-diagonal) border-box; transform-origin: top right; }
-{{ p }} .ws-nav-toggle:checked ~ .uk-navbar-container .ws-mobile-nav { display: block; animation: ws-menu-open 0.2s ease-out; }
-{{ p }} .ws-mobile-nav > .uk-nav { display: block; }
-{{ p }} .ws-mobile-nav .uk-nav > li > a { justify-content: flex-end; }
-{{ p }} .ws-mobile-nav .ws-afterdark { display: flex; justify-content: flex-end; width: auto; min-height: 0; padding: 0.5rem 0 0; font-size: 1rem; }
+{{ p }} .ws-burger { position: relative; z-index: 2; box-sizing: border-box; min-width: 44px; justify-content: flex-end; clip-path: inset(calc(50% - {{ icon / 2 + space }}px) 0); }
+{{ p }} .ws-mobile-nav { display: none; position: absolute; top: calc(50% - {{ icon / 2 + space + 3 }}px); right: -{{ space + 3 }}px; z-index: 1; box-sizing: border-box; width: max-content; min-width: 12rem; max-width: 80vw; max-height: calc(100vh - 50% + {{ icon / 2 + space + 3 - 8 }}px); max-height: calc(100dvh - 50% + {{ icon / 2 + space + 3 - 8 }}px); padding: {{ icon + 2 * space }}px {{ space }}px {{ space }}px; border: 3px solid transparent; border-radius: 4px; background: linear-gradient(var(--ws-banner-bottom), var(--ws-banner-bottom)) padding-box, var(--ws-divider-diagonal) border-box; transform-origin: top right; }
+{{ p }} .ws-nav-toggle:checked ~ .uk-navbar-container .ws-mobile-nav { display: flex; flex-direction: column; animation: ws-menu-open 0.2s ease-out; }
+{{ p }} .ws-nav-toggle:checked ~ .uk-navbar-container .ws-menu-backdrop { display: block; position: fixed; inset: 0; z-index: 0; }
+{{ p }} .ws-mobile-nav > .uk-nav { display: block; flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+{{ p }} .ws-mobile-nav .uk-nav > li > a { justify-content: center; text-align: center; }
+{{ p }} .ws-mobile-nav .ws-afterdark { display: flex; flex: none; justify-content: flex-end; width: auto; min-height: 0; padding: 0.5rem 0 0; font-size: 0.875rem; }

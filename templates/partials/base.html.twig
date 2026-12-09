@@ -41,6 +41,8 @@
               {# The icon is in the page itself, so the button shows without JavaScript. #}
               <svg class="ws-burger__icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect y="3" width="20" height="2" fill="currentColor"/><rect y="9" width="20" height="2" fill="currentColor"/><rect y="15" width="20" height="2" fill="currentColor"/></svg>
             </label>
+            {# Behind the open menu, over the rest of the window: a click or tap anywhere outside the menu closes it, without JavaScript. #}
+            <label class="ws-menu-backdrop" for="ws-nav-toggle" aria-hidden="true"></label>
             {# The menu: a dropdown under the menu button when the bar is collapsed, holding the links and the
                After Dark switch's container (a flexbox, as wide as its text) as its last row. When the bar
                isn't collapsed, the menu box gives way (display: contents) and only the After Dark container
@@ -63,6 +65,7 @@
     </header>
     {# Right after the header, so the bar is measured before the page is first shown. #}
     <script src="{{ url('theme://js/navbar-fit.js') }}"></script>
+    <script src="{{ url('theme://js/menu.js') }}" defer></script>
 
     {# Rendered first so the main area can be marked when it has text (the Background Image frame uses it) #}
     {% set main_html = block('content') %}

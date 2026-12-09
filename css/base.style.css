@@ -423,7 +423,8 @@ form input {
   display: contents;
 }
 
-.ws-mobile-nav > .uk-nav {
+.ws-mobile-nav > .uk-nav,
+.ws-menu-backdrop {
   display: none;
 }
 
