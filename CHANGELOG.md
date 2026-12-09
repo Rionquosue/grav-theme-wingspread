@@ -1,3 +1,10 @@
+# v0.2.66
+## 12/09/2026
+
+1. [](#improved)
+    * The menu dropdown grows out of the menu button: its top right corner sits just under the button's icon, and it opens by scaling out from there
+    * The dropdown has slightly rounded corners and a thin outline in the divider's gradient colours
+
 # v0.2.65
 ## 12/09/2026
 
