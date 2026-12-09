@@ -1,3 +1,10 @@
+# v0.2.52
+## 12/09/2026
+
+1. [](#bugfix)
+    * The page never scrolls sideways: long words and URLs, code blocks, tables, embedded media and product thumbnails wrap or shrink to fit, and a long site title wraps beside the menu button on phones
+    * The navigation bar is always exactly as wide as the page, including while it stays at the top of the screen
+
 # v0.2.51
 ## 12/09/2026
 
