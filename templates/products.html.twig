@@ -51,7 +51,7 @@
             <input class="uk-input ws-store__search" type="search" placeholder="{{ 'THEME_WINGSPREAD.PRODUCTS_SEARCH'|t }}" aria-label="{{ 'THEME_WINGSPREAD.PRODUCTS_SEARCH'|t }}" autocomplete="off">
 
             {% if categories is not empty %}
-              <h3 class="ws-store__heading">{{ 'THEME_WINGSPREAD.PRODUCTS_CATEGORIES'|t }}</h3>
+              <h2 class="ws-store__heading">{{ 'THEME_WINGSPREAD.PRODUCTS_CATEGORIES'|t }}</h2>
               <div class="ws-store__toggles">
                 {% for category in categories %}
                   <button type="button" class="ws-toggle" aria-pressed="false" data-filter="category" data-value="{{ category }}">{{ category }}</button>
@@ -60,7 +60,7 @@
             {% endif %}
 
             {% if stores is not empty %}
-              <h3 class="ws-store__heading">{{ 'THEME_WINGSPREAD.PRODUCTS_STORES'|t }}</h3>
+              <h2 class="ws-store__heading">{{ 'THEME_WINGSPREAD.PRODUCTS_STORES'|t }}</h2>
               <div class="ws-store__toggles">
                 {% for store in stores %}
                   <button type="button" class="ws-toggle" aria-pressed="false" data-filter="store" data-value="{{ store }}">{{ store }}</button>
@@ -68,7 +68,7 @@
               </div>
             {% endif %}
 
-            <h3 class="ws-store__heading">{{ 'THEME_WINGSPREAD.PRODUCTS_PRICE'|t }}</h3>
+            <h2 class="ws-store__heading">{{ 'THEME_WINGSPREAD.PRODUCTS_PRICE'|t }}</h2>
             <div class="ws-store__price">
               <input class="uk-input uk-form-small ws-store__min" type="number" min="0" step="any" inputmode="decimal" placeholder="{{ 'THEME_WINGSPREAD.PRODUCTS_MIN'|t }}" aria-label="{{ 'THEME_WINGSPREAD.PRODUCTS_MIN'|t }}" autocomplete="off">
               <span aria-hidden="true">–</span>

@@ -63,6 +63,8 @@ const updateSubcategories = (filter) => {
   }
   for (const el of filter.querySelectorAll('[data-path]')) {
     const path = el.dataset.path;
+    // The selected filter is announced as current; the links also work as plain links without JS.
+    el.querySelector(':scope > a')?.toggleAttribute('aria-current', el.classList.contains('uk-active'));
     el.classList.toggle('ws-gallery-filter__trail', path !== '' && !el.hasAttribute('data-all') && path !== active && within(path) && !el.classList.contains('uk-active'));
   }
 };

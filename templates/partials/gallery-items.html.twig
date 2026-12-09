@@ -8,14 +8,16 @@
   {% set tokens = (parent_tokens ? parent_tokens ~ ' ' : '') ~ path %}
   {% for m in gallery_media(category) %}
     {% set description = m.description %}
+    {# The thumbnail's accessible name: its alt text, else its description, else the category title. #}
+    {% set label = m.alt ?: (description|striptags|trim) ?: category.title %}
     <div class="ws-gallery__cell" data-category="{{ tokens }}">
       {% if m.type == 'video' %}
-        <a class="ws-gallery__item ws-gallery__item--video" href="{{ m.url }}" data-pswp-type="video" data-pswp-width="{{ m.width ?: 1920 }}" data-pswp-height="{{ m.height ?: 1080 }}">
+        <a class="ws-gallery__item ws-gallery__item--video" href="{{ m.url }}" data-pswp-type="video" aria-label="{{ label }}" data-pswp-width="{{ m.width ?: 1920 }}" data-pswp-height="{{ m.height ?: 1080 }}">
           <video src="{{ m.url }}#t=0.1" muted playsinline preload="metadata"></video>
           <span class="ws-gallery__play" uk-icon="icon: play-circle; ratio: 2.5"></span>
       {% else %}
         <a class="ws-gallery__item" href="{{ m.url }}" data-pswp-width="{{ m.width ?: 1920 }}" data-pswp-height="{{ m.height ?: 1080 }}">
-          <img src="{{ m.medium ? m.medium.resize(600, 600).url : m.url }}" alt="{{ m.alt }}" loading="lazy">
+          <img src="{{ m.medium ? m.medium.resize(600, 600).url : m.url }}" alt="{{ label }}" loading="lazy">
       {% endif %}
           {% if description %}<div class="pswp-caption-content" hidden>{{ description|nl2br }}</div>{% endif %}
         </a>

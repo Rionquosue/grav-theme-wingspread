@@ -18,6 +18,15 @@
         {% else %}
           {{ page.content|raw }}
         {% endif %}
+        {# A way forward: the home page, plus the products and docs pages. #}
+        {% set home = pages.find(config.system.home.alias) %}
+        {% set onward = pages.root.children.visible|filter(p => p.template in ['products', 'docs']) %}
+        <nav class="ws-error__links uk-margin-medium-top">
+          <a class="uk-button uk-button-primary" href="{{ home_url }}">{{ home ? home.menu : 'Home' }}</a>
+          {% for p in onward %}
+            <a class="uk-button uk-button-default" href="{{ p.url }}">{{ p.menu }}</a>
+          {% endfor %}
+        </nav>
       </article>
     </div>
   </section>

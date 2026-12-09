@@ -225,6 +225,7 @@
   margin: 20px 0 10px;
   font-size: calc(14px + var(--ws-size-step));
   font-weight: 600;
+  line-height: 1.4;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--ws-header-text);
@@ -252,6 +253,7 @@
   color: var(--ws-control-text);
   font: inherit;
   font-size: calc(14px + var(--ws-size-step));
+  text-transform: uppercase;
   cursor: pointer;
   transition: background-color var(--ws-duration) var(--ws-ease), color var(--ws-duration) var(--ws-ease), border-color var(--ws-duration) var(--ws-ease);
 }
@@ -290,9 +292,11 @@
 .ws-store .uk-input::placeholder {
   color: color-mix(in srgb, var(--ws-control-text) 75%, transparent);
 }
+/* Matches the field rule's selectors so focus outranks it, with the theme's focus glow. */
 .ws-store .uk-input:focus,
-.ws-store .uk-select:focus {
+.ws-store .uk-select:not([multiple]):not([size]):focus {
   border-color: var(--ws-input-border-focus);
+  box-shadow: inset 0 1px 3px var(--ws-input-inset), 0 0 5px var(--ws-input-focus-glow);
   background-color: var(--ws-input-bg);
   color: var(--ws-control-text);
 }

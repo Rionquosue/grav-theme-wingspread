@@ -5,6 +5,8 @@
   {% set categories = [page] %}
 {% endif %}
 
+{# Each filter button links to its category's page, so the filters work without JavaScript; with it,
+   UIkit filters in place instead. #}
 {# A row of sub-category buttons for each category whose sub-categories are not shown as sections.
    A row shows while its category, or one below it, is selected (see gallery.js). #}
 {% macro rows(category, parent, root) %}
@@ -14,7 +16,7 @@
   {% if children is not empty and (category.header.subcategories.display ?? '') != 'section' %}
     <ul class="uk-subnav uk-subnav-pill ws-gallery-subnav" data-parent="{{ path }}"{% if path != root %} hidden{% endif %}>
       {% for child in children %}
-        <li uk-filter-control="[data-category~='{{ (path ~ '/' ~ child.slug)|e('html_attr') }}']" data-path="{{ path }}/{{ child.slug }}"><a href>{{ child.title }}</a></li>
+        <li uk-filter-control="[data-category~='{{ (path ~ '/' ~ child.slug)|e('html_attr') }}']" data-path="{{ path }}/{{ child.slug }}"><a href="{{ child.url }}">{{ child.title }}</a></li>
       {% endfor %}
     </ul>
     {% for child in children %}
@@ -41,7 +43,7 @@
         {% if categories|length > 1 %}
           <ul class="uk-subnav uk-subnav-pill">
             {% for category in categories %}
-              <li{% if loop.first %} class="uk-active"{% endif %} uk-filter-control="[data-category~='{{ category.slug|e('html_attr') }}']" data-path="{{ category.slug }}"><a href>{{ category.title }}</a></li>
+              <li{% if loop.first %} class="uk-active"{% endif %} uk-filter-control="[data-category~='{{ category.slug|e('html_attr') }}']" data-path="{{ category.slug }}"><a href="{{ category.url }}"{% if loop.first %} aria-current="true"{% endif %}>{{ category.title }}</a></li>
             {% endfor %}
           </ul>
         {% endif %}

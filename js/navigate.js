@@ -27,6 +27,7 @@
     if (!link || link.hasAttribute('download') || link.hasAttribute('uk-toggle') || 'wsReload' in link.dataset) return null;
     if (link.target && link.target !== '_self') return null;
     if (link.closest('.pswp')) return null;
+    if (link.closest('[uk-filter-control]')) return null; // gallery filters: UIkit filters in place
     const url = new URL(link.href, location.href);
     if (url.origin !== location.origin || !/^https?:$/.test(url.protocol) || SKIP_PATH.test(url.pathname)) return null;
     if (key(url) === current && url.hash) return null; // an anchor on this page: the browser handles it
