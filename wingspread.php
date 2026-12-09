@@ -141,12 +141,16 @@ class Wingspread extends Theme
     /** Site Media library folders already loaded, by path under `media://`. */
     private array $mediaFolders = [];
 
+    /** Sub Categories rows saved before this save, by gallery category path (see onAdminSave). */
+    private array $previousSubcategories = [];
+
     public static function getSubscribedEvents(): array
     {
         return [
             // Runs before every other listener, and before Grav handles tasks, actions and the API.
             'onThemeInitialized' => [['guardRequest', 100000], ['onThemeInitialized', 0]],
             'onTwigInitialized' => ['onTwigInitialized', 0],
+            'onAdminSave' => ['onAdminSave', 0],
             'onAdminAfterSave'=> ['onAdminAfterSave',0],
         ];
     }
@@ -340,6 +344,30 @@ class Wingspread extends Theme
     }
 
     /**
+     * Before a gallery category is saved, notes the Sub Categories rows its file on disk still has, so
+     * onAdminAfterSave can tell which rows were removed.
+     */
+    public function onAdminSave(Event $event): void
+    {
+        $page = $event['page'] ?? $event['object'] ?? null;
+        if (!$page instanceof PageInterface || $page->template() !== 'gallery_category') {
+            return;
+        }
+
+        $file = $page->filePath();
+        $header = [];
+        if (\is_string($file) && is_file($file)
+            && preg_match('/\A---\R(.*?)\R---(?=\R|$)/s', (string) file_get_contents($file), $match)) {
+            try {
+                $header = (array) (Yaml::parse($match[1]) ?? []);
+            } catch (\Throwable) {
+                $header = [];
+            }
+        }
+        $this->previousSubcategories[$page->path()] = array_keys($this->subcategoryRows($header));
+    }
+
+    /**
      * Creates gallery subcategory folders when a gallery category page is saved.
      * Reads configured subcategories from the page header and creates corresponding
      * folders with gallery_category.md files for each valid entry.
@@ -354,7 +382,7 @@ class Wingspread extends Theme
         }
 
         $rows = $this->gallerySubcategoryRows($page);
-        $created = false;
+        $created = $this->deleteRemovedSubcategories($page, array_keys($rows));
 
         foreach ($rows as $slug => $row) {
             // Reject invalid folder names.
@@ -443,6 +471,35 @@ class Wingspread extends Theme
         }
     }
 
+    /**
+     * Deletes the child category page of every Sub Categories row removed in this save. Only rows that
+     * were in the list before the save are deleted; child categories that were never listed stay.
+     *
+     * @param string[] $current The rows' slugs after the save.
+     */
+    private function deleteRemovedSubcategories(PageInterface $page, array $current): bool
+    {
+        $previous = $this->previousSubcategories[$page->path()] ?? [];
+        unset($this->previousSubcategories[$page->path()]);
+
+        $deleted = false;
+        foreach (array_diff($previous, $current) as $slug) {
+            $slug = (string) $slug;
+            if (!preg_match('/^[a-z0-9_-]+$/', $slug)) {
+                continue;
+            }
+            foreach (glob($page->path() . '/*', GLOB_ONLYDIR) ?: [] as $dir) {
+                if (preg_replace('/^\d+\./', '', basename($dir)) === $slug
+                    && is_file($dir . '/gallery_category.md')) {
+                    Folder::delete($dir);
+                    $deleted = true;
+                }
+            }
+        }
+
+        return $deleted;
+    }
+
     public function gallerySubcategories(PageInterface $page): array
     {
         $children = [];
@@ -470,8 +527,14 @@ class Wingspread extends Theme
     /** @return array<string, array> Configured rows keyed by child slug, in picker order. */
     private function gallerySubcategoryRows(PageInterface $page): array
     {
+        return $this->subcategoryRows((array) $page->header());
+    }
+
+    /** @return array<string, array> A page header's Sub Categories rows keyed by child slug, in order. */
+    private function subcategoryRows(array $header): array
+    {
         $rows = [];
-        foreach ((array) (((array) $page->header())['subcategories']['items'] ?? []) as $row) {
+        foreach ((array) ($header['subcategories']['items'] ?? []) as $row) {
             if (!\is_array($row)) {
                 continue;
             }
