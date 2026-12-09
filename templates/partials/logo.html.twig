@@ -3,6 +3,7 @@
 {% set favicon = site_favicon() %}
 {% set desktop_size = theme.logo_size ?? 0 %}
 {% set mobile_size = theme.logo_size_mobile ?? 0 %}
+{% set logo_zoom = theme.logo_zoom ?? 100 %}
 {% set logo_style -%}
   {%- if desktop_size > 0 -%}
     --ws-logo-desktop-height: {{ desktop_size }}pt; --ws-logo-desktop-width: auto;
@@ -10,13 +11,22 @@
   {%- if mobile_size > 0 -%}
     --ws-logo-mobile-height: {{ mobile_size }}pt; --ws-logo-mobile-width: auto;
   {%- endif -%}
-{%- endset %}
-<a class="uk-navbar-item uk-logo ws-logo{{ theme.logo_underline ? ' ws-logo--underline' }}"
-   href="{{ base_url_absolute }}"{% if logo_style %} style="{{ logo_style }}"{% endif %}>
-  {%- if logo and logo.type in ['image', 'animated', 'vector'] -%}
-    <img class="ws-logo__image" src="{{ logo.url }}" alt="">
-  {%- elseif favicon -%}
-    <img class="ws-logo__icon" src="{{ favicon.url }}" alt="" width="32" height="32">
+  {%- if logo_zoom > 0 and logo_zoom != 100 -%}
+    --ws-logo-zoom: {{ logo_zoom / 100 }};
   {%- endif -%}
-  <span class="ws-logo__text"><span class="ws-logo__title">{{ site.title }}</span></span>
-</a>
+{%- endset %}
+{# Two of the navigation bar's three boxes: the logo image and the site title, each linking home. #}
+<div class="ws-header__logo"{% if logo_style %} style="{{ logo_style }}"{% endif %}>
+  {%- if (logo and logo.type in ['image', 'animated', 'vector']) or favicon -%}
+  <a class="uk-navbar-item uk-logo ws-logo" href="{{ base_url_absolute }}" tabindex="-1" aria-hidden="true">
+    {%- if logo and logo.type in ['image', 'animated', 'vector'] -%}
+      <img class="ws-logo__image" src="{{ logo.url }}" alt="">
+    {%- else -%}
+      <img class="ws-logo__icon" src="{{ favicon.url }}" alt="" width="32" height="32">
+    {%- endif -%}
+  </a>
+  {%- endif -%}
+</div>
+<div class="ws-header__title">
+  <a class="uk-navbar-item uk-logo ws-logo ws-logo__text{{ theme.logo_underline ? ' ws-logo--underline' }}" href="{{ base_url_absolute }}"><span class="ws-logo__title">{{ site.title }}</span></a>
+</div>

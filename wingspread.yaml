@@ -16,6 +16,7 @@ background_frame_opacity: 85 # Background Fade Strength: % of Page Background in
 in_page_navigation: true    # links swap in the next page's content instead of loading the whole page
 logo_size: ''               # desktop logo height in pt; empty uses the theme size
 logo_size_mobile: ''        # mobile logo height in pt; empty follows the desktop size
+logo_zoom: 100              # Logo Zoom Factor in %: enlarges the logo image without changing its space
 logo_underline: true        # underline the site title in the navigation bar
 
 # Colours: the shipped palette and the divider stops are defined once, in wingspread.php (PALETTE and

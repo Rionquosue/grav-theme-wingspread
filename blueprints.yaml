@@ -76,6 +76,16 @@ form:
         min: 1
         max: 500
       help: 'Height of the navigation logo in points on screens narrower than 960px. Applies to the Logo Override image or the favicon. Empty follows Desktop Logo Size.'
+    logo_zoom:
+      type: number
+      label: 'Logo Zoom Factor'
+      append: '%'
+      default: 100
+      validate:
+        type: number
+        min: 1
+        max: 1000
+      help: 'Enlarges the logo image inside its space, for images with empty margins or odd framing. The space it takes in the navigation bar stays the same size. 100% shows the image as it is.'
     logo_underline:
       type: toggle
       label: 'Underline Logo Text'

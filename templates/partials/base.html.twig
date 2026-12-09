@@ -25,11 +25,10 @@
   <div class="wrapper">
     <header class="ws-header" uk-sticky>
       <nav class="uk-navbar-container">
-        <div class="uk-container uk-container-expand" uk-navbar>
-          <div class="uk-navbar-left">
-            {% include 'partials/logo.html.twig' %}
-          </div>
-          <div class="uk-navbar-right">
+        {# Three boxes: logo, site title and navigation; js/navfit.js sizes them to fit (see css/base.style.css). #}
+        <div class="uk-container uk-container-expand uk-navbar ws-header__bar">
+          {% include 'partials/logo.html.twig' %}
+          <div class="ws-header__nav">
             <ul class="uk-navbar-nav uk-visible@m" data-afterdark-region="nav">
               {% for p in nav_pages %}
                 <li class="{{ p.active or p.activeChild ? 'uk-active' }}"><a href="{{ p.url }}"><span class="ws-nav__label">{{ p.menu }}</span></a></li>
