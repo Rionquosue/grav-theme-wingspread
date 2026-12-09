@@ -1,3 +1,13 @@
+# v0.2.70
+## 12/09/2026
+
+1. [](#new)
+    * HLS videos (`.m3u8` playlists, from the page folder or a URL) play through hls.js in browsers without native HLS; Safari, iOS and Chrome keep their own player. Without JavaScript, the browser plays what it can natively
+    * `.m3u8` is a video type in page media; `.ts` and `.m4s` segments can be uploaded beside the playlist
+    * Bundles hls.js 1.7.5 (Apache-2.0), preloaded with every page
+2. [](#improved)
+    * An HLS video is a typed source, so browsers that can't play it natively show an empty player instead of an error before hls.js takes over
+
 # v0.2.69
 ## 12/09/2026
 
