@@ -1,3 +1,9 @@
+# v0.2.65
+## 12/09/2026
+
+1. [](#improved)
+    * The menu button opens a dropdown, right-aligned under the button and laid over the page, instead of expanding the whole header: nothing else moves or resizes. The links and the After Dark switch (its last row) are right-aligned. All HTML and CSS
+
 # v0.2.64
 ## 12/09/2026
 
