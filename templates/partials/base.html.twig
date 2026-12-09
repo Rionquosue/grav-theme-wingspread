@@ -24,8 +24,10 @@
 <body class="{% block body_classes %}{% endblock %}">
   <div class="wrapper">
     <header class="ws-header" uk-sticky>
+      {# The menu button's state: a checkbox the button is a label for (see css/base.style.css). #}
+      <input class="ws-nav-toggle" type="checkbox" id="ws-nav-toggle" aria-controls="ws-mobile-nav" aria-label="{{ 'THEME_WINGSPREAD.MENU'|t }}">
       <nav class="uk-navbar-container">
-        {# Three boxes: logo, site title and navigation; sized in relative units in css/base.style.css. #}
+        {# Three boxes: logo, site title and navigation; all CSS, see css/base.style.css. #}
         <div class="uk-container uk-container-expand uk-navbar ws-header__bar">
           {% include 'partials/logo.html.twig' %}
           <div class="ws-header__nav">
@@ -39,14 +41,14 @@
                 {% include 'partials/afterdark-toggle.html.twig' %}
               </div>
             {% endif %}
-            <a class="uk-navbar-toggle ws-burger uk-hidden@m" href="#ws-mobile-nav" uk-toggle="target: #ws-mobile-nav; animation: uk-animation-slide-top-small" aria-label="{{ 'THEME_WINGSPREAD.MENU'|t }}" aria-controls="ws-mobile-nav">
+            <label class="uk-navbar-toggle ws-burger uk-hidden@m" for="ws-nav-toggle" aria-hidden="true">
               {# The icon is in the page itself, so the button shows without JavaScript. #}
               <svg class="ws-burger__icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect y="3" width="20" height="2" fill="currentColor"/><rect y="9" width="20" height="2" fill="currentColor"/><rect y="15" width="20" height="2" fill="currentColor"/></svg>
-            </a>
+            </label>
           </div>
         </div>
       </nav>
-      <div id="ws-mobile-nav" class="ws-mobile-nav uk-hidden@m" hidden>
+      <div id="ws-mobile-nav" class="ws-mobile-nav uk-hidden@m">
         <ul class="uk-nav uk-nav-default" data-afterdark-region="mobile-nav">
           {% for p in nav_pages %}
             <li class="{{ p.active or p.activeChild ? 'uk-active' }}"><a href="{{ p.url }}">{{ p.menu }}</a></li>
@@ -71,7 +73,6 @@
       {% do assets.addJs('theme://js/libs/uikit.min.js', {priority: 117}) %}
       {% do assets.addJs('theme://js/libs/uikit-icons.min.js', {priority: 116}) %}
       {% if config.plugins.afterdark.enabled %}{% do assets.addJs('theme://js/header.js', {priority: 114, loading: 'defer'}) %}{% endif %}
-      {% do assets.addJs('theme://js/navfit.js', {priority: 113, loading: 'defer'}) %}
       {% if theme_config.in_page_navigation ?? true %}{% do assets.addJs('theme://js/navigate.js', {priority: 115, loading: 'defer'}) %}{% endif %}
   {% endblock %}
   {{ assets.js()|raw }}

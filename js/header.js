@@ -14,12 +14,8 @@
     if (fresh) menu.querySelectorAll('.afterdark-toggle').forEach((old) => old.remove());
     const toggle = fresh || menu.querySelector('.afterdark-toggle');
     if (!toggle) return;
-    // Once js/navfit.js has fitted the bar, its collapsed state decides; before that, the screen width.
-    const header = document.querySelector('.ws-header');
-    const collapsed = header?.classList.contains('ws-nav-fitted')
-      ? header.classList.contains('ws-nav-collapsed')
-      : narrow.matches;
-    if (collapsed) {
+    // The links collapse into the menu below the CSS breakpoint (css/base.style.css).
+    if (narrow.matches) {
       if (toggle.parentElement !== menu) menu.append(toggle);
     } else if (toggle.parentElement !== bar) {
       bar.prepend(toggle);
@@ -27,6 +23,5 @@
   };
   place();
   narrow.addEventListener('change', place);
-  document.addEventListener('wingspread:navfit', place);
   document.addEventListener('wingspread:navigate', place);
 })();

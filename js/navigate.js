@@ -105,11 +105,8 @@
   });
 
   const closeOverlays = () => {
-    const mobile = document.getElementById('ws-mobile-nav');
-    if (mobile && !mobile.hidden) {
-      mobile.hidden = true;
-      document.querySelectorAll('[aria-controls="ws-mobile-nav"]').forEach((el) => el.setAttribute('aria-expanded', 'false'));
-    }
+    const toggle = document.getElementById('ws-nav-toggle');
+    if (toggle) toggle.checked = false;
   };
 
   const swap = (doc) => {

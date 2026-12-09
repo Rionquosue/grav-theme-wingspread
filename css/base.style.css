@@ -321,9 +321,9 @@ form input {
   container-type: inline-size;
 }
 
-/* Without JavaScript nothing collapses the links between 960px and the width they need, so the
-   navigation wraps onto a line of its own rather than leave the bar. */
-.ws-header:not(.ws-nav-fitted) .ws-header__bar {
+/* If the links ever need more room than the bar has above the breakpoint, the navigation wraps onto a
+   line of its own rather than leave the bar. */
+.ws-header .ws-header__bar {
   flex-wrap: wrap;
 }
 
@@ -351,25 +351,7 @@ form input {
   padding-left: 1.25em; /* 20px */
 }
 
-/* Everything inside the boxes is in em, so text, images and spacing scale together with each box's
-   font size. The boxes are full size, justified left (logo, title) and right (navigation). Only once
-   they collide does js/navfit.js set --ws-fit: the share of the bar's width (in cqw) that equals full
-   size at the width where they met. From there the title and navigation shrink with the bar down to
-   half size, and then (where twice --ws-fit takes over) the logo shrinks to 80%. */
-.ws-header__title,
-.ws-header__nav {
-  font-size: clamp(0.5em, var(--ws-fit, 1em), 1em);
-}
-
-.ws-header__logo {
-  font-size: clamp(0.8em, calc(2 * var(--ws-fit, 1em)), 1em);
-}
-
-/* With the links collapsed into the menu button, the logo, title and button return to full size. */
-.ws-header.ws-nav-collapsed :is(.ws-header__logo, .ws-header__title, .ws-header__nav) {
-  font-size: 1em;
-}
-
+/* Everything inside the boxes is in em, so text, images and spacing follow each box's font size. */
 /* UIkit's sizes in rem and px, in em here so they follow the boxes. */
 .ws-header__bar :is(.uk-navbar-item, .uk-navbar-nav > li > a, .uk-navbar-toggle) {
   font-size: 0.875em;
@@ -398,27 +380,63 @@ form input {
   white-space: nowrap;
 }
 
-/* The title stays on one line beside the links; with the links collapsed into the menu button (or no
-   JavaScript to collapse them) it wraps between words. */
+/* Fixed breakpoint, UIkit's @m (960px): at 960px and wider the links show (uk-visible@m) and the title
+   stays on one line; below it the links collapse into the menu button (uk-hidden@m) and the title wraps
+   between words beside it. */
 .ws-header .ws-logo__text {
   white-space: nowrap;
 }
 
-.ws-header.ws-nav-collapsed .ws-logo__text,
-.ws-header:not(.ws-nav-fitted) .ws-logo__text {
-  white-space: normal;
-  overflow-wrap: normal;
+@media (min-width: 960px) {
+  .ws-header .ws-afterdark {
+    padding-left: 1.0714em; /* 15px */
+  }
 }
 
-/* js/navfit.js switches between the links and the menu button when the links no longer fit. */
-.ws-header.ws-nav-fitted:not(.ws-nav-collapsed) .uk-navbar-nav { display: flex !important; }
-.ws-header.ws-nav-fitted:not(.ws-nav-collapsed) .ws-burger,
-.ws-header.ws-nav-fitted:not(.ws-nav-collapsed) .ws-mobile-nav { display: none !important; }
-.ws-header.ws-nav-fitted:not(.ws-nav-collapsed) .ws-afterdark > .afterdark-toggle { display: flex !important; }
-.ws-header.ws-nav-fitted:not(.ws-nav-collapsed) .ws-afterdark { padding-left: 1.0714em !important; } /* 15px */
-.ws-header.ws-nav-collapsed .uk-navbar-nav { display: none !important; }
-.ws-header.ws-nav-collapsed .ws-burger { display: flex !important; }
-.ws-header.ws-nav-collapsed .ws-mobile-nav:not([hidden]) { display: block !important; }
+@media (max-width: 959px) {
+  .ws-header .ws-logo__text {
+    white-space: normal;
+    overflow-wrap: normal;
+  }
+}
+
+/* The menu button is a label for a checkbox: checking it shows the menu, no script needed. The
+   checkbox is hidden from view but stays focusable, so the keyboard can open the menu too. */
+.ws-nav-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  opacity: 0;
+}
+
+.ws-burger {
+  cursor: pointer;
+}
+
+@media (min-width: 960px) {
+  .ws-nav-toggle {
+    display: none;
+  }
+}
+
+.ws-nav-toggle:focus-visible ~ .uk-navbar-container .ws-burger {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.ws-mobile-nav {
+  display: none;
+}
+
+@media (max-width: 959px) {
+  .ws-nav-toggle:checked ~ .ws-mobile-nav {
+    display: block;
+    animation: uk-fade 0.3s ease-out, uk-slide-top-small 0.3s ease-out;
+  }
+}
 
 .ws-header .uk-logo,
 .ws-header .uk-logo:hover {
@@ -624,17 +642,12 @@ form input {
   }
 }
 
-/* Without JavaScript, the menu button and the documentation's Contents button are plain links to the
-   menu and the contents; following them shows what they point to. (With JavaScript, UIkit opens them
-   instead and the links aren't followed.) */
+/* Without JavaScript, the documentation's Contents button is a plain link to the contents; following it
+   shows them. (With JavaScript, UIkit opens them instead and the link isn't followed.) */
 /* Icons drawn by UIkit's script (uk-icon) carry their name as text, shown only until the icon is drawn,
    so the links they stand for can still be seen and followed without JavaScript. */
 .uk-icon > .ws-icon-fallback {
   display: none;
-}
-
-#ws-mobile-nav:target {
-  display: block !important; /* over UIkit's [hidden] rule */
 }
 
 #ws-docs-nav:target {
