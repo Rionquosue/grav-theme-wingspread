@@ -1,3 +1,15 @@
+# v0.2.53
+## 12/09/2026
+
+1. [](#new)
+    * **Logo Zoom Factor** theme setting (default 100%): enlarges the logo image inside its space, for images with empty margins or odd framing, without changing the space it takes in the navigation bar
+2. [](#improved)
+    * The navigation bar is three boxes (logo, site title, navigation) between 10% gaps on each side. The title and navigation shrink together down to half size first, then the logo down to 80%; past that the links collapse into the menu button and the logo and bar return to full size
+    * The navigation bar's size no longer depends on the page, category or previous window size: the same width always gives the same result
+3. [](#bugfix)
+    * The navigation never reaches into the right-hand gap, including after switching After Dark adds or removes links
+    * A gallery page with a single category shows that category's sub-category row
+
 # v0.2.52
 ## 12/09/2026
 
