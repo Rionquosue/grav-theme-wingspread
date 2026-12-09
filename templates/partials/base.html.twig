@@ -36,15 +36,16 @@
                 <li class="{{ p.active or p.activeChild ? 'uk-active' }}"><a href="{{ p.url }}"><span class="ws-nav__label">{{ p.menu }}</span></a></li>
               {% endfor %}
             </ul>
+            <label class="uk-navbar-toggle ws-burger uk-hidden@m" for="ws-nav-toggle" aria-hidden="true">
+              {# The icon is in the page itself, so the button shows without JavaScript. #}
+              <svg class="ws-burger__icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect y="3" width="20" height="2" fill="currentColor"/><rect y="9" width="20" height="2" fill="currentColor"/><rect y="15" width="20" height="2" fill="currentColor"/></svg>
+            </label>
+            {# The After Dark switch's container: a flexbox at the end of the navigation bar, at every width. #}
             {% if config.plugins.afterdark.enabled %}
               <div class="uk-navbar-item ws-afterdark">
                 {% include 'partials/afterdark-toggle.html.twig' %}
               </div>
             {% endif %}
-            <label class="uk-navbar-toggle ws-burger uk-hidden@m" for="ws-nav-toggle" aria-hidden="true">
-              {# The icon is in the page itself, so the button shows without JavaScript. #}
-              <svg class="ws-burger__icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect y="3" width="20" height="2" fill="currentColor"/><rect y="9" width="20" height="2" fill="currentColor"/><rect y="15" width="20" height="2" fill="currentColor"/></svg>
-            </label>
           </div>
         </div>
       </nav>
@@ -54,8 +55,6 @@
             <li class="{{ p.active or p.activeChild ? 'uk-active' }}"><a href="{{ p.url }}">{{ p.menu }}</a></li>
           {% endfor %}
         </ul>
-        {# On narrow screens js/header.js moves the After Dark switch here from the navigation bar. #}
-        {% if config.plugins.afterdark.enabled %}<div class="ws-mobile-nav__afterdark"></div>{% endif %}
       </div>
     </header>
 
@@ -72,7 +71,6 @@
   {% block javascripts %}
       {% do assets.addJs('theme://js/libs/uikit.min.js', {priority: 117}) %}
       {% do assets.addJs('theme://js/libs/uikit-icons.min.js', {priority: 116}) %}
-      {% if config.plugins.afterdark.enabled %}{% do assets.addJs('theme://js/header.js', {priority: 114, loading: 'defer'}) %}{% endif %}
       {% if theme_config.in_page_navigation ?? true %}{% do assets.addJs('theme://js/navigate.js', {priority: 115, loading: 'defer'}) %}{% endif %}
   {% endblock %}
   {{ assets.js()|raw }}

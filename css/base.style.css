@@ -387,12 +387,6 @@ form input {
   white-space: nowrap;
 }
 
-@media (min-width: 960px) {
-  .ws-header .ws-afterdark {
-    padding-left: 1.0714em; /* 15px */
-  }
-}
-
 @media (max-width: 959px) {
   .ws-header .ws-logo__text {
     white-space: normal;
@@ -555,14 +549,16 @@ form input {
   color: var(--ws-nav-active-text);
 }
 
-/* After Dark toggle (grav-plugin-afterdark) in the navigation bar, or on narrow screens in the menu.
-   Its colours are the plugin's Toggle Colours settings (--afterdark-*); --ws-toggle-* are only set by
+/* After Dark toggle (grav-plugin-afterdark): Twig puts its container, a flexbox, at the end of the
+   navigation bar at every width. Only the switch itself uses JavaScript (the plugin's). Its colours are the plugin's Toggle Colours settings (--afterdark-*); --ws-toggle-* are only set by
    switch colours saved in this theme before those settings existed. */
-.ws-afterdark {
-  padding: 0 0 0 15px;
+.ws-header .ws-afterdark {
+  display: flex;
+  align-items: center;
+  padding: 0 0 0 1.0714em; /* 15px */
 }
 
-:is(.ws-afterdark, .ws-mobile-nav__afterdark) .afterdark-toggle {
+.ws-afterdark .afterdark-toggle {
   gap: 10px;
   color: var(--afterdark-label, var(--ws-nav-text));
   font-size: 0.875rem;
@@ -570,14 +566,14 @@ form input {
   transition: opacity var(--ws-duration) var(--ws-ease);
 }
 
-:is(.ws-afterdark, .ws-mobile-nav__afterdark) .afterdark-toggle__legend {
+.ws-afterdark .afterdark-toggle__legend {
   font-weight: normal;
   white-space: nowrap;
 }
 
 /* The switch itself is the control here; the option texts stay for screen readers. */
-:is(.ws-afterdark, .ws-mobile-nav__afterdark) .afterdark-toggle__option,
-:is(.ws-afterdark, .ws-mobile-nav__afterdark) .afterdark-toggle__sr-only {
+.ws-afterdark .afterdark-toggle__option,
+.ws-afterdark .afterdark-toggle__sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -587,58 +583,33 @@ form input {
   white-space: nowrap;
 }
 
-:is(.ws-afterdark, .ws-mobile-nav__afterdark) .afterdark-toggle__track {
+.ws-afterdark .afterdark-toggle__track {
   background-color: var(--ws-toggle-track, var(--afterdark-track, #D9BF9738));
   transition: background-color 0.3s var(--ws-ease), box-shadow 0.3s var(--ws-ease);
 }
 
-:is(.ws-afterdark, .ws-mobile-nav__afterdark) .afterdark-toggle__knob {
+.ws-afterdark .afterdark-toggle__knob {
   background-color: var(--afterdark-knob, var(--ws-control-text));
   transition: transform 0.3s var(--ws-ease);
 }
 
-:is(.ws-afterdark, .ws-mobile-nav__afterdark) #afterdark-show:checked ~ .afterdark-toggle__track {
+.ws-afterdark #afterdark-show:checked ~ .afterdark-toggle__track {
   background-color: var(--afterdark-track-on, var(--ws-accent));
   box-shadow: 0 0 12px var(--ws-toggle-glow, var(--afterdark-glow, transparent));
 }
 
-:is(.ws-afterdark, .ws-mobile-nav__afterdark) .afterdark-toggle:has(#afterdark-show:checked) {
+.ws-afterdark .afterdark-toggle:has(#afterdark-show:checked) {
   color: var(--afterdark-label-on, var(--ws-nav-active-text));
 }
 
-:is(.ws-afterdark, .ws-mobile-nav__afterdark) .afterdark-toggle__input:focus-visible ~ .afterdark-toggle__track {
+.ws-afterdark .afterdark-toggle__input:focus-visible ~ .afterdark-toggle__track {
   outline-color: var(--afterdark-focus, var(--ws-accent));
-}
-
-/* On narrow screens the switch sits in the menu (js/header.js moves it), in its own row under the
-   links; the bar keeps only its dialogs. Until the script has run, the bar doesn't show it. */
-.ws-mobile-nav__afterdark {
-  margin-top: 12px;
-  padding-top: 14px;
-  border-top: 1px solid var(--ws-footer-divider);
-}
-
-.ws-mobile-nav__afterdark:empty {
-  display: none;
-}
-
-.ws-mobile-nav__afterdark .afterdark-toggle {
-  display: flex;
-  justify-content: space-between;
 }
 
 @media (max-width: 959px) {
   .ws-logo {
     --ws-logo-height: var(--ws-logo-mobile-height, var(--ws-logo-desktop-height));
     --ws-logo-icon-width: var(--ws-logo-mobile-width, var(--ws-logo-desktop-width));
-  }
-
-  .ws-afterdark {
-    padding: 0;
-  }
-
-  .ws-afterdark > .afterdark-toggle {
-    display: none;
   }
 }
 
