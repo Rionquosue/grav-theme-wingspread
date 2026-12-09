@@ -203,9 +203,21 @@ class Wingspread extends Theme
     {
         Blueprint::addAllowedDynamicCallable(self::class . '::storeOptions');
 
+        // HLS videos: an .m3u8 playlist is a video (played by js/hls-video.js where the browser can't play
+        // it natively); its .ts and .m4s segments are plain files beside it, so they can be uploaded too.
+        $config = $this->grav['config'];
+        foreach ([
+            'm3u8' => ['type' => 'video', 'thumb' => 'media/thumb-m3u.png', 'mime' => 'application/vnd.apple.mpegurl'],
+            'ts' => ['type' => 'file', 'thumb' => 'media/thumb.png', 'mime' => 'video/mp2t'],
+            'm4s' => ['type' => 'file', 'thumb' => 'media/thumb.png', 'mime' => 'video/iso.segment'],
+        ] as $extension => $type) {
+            if ($config->get("media.types.{$extension}") === null) {
+                $config->set("media.types.{$extension}", $type);
+            }
+        }
+
         // Until Footer Elements is changed from the theme's default list, the footer keeps the links of the
         // settings that came before it: Contact Me with the old Contact Email, and the old page routes.
-        $config = $this->grav['config'];
         if ($config->get('themes.wingspread.footer_links') === self::FOOTER_DEFAULT) {
             $legacy = [
                 (string) $config->get('themes.wingspread.contact_email', ''),
@@ -996,7 +1008,7 @@ public function backgroundCss(): string
     private function urlEntry(string $url): array
     {
         $extension = strtolower(pathinfo((string) parse_url($url, PHP_URL_PATH), PATHINFO_EXTENSION));
-        $type = \in_array($extension, ['mp4', 'webm', 'ogv', 'mov', 'm4v'], true) ? 'video' : 'image';
+        $type = \in_array($extension, ['mp4', 'webm', 'ogv', 'mov', 'm4v', 'm3u8'], true) ? 'video' : 'image';
 
         return ['url' => $url, 'type' => $type, 'alt' => '', 'description' => '', 'width' => 0, 'height' => 0, 'medium' => null];
     }

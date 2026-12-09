@@ -81,6 +81,8 @@
       {% do assets.addJs('theme://js/libs/uikit.min.js', {priority: 117}) %}
       {% do assets.addJs('theme://js/libs/uikit-icons.min.js', {priority: 116}) %}
       {% if theme_config.in_page_navigation ?? true %}{% do assets.addJs('theme://js/navigate.js', {priority: 115, loading: 'defer'}) %}{% endif %}
+      {# HLS (.m3u8) videos play through hls.js where the browser can't play them natively. #}
+      {% do assets.addJsModule('theme://js/hls-video.js', {priority: 114}) %}
   {% endblock %}
   {{ assets.js()|raw }}
   {% block bottom %}{% endblock %}

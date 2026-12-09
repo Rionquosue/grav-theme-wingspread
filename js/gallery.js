@@ -1,6 +1,7 @@
 import PhotoSwipeLightbox from './libs/photoswipe/photoswipe-lightbox.esm.min.js';
 import PhotoSwipeDynamicCaption from './libs/photoswipe/photoswipe-dynamic-caption-plugin.esm.min.js';
 import PhotoSwipeVideoPlugin from './libs/photoswipe/photoswipe-video-plugin.esm.min.js';
+import { attachHls, detachHls, isHls } from './hls-video.js';
 
 // Same width as UIkit's @m breakpoint, where the navigation bar collapses.
 const MOBILE_BREAKPOINT = 960;
@@ -145,6 +146,16 @@ const initGallery = () => {
   });
 
   new PhotoSwipeVideoPlugin(lightbox, {});
+  // The video plugin makes the lightbox's <video> with the item's src; an HLS one is then played through
+  // hls.js where the browser can't play it natively (see hls-video.js).
+  lightbox.on('contentLoad', ({ content }) => {
+    if (content.data.type === 'video' && content.element && isHls(content.data.videoSrc)) {
+      attachHls(content.element, content.data.videoSrc);
+    }
+  });
+  lightbox.on('contentDestroy', ({ content }) => {
+    if (content.data.type === 'video' && content.element) detachHls(content.element);
+  });
   new WingspreadCaption(lightbox, {
     type: 'aside',
     mobileLayoutBreakpoint: MOBILE_BREAKPOINT,
