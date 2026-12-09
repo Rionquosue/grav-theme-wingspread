@@ -77,19 +77,6 @@
     requestAnimationFrame(() => { queued = false; fit(); });
   };
 
-  // The page's visible width (scrollbar excluded) for the header to size itself by (see base.style.css),
-  // instead of the width of the body or wrapper, which content wider than the page can change.
-  const root = document.documentElement;
-  const pageWidth = () => {
-    const w = root.clientWidth + 'px';
-    if (root.style.getPropertyValue('--ws-page-width') === w) return false;
-    root.style.setProperty('--ws-page-width', w);
-    return true;
-  };
-  pageWidth();
-  new ResizeObserver(() => { if (pageWidth()) queue(); }).observe(root);
-  window.addEventListener('resize', pageWidth);
-
   fit();
   let width = 0;
   const bar = document.querySelector('.ws-header .uk-navbar-container');

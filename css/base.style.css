@@ -123,6 +123,28 @@ html {
 
 body {
   background: var(--ws-background);
+  /* Long words and URLs break onto the next line instead of pushing the page wider. */
+  overflow-wrap: anywhere;
+  /* The page never scrolls sideways. Everything below wraps or resizes to fit; this only stops
+     anything missed from making the page scroll. */
+  overflow-x: clip;
+}
+
+/* Embedded media shrinks to fit its space (UIkit already does this for images, video and canvas). */
+iframe,
+embed,
+object {
+  max-width: 100%;
+}
+
+/* Tables fit the page: cells wrap their text instead of widening the table. */
+table {
+  max-width: 100%;
+}
+
+th,
+td {
+  overflow-wrap: anywhere;
 }
 
 .wrapper {
@@ -211,6 +233,9 @@ code {
   border-radius: 3px; }
 
 pre {
+  /* Long code lines wrap instead of scrolling sideways. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   padding: 1rem;
   margin: 2rem 0;
   background: var(--ws-code-block-bg);
@@ -253,19 +278,17 @@ form input {
 }
 
 /* Navigation bar */
-/* The bar is as wide as the visible page (--ws-page-width, set by js/navfit.js from the page's own width,
-   scrollbar excluded), not the body or wrapper, so content wider than the page can't stretch or shift it.
-   This also holds while UIkit's sticky header is fixed, which otherwise copies a width in pixels. */
-.ws-header,
-.ws-header.uk-sticky-fixed {
+/* The bar is exactly as wide as the visible page: 100% of the page while it's in the page, and 100% of the
+   window (scrollbar excluded) while UIkit's sticky header holds it fixed at the top, where UIkit would
+   otherwise copy a width in pixels. Content wider than the page can't stretch or shift it. */
+.ws-header {
   position: relative;
   flex: none;
   box-sizing: border-box;
-  width: var(--ws-page-width, 100%) !important;
-  max-width: var(--ws-page-width, 100%);
+  width: 100% !important;
+  max-width: 100%;
   background: linear-gradient(180deg, var(--ws-banner-top), var(--ws-banner-bottom));
 }
-
 
 .ws-header::after {
   content: '';
@@ -319,6 +342,15 @@ form input {
 .ws-logo--underline .ws-logo__title {
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+
+/* On narrow screens a long site title wraps beside the menu button instead of pushing the bar wider. */
+@media (max-width: 959px) {
+  .ws-header .uk-navbar-left,
+  .ws-header .ws-logo {
+    min-width: 0;
+    flex-shrink: 1;
+  }
 }
 
 .ws-logo__image {
@@ -696,9 +728,10 @@ form input {
   transition: transform 0.08s linear;
 }
 
+/* Thumbnails wrap onto more rows instead of scrolling sideways. */
 .ws-product__thumbs {
-  justify-content: safe center;
-  overflow-x: auto;
+  flex-wrap: wrap;
+  justify-content: center;
   padding-bottom: 4px;
 }
 

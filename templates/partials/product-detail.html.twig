@@ -24,7 +24,7 @@
           {% endif %}
         </div>
         {% if media|length > 1 %}
-          <ul class="ws-product__thumbs uk-thumbnav uk-flex-nowrap uk-margin-small-top">
+          <ul class="ws-product__thumbs uk-thumbnav uk-margin-small-top">
             {% for m in media %}
               <li uk-slideshow-item="{{ loop.index0 }}">
                 <a class="ws-product__thumb" href aria-label="{{ m.alt ?: product.title }}">
