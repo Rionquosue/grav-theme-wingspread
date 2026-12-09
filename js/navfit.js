@@ -1,4 +1,5 @@
-// Fits the navigation bar's three boxes (logo, site title, navigation) on one line between the 10% gaps:
+// Fits the navigation bar's three boxes (logo, site title, navigation) on one line inside the bar, a
+// fixed-width div 80% of the page wide with a 10% margin on each side:
 //   1. the title and navigation shrink together, down to half size (--ws-nav-fit, 0.5 to 1);
 //   2. only once they're at half size, the logo shrinks, down to 80% (--ws-logo-fit, 0.8 to 1);
 //   3. if that still doesn't fit, the links collapse into the menu button and everything returns to
@@ -13,11 +14,9 @@
   window.wsNavFitBound = true;
   const NAV_MIN = 0.5;
   const LOGO_MIN = 0.8;
-  const ROOM = 0.8; // the bar's width between its 10% gaps
   const SAFETY = 1; // px, as in --ws-room
 
-  let collapseBelow = 0; // header widths below this collapse the links into the menu button
-  let headerWidth = 0;
+  let collapseBelow = 0; // bar widths below this collapse the links into the menu button
 
   const parts = () => {
     const header = document.querySelector('.ws-header');
@@ -43,14 +42,14 @@
   const measure = () => {
     const p = parts();
     if (!p) return;
-    const { header, logoBox, titleBox, navBox } = p;
+    const { header, bar, logoBox, titleBox, navBox } = p;
     const width = (el) => el.getBoundingClientRect().width;
     const pin = (nav, logo) => {
       header.style.setProperty('--ws-nav-fit', String(nav));
       header.style.setProperty('--ws-logo-fit', String(logo));
     };
     const wasCollapsed = header.classList.contains('ws-nav-collapsed');
-    header.classList.add('ws-nav-fitted');
+    header.classList.add('ws-nav-fitted', 'ws-nav-measuring');
 
     // With the links showing: the room the three boxes need at each limit. The After Dark switch may be
     // in the menu (collapsed); it is measured in its place in the bar and put back.
@@ -93,11 +92,11 @@
     header.style.setProperty('--ws-fit-title-c', String(beside));
     header.style.setProperty('--ws-fit-title-k', String(Math.max(word, 1)));
     // Without a logo to shrink, the links collapse once the title and navigation reach half size.
-    collapseBelow = ((logoK > 0.01 ? allMin : navHalf) + SAFETY) / ROOM;
+    collapseBelow = (logoK > 0.01 ? allMin : navHalf) + SAFETY;
 
+    header.classList.remove('ws-nav-measuring');
     header.classList.toggle('ws-nav-collapsed', wasCollapsed);
-    headerWidth = header.clientWidth;
-    setCollapsed(header, headerWidth < collapseBelow);
+    setCollapsed(header, bar.clientWidth < collapseBelow);
   };
 
   let queued = false;
@@ -110,13 +109,13 @@
   measure();
 
   // Resizing: the CSS rescales by itself; only crossing the collapse point switches the class. The
-  // observer reports the header's width without making the browser lay the page out again.
+  // observer reports the bar's width without making the browser lay the page out again.
   const header = document.querySelector('.ws-header');
-  if (header) {
+  const bar = header?.querySelector('.ws-header__bar');
+  if (bar) {
     new ResizeObserver(([entry]) => {
-      headerWidth = entry.contentRect.width;
-      setCollapsed(header, headerWidth < collapseBelow);
-    }).observe(header);
+      setCollapsed(header, entry.contentRect.width < collapseBelow);
+    }).observe(bar);
   }
 
   // Content changes that change the boxes' sizes.

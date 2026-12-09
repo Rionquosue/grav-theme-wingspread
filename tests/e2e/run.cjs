@@ -192,8 +192,8 @@ function checkHeader(h, where) {
     check(h.barOverflow <= 0, `${at}: the bar's content overflows it by ${h.barOverflow}px`);
     const gap = h.header.w * 0.1;
     check(Math.abs(h.padL - gap) <= 1 && Math.abs(h.padR - gap) <= 1, `${at}: side gaps ${h.padL}/${h.padR}px, expected 10% (${gap.toFixed(1)}px)`);
-    const left = h.bar.l + h.padL;
-    const right = h.bar.r - h.padR;
+    const left = h.bar.l;
+    const right = h.bar.r;
     check(h.logo.l >= left - 1, `${at}: logo starts at ${h.logo.l}, inside the gap (${left})`);
     check(h.nav.r <= right + 1, `${at}: navigation ends at ${h.nav.r}, inside the gap (${right})`);
     check(h.logo.r <= h.title.l + 1, `${at}: logo (to ${h.logo.r}) overlaps the title (from ${h.title.l})`);
@@ -772,7 +772,7 @@ const GROUPS = {
                         check(h.logoFit <= prev.logoFit + 0.002, `${h.viewport}px: logo grew (${prev.logoFit}→${h.logoFit}) as the window narrowed`);
                     }
                     if (h.collapsed && nat) {
-                        const available = h.bar.w - h.padL - h.padR;
+                        const available = h.bar.w;
                         const smallest = nat.logo * 0.8 + nat.rest * 0.5 + 20;
                         check(smallest > available - 2, `${h.viewport}px: collapsed although logo 80% + rest 50% (${Math.round(smallest)}px) fits ${Math.round(available)}px`);
                     }

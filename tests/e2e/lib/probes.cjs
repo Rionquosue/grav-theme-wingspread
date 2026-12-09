@@ -23,8 +23,9 @@ function header() {
         viewport: window.innerWidth,
         header: r(h),
         bar: r(bar),
-        padL: parseFloat(bs.paddingLeft),
-        padR: parseFloat(bs.paddingRight),
+        // The bar's 10% margins: from the header's edges to the bar's.
+        padL: bar.getBoundingClientRect().left - h.getBoundingClientRect().left,
+        padR: h.getBoundingClientRect().right - bar.getBoundingClientRect().right,
         logo: r(h.querySelector('.ws-header__logo')),
         logoImg: r(img),
         logoImgTransform: img ? getComputedStyle(img).transform : null,
