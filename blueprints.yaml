@@ -97,6 +97,16 @@ form:
       validate:
         type: bool
       help: 'Underlines the site title in the navigation bar at all times. Disabled removes the underline, including on hover.'
+    backdrop_blur:
+      type: number
+      label: 'Backdrop Blur'
+      append: px
+      default: 40
+      validate:
+        type: number
+        min: 0
+        max: 200
+      help: 'How far the backdrop behind text (the fade over a background image) softens out at its edges. 0 gives it hard edges. Empty uses 40.'
     fonts.logo:
       type: media
       label: 'Logo Text'

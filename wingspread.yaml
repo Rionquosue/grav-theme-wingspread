@@ -13,6 +13,7 @@ default_card_image: ''      # media picker value (media://… or a URL) for card
 logo: ''                    # media picker value (media://… or a URL) shown in the navigation bar instead of the favicon
 background_image: ''        # media picker value (media://… or a URL) shown instead of the Background colour
 background_frame_opacity: 85 # Background Fade Strength: % of Page Background in the fade behind text over a background image
+backdrop_blur: 40 # Backdrop Blur: px over which the backdrop behind text softens out at its edges
 in_page_navigation: true    # links swap in the next page's content instead of loading the whole page
 logo_size: ''               # desktop logo height in pt; empty uses the theme size
 logo_size_mobile: ''        # mobile logo height in pt; empty follows the desktop size

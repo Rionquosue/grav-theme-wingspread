@@ -704,7 +704,8 @@ public function galleryMedia(PageInterface $page): array
     /**
      * CSS for the current page's background image (see backgroundUrl): the image covers the page behind
      * everything, and the product view. The Page Background colour stays underneath it. Where text sits
-     * over the image, a fade into Page Background at Background Fade Strength, feathered on every side,
+     * over the image, a fade into Page Background at Background Fade Strength, feathered on every side
+     * over Backdrop Blur (--ws-feather),
      * keeps it readable (on phones, above the copy where the artwork sits, and below it). A product's own Background Override is set on its product view as
      * --ws-product-bg (see products.html.twig) and replaces the page's image there.
      */
@@ -712,7 +713,9 @@ public function backgroundCss(): string
 {
     $strength = $this->grav['config']->get('themes.wingspread.background_frame_opacity', 85);
     $strength = is_numeric($strength) ? max(0, min(100, 0 + $strength)) : 85;
-    $css = ":root { --ws-frame-opacity: {$strength}%; }";
+    $blur = $this->grav['config']->get('themes.wingspread.backdrop_blur', 40);
+    $blur = is_numeric($blur) ? max(0, min(200, 0 + $blur)) : 40;
+    $css = ":root { --ws-frame-opacity: {$strength}%; --ws-feather: {$blur}px; }";
 
     $image = $this->backgroundUrl();
     if ($image === null) {

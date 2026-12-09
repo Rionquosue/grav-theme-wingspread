@@ -36,7 +36,7 @@
 
   /* Background images: the fade behind text, at Background Fade Strength (--ws-frame-opacity) */
   --ws-fade: color-mix(in srgb, var(--ws-background) var(--ws-frame-opacity, 85%), transparent);
-  --ws-feather: 40px;
+  --ws-feather: 40px; /* Backdrop Blur: how far the fade softens out at its edges (wingspread.php sets it) */
 
   /* Corners of cards, buttons, controls and panels: barely rounded, so they read as square */
   --ws-radius: 3px;
