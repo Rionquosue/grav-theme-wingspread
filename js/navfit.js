@@ -69,8 +69,31 @@
       return;
     }
     set(header, nav, logo, false);
-    // Guard against rounding: if anything still spills over, collapse rather than overflow.
-    if (bar.scrollWidth > bar.clientWidth + 0.5) collapse(header, titleBox);
+
+    // The estimate above treats every part as scaling evenly, but some spacing doesn't (the gap before
+    // the After Dark switch, rounding inside zoomed text). Measure where the navigation really ends and
+    // shrink a little more until it stays out of the right-hand gap, in the same order: the title and
+    // navigation to half size first, then the logo to 80%, then collapse.
+    const contentEnd = () => {
+      const r = bar.getBoundingClientRect();
+      return r.right - parseFloat(getComputedStyle(bar).paddingRight);
+    };
+    for (let i = 0; i < 8; i++) {
+      const over = navBox.getBoundingClientRect().right - contentEnd();
+      if (over <= 0.5) return;
+      const shrinking = (title ? title.getBoundingClientRect().width : 0) +
+        navBox.getBoundingClientRect().width - navFixed;
+      if (nav > NAV_MIN && shrinking > 0) {
+        nav = Math.max(NAV_MIN, round(nav * (1 - (over + 0.5) / shrinking)));
+      } else {
+        const logoNow = logoBox.getBoundingClientRect().width;
+        logo = logoNow > 0 ? round(logo * (1 - (over + 0.5) / logoNow)) : 0;
+        if (logo < LOGO_MIN) break;
+      }
+      set(header, nav, logo, false);
+    }
+    // Still over after that: collapse rather than reach into the gap.
+    if (navBox.getBoundingClientRect().right - contentEnd() > 0.5) collapse(header, titleBox);
   };
 
   let queued = false;
@@ -100,4 +123,8 @@
   document.addEventListener('wingspread:navigate', queue);
   // Switching After Dark swaps the navigation links, which changes what has to fit.
   document.addEventListener('afterdark:change', queue);
+  // Links added or removed in the bar (After Dark, in-page navigation) change what has to fit, even
+  // when the bar's width stays the same.
+  const links = document.querySelector('.ws-header .uk-navbar-nav');
+  if (links) new MutationObserver(queue).observe(links, { childList: true, subtree: true, characterData: true });
 })();

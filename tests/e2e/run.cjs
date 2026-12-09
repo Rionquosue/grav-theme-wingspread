@@ -56,6 +56,29 @@ const sorted = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.
 const eq = (a, b, what) => check(JSON.stringify(sorted(a)) === JSON.stringify(sorted(b)), () => `${what}: expected ${JSON.stringify(b)}, got ${JSON.stringify(a)}`);
 
 /**
+ * Switches the dummy site's settings and invalidates Grav's cache, so no page is served as rendered
+ * under the previous settings.
+ */
+async function useTheme(profile, extra) {
+    site.theme(profile, extra);
+    await sleep(1100); // config is reloaded when its file time changes
+    await site.grav(`cache --env=${HOST}`);
+    // Wait until every layout page is served with the new site title, so none comes from before the switch.
+    const title = profile === 'plain' ? 'Site' : 'SPACEDRAGON STYLE';
+    const get = (route) => new Promise((resolve) => {
+        require('node:http').get({ host: '127.0.0.1', port: PORT, path: route, headers: { Host: `${HOST}:${PORT}` } }, (res) => {
+            let body = '';
+            res.on('data', (c) => { body += c; });
+            res.on('end', () => resolve(body));
+        }).on('error', () => resolve(''));
+    });
+    await until(async () => {
+        for (const route of PAGES) if (!(await get(route)).includes(`ws-logo__title">${title}<`)) return false;
+        return true;
+    }, `the site still shows the settings from before switching to "${profile}"`, 15000);
+}
+
+/**
  * Clicks the middle of an element with the mouse, as a person would. Playwright's own click stalls on
  * "scrolling into view" for controls in the sticky header, though they are visible and stable.
  */
@@ -685,8 +708,7 @@ const GROUPS = {
 
         // Logo Zoom Factor: the image grows, its space in the bar doesn't.
         await step('Logo Zoom Factor enlarges the image, not its space', async () => {
-            site.theme('zoomed');
-            await sleep(1100);
+            await useTheme('zoomed');
             const c = await visitor('US');
             const p = await c.newPage();
             const zoomed = await until(async () => {
@@ -694,23 +716,20 @@ const GROUPS = {
                 const h = await headerOf(p);
                 return /matrix\(1\.5, 0, 0, 1\.5/.test(h.logoImgTransform) ? h : null;
             }, 'the zoomed logo never showed (transform stayed at 1)', 10000);
-            site.theme('zoomed', { logo_zoom: 100 });
-            await sleep(1100);
+            await useTheme('zoomed', { logo_zoom: 100 });
             await open(p, '/');
             const plain = await headerOf(p);
             check(/matrix\(1\.5, 0, 0, 1\.5/.test(zoomed.logoImgTransform), `transform ${zoomed.logoImgTransform}`);
             eq([zoomed.logo.w, zoomed.logo.h], [plain.logo.w, plain.logo.h], 'logo box with and without zoom');
             await c.close();
-            site.theme('big');
-            await sleep(1100);
+            await useTheme('big');
         });
     },
 
     async layout() {
         console.log('\nLayout: every page at every width, for each header profile');
         for (const profile of ['big', 'zoomed', 'favicon', 'plain']) {
-            site.theme(profile);
-            await sleep(1100); // config is reloaded when its file time changes
+            await useTheme(profile);
             const ctx = await visitor('US');
             const page = await ctx.newPage();
             const byWidth = {};
@@ -831,8 +850,7 @@ const GROUPS = {
             }
             await ctx.close();
         }
-        site.theme('big');
-        await sleep(1100);
+        await useTheme('big');
     },
 
     async admin() {

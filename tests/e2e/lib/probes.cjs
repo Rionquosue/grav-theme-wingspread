@@ -31,7 +31,14 @@ function header() {
         title: r(h.querySelector('.ws-header__title')),
         titleText: title?.textContent.trim(),
         titleFont: title ? getComputedStyle(title).fontFamily : null,
-        titleLines: title ? Math.round(title.getBoundingClientRect().height / parseFloat(getComputedStyle(title).lineHeight || 1)) : 0,
+        // Lines of title text: the distinct line tops of the text itself (the link's padding and zoom don't count).
+        titleLines: (() => {
+            const text = title?.querySelector('.ws-logo__title');
+            if (!text) return 0;
+            const range = document.createRange();
+            range.selectNodeContents(text);
+            return new Set([...range.getClientRects()].filter((q) => q.width > 0).map((q) => Math.round(q.top))).size;
+        })(),
         nav: r(h.querySelector('.ws-header__nav')),
         links: [...h.querySelectorAll('.uk-navbar-nav > li')].filter(visible).map((li) => li.textContent.trim()),
         navFit: parseFloat(cs.getPropertyValue('--ws-nav-fit') || '1'),

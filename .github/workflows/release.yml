@@ -25,10 +25,10 @@ jobs:
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          # Leave out git data and directories added by AI tools.
+          # Leave out git data, the test suite and directories added by AI tools.
           mkdir -p dist/wingspread
           rsync -a \
-            --exclude='.git/' --exclude='.github/' --exclude='dist/' \
+            --exclude='.git/' --exclude='.github/' --exclude='dist/' --exclude='tests/' \
             --exclude='.claude/' --exclude='.playwright-mcp/' --exclude='.cursor/' \
             --exclude='.aider*/' --exclude='.codex/' --exclude='.gemini/' \
             --exclude='.windsurf/' --exclude='.continue/' --exclude='.copilot/' \

@@ -37,7 +37,7 @@
     <div class="uk-container">
       <h1>{{ page.title }}</h1>
       {{ page.content|raw }}
-      <div class="ws-gallery-filter" uk-filter="target: .ws-gallery">
+      <div class="ws-gallery-filter" uk-filter="target: .ws-gallery"{% if categories|length == 1 %} data-root="{{ root|e('html_attr') }}"{% endif %}>
         {% if categories|length > 1 %}
           <ul class="uk-subnav uk-subnav-pill">
             {% for category in categories %}

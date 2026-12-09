@@ -55,7 +55,8 @@ const zoomOutFirst = (lightbox, fallback) => (point) => {
 // of the categories above the selection stay highlighted.
 const updateSubcategories = (filter) => {
   const paths = [...filter.querySelectorAll('[data-path].uk-active')].map((el) => el.dataset.path);
-  const active = paths.reduce((a, b) => (b.length > a.length ? b : a), '');
+  // With one category there is no category row to select; that category counts as selected.
+  const active = paths.reduce((a, b) => (b.length > a.length ? b : a), '') || filter.dataset.root || '';
   const within = (path) => active === path || active.startsWith(`${path}/`);
   for (const row of filter.querySelectorAll('.ws-gallery-subnav')) {
     row.hidden = !within(row.dataset.parent);
