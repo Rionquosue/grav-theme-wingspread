@@ -1,3 +1,13 @@
+# v0.2.56
+## 12/09/2026
+
+1. [](#improved)
+    * The navigation bar is built in flexbox and sized in relative units: the logo, title and navigation boxes can't overlap, and they scale with the bar's width in CSS (the title and navigation down to half size, then the logo to 80%)
+    * The script only switches the links into the menu button when they no longer fit, and back when they do; the logo, title and button return to full size while collapsed
+    * Without JavaScript the navigation wraps onto its own line rather than leave the bar
+2. [](#bugfix)
+    * The site title and links no longer overlap each other at some window widths
+
 # v0.2.55
 ## 12/09/2026
 
