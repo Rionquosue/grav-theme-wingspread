@@ -1,3 +1,12 @@
+# v0.2.55
+## 12/09/2026
+
+1. [](#improved)
+    * The navigation bar is a fixed-width box, 80% of the page with a 10% margin on each side, and nothing in it can reach into the margins
+    * Every page and link works without JavaScript: the menu button and the documentation's Contents button open their lists, product cards link to each product's own page, and icon-only links show their name until their icon is drawn
+2. [](#bugfix)
+    * The After Dark switch no longer reaches into the right-hand margin of the navigation bar
+
 # v0.2.54
 ## 12/09/2026
 
