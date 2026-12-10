@@ -64,7 +64,10 @@
       </div>
     {% endif %}
   </div>
-  <div class="ws-product__info uk-width-1-3{{ columns }}">
+  {# uk-grid-margin: UIkit's row gap above the details when they stack. With JavaScript UIkit's grid sets
+   and clears it itself; without it, it is cleared while the columns sit side by side
+   (partials/navbar-breakpoint.html.twig). #}
+  <div class="ws-product__info uk-width-1-3{{ columns }}{{ modal ? '' : ' uk-grid-margin' }}">
     <div class="ws-product__panel">
       {# The page's main heading on the product page; a section heading inside the products modal. #}
       {% set heading = modal ? 'h2' : 'h1' %}

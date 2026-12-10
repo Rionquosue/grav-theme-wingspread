@@ -50,4 +50,8 @@
 {% include 'partials/navbar-collapse.css.twig' with {p: '.ws-header:not(.ws-header--measured)', icon: icon, space: space} %}
 {% include 'partials/product-stack.css.twig' with {p: '.ws-header:not(.ws-header--measured)'} %}
 }
+{#- Without JavaScript, the product page's columns sit side by side above the breakpoint: no row gap. -#}
+@media not all and (max-width: {{ breakpoint }}px) {
+html:not(.ws-js) .ws-main .ws-product--page > .ws-product__info.uk-grid-margin { margin-top: 0; }
+}
 </style>
