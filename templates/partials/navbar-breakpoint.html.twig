@@ -45,7 +45,9 @@
 {%- set breakpoint = ((logo_width + title_width + nav_width) / 0.8 + 17)|round(0, 'ceil') -%}
 <style>
 {% include 'partials/navbar-collapse.css.twig' with {p: '.ws-header--collapsed', icon: icon, space: space} %}
+{% include 'partials/product-stack.css.twig' with {p: '.ws-header--collapsed'} %}
 @media (max-width: {{ breakpoint }}px) {
 {% include 'partials/navbar-collapse.css.twig' with {p: '.ws-header:not(.ws-header--measured)', icon: icon, space: space} %}
+{% include 'partials/product-stack.css.twig' with {p: '.ws-header:not(.ws-header--measured)'} %}
 }
 </style>

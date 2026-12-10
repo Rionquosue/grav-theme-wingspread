@@ -1106,10 +1106,9 @@ form input {
   margin: 0;
 }
 
-@media (min-width: 960px) {
-  .ws-product__carousel[style*="--ws-product-media-max"] {
-    margin-right: var(--ws-product-buffer);
-  }
+/* Against the details column; centred again where the columns stack (partials/product-stack.css.twig). */
+.ws-product__carousel[style*="--ws-product-media-max"] {
+  margin-right: var(--ws-product-buffer);
 }
 
 /* Product carousel without JavaScript (html:not(.ws-js), see partials/base.html.twig): the slides are a

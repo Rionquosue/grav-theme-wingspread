@@ -12,8 +12,12 @@
 {% set slide_id = 'ws-slide-' ~ product.slug ~ '-' %}
 {% set previous_icon = '<svg width="14" height="24" viewBox="0 0 14 24" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="1.4" points="12.775,1 1.225,12 12.775,23"></polyline></svg>' %}
 {% set next_icon = '<svg width="14" height="24" viewBox="0 0 14 24" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="1.4" points="1.225,23 12.775,12 1.225,1"></polyline></svg>' %}
-<div class="ws-product uk-grid-large" uk-grid>
-  <div class="ws-product__media-column uk-width-2-3@m">
+{# Two columns, the details beside the carousel. On the product page they stack, the details below the
+   carousel, where the navigation bar collapses (see partials/product-stack.css.twig); in the modal,
+   below UIkit's @m breakpoint. #}
+{% set columns = modal ? '@m' : '' %}
+<div class="ws-product{{ modal ? '' : ' ws-product--page' }} uk-grid uk-grid-large" uk-grid>
+  <div class="ws-product__media-column uk-width-2-3{{ columns }}">
     {% if media %}
       <div class="ws-product__carousel" {% if not modal %}style="--ws-product-media-max: {{ (640 * ratio_w / ratio_h)|round }}px; --ws-product-ratio: {{ ratio_w }} / {{ ratio_h }}" {% endif %}uk-slideshow="{{ modal ? 'ratio: false' : 'ratio: ' ~ ratio_w ~ ':' ~ ratio_h ~ '; max-height: 640' }}; animation: slide; easing: cubic-bezier(0.22, 0.61, 0.36, 1)">
         <div class="uk-position-relative uk-visible-toggle" tabindex="-1">
@@ -60,7 +64,7 @@
       </div>
     {% endif %}
   </div>
-  <div class="ws-product__info uk-width-1-3@m">
+  <div class="ws-product__info uk-width-1-3{{ columns }}">
     <div class="ws-product__panel">
       {# The page's main heading on the product page; a section heading inside the products modal. #}
       {% set heading = modal ? 'h2' : 'h1' %}
