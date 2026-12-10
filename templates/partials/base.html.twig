@@ -5,6 +5,9 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {# Marks the page as running JavaScript, before anything is drawn: rules for when it doesn't run
+       (such as the product carousel's) apply to html:not(.ws-js). #}
+    <script>document.documentElement.classList.add('ws-js');</script>
     <title>{% if page.title and not page.home %}{{ page.title }} | {% endif %}{{ site.title }}</title>
     {% set favicon = site_favicon() %}
     {% if favicon %}<link rel="icon" href="{{ favicon.url }}"{% if favicon.type %} type="{{ favicon.type }}"{% endif %}>{% endif %}

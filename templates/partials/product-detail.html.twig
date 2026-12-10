@@ -6,20 +6,36 @@
 {% set first = media|first %}
 {% set ratio_w = first.width ?: 4 %}
 {% set ratio_h = first.height ?: 3 %}
-<div class="ws-product uk-grid-large" uk-grid>
-  <div class="ws-product__media-column uk-width-2-3@m">
+{# Without JavaScript the carousel is a strip of slides to swipe or scroll through: each slide has an id,
+   with links to the slides either side of it, and each thumbnail links to its slide (see "Product
+   carousel without JavaScript" in css/base.style.css). With JavaScript, UIkit's slideshow runs it. #}
+{% set slide_id = 'ws-slide-' ~ product.slug ~ '-' %}
+{% set previous_icon = '<svg width="14" height="24" viewBox="0 0 14 24" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="1.4" points="12.775,1 1.225,12 12.775,23"></polyline></svg>' %}
+{% set next_icon = '<svg width="14" height="24" viewBox="0 0 14 24" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="1.4" points="1.225,23 12.775,12 1.225,1"></polyline></svg>' %}
+{# Two columns, the details beside the carousel. On the product page they stack, the details below the
+   carousel, where the navigation bar collapses (see partials/product-stack.css.twig); in the modal,
+   below UIkit's @m breakpoint. #}
+{% set columns = modal ? '@m' : '' %}
+<div class="ws-product{{ modal ? '' : ' ws-product--page' }} uk-grid uk-grid-large" uk-grid>
+  <div class="ws-product__media-column uk-width-2-3{{ columns }}">
     {% if media %}
-      <div class="ws-product__carousel" {% if not modal %}style="--ws-product-media-max: {{ (640 * ratio_w / ratio_h)|round }}px" {% endif %}uk-slideshow="{{ modal ? 'ratio: false' : 'ratio: ' ~ ratio_w ~ ':' ~ ratio_h ~ '; max-height: 640' }}; animation: slide; easing: cubic-bezier(0.22, 0.61, 0.36, 1)">
+      <div class="ws-product__carousel" {% if not modal %}style="--ws-product-media-max: {{ (640 * ratio_w / ratio_h)|round }}px; --ws-product-ratio: {{ ratio_w }} / {{ ratio_h }}" {% endif %}uk-slideshow="{{ modal ? 'ratio: false' : 'ratio: ' ~ ratio_w ~ ':' ~ ratio_h ~ '; max-height: 640' }}; animation: slide; easing: cubic-bezier(0.22, 0.61, 0.36, 1)">
         <div class="uk-position-relative uk-visible-toggle" tabindex="-1">
           <div class="uk-slideshow-items">
             {% for m in media %}
-              <div>
+              <div id="{{ slide_id ~ loop.index }}">
                 {% if m.type == 'video' %}
                   {{ videos.video(m.url, 'class="ws-product__media" controls playsinline preload="metadata" uk-video="autoplay: false"') }}
                 {% else %}
                   <div class="ws-product__zoom">
                     <img class="ws-product__media" src="{{ m.url }}" alt="{{ m.alt ?: product.title }}">
                   </div>
+                {% endif %}
+                {% if media|length > 1 %}
+                  {% set previous = loop.first ? loop.length : loop.index - 1 %}
+                  {% set next = loop.last ? 1 : loop.index + 1 %}
+                  <a class="ws-product__step uk-slidenav uk-position-center-left uk-position-small uk-hidden-hover" href="#{{ slide_id ~ previous }}" aria-label="{{ 'THEME_WINGSPREAD.DOCS_PREVIOUS'|t }} ({{ previous }} / {{ loop.length }})">{{ previous_icon|raw }}</a>
+                  <a class="ws-product__step uk-slidenav uk-position-center-right uk-position-small uk-hidden-hover" href="#{{ slide_id ~ next }}" aria-label="{{ 'THEME_WINGSPREAD.DOCS_NEXT'|t }} ({{ next }} / {{ loop.length }})">{{ next_icon|raw }}</a>
                 {% endif %}
               </div>
             {% endfor %}
@@ -33,7 +49,7 @@
           <ul class="ws-product__thumbs uk-thumbnav uk-margin-small-top">
             {% for m in media %}
               <li uk-slideshow-item="{{ loop.index0 }}">
-                <a class="ws-product__thumb" href aria-label="{{ m.alt ?: product.title }}">
+                <a class="ws-product__thumb" href="#{{ slide_id ~ loop.index }}" aria-label="{{ m.alt ?: product.title }}">
                   {% if m.type == 'video' %}
                     {{ videos.video(m.url ~ '#t=0.1', 'muted playsinline preload="metadata" aria-hidden="true"') }}
                     <span class="ws-product__play" uk-icon="icon: play-circle; ratio: 1.2"></span>
@@ -48,7 +64,10 @@
       </div>
     {% endif %}
   </div>
-  <div class="ws-product__info uk-width-1-3@m">
+  {# uk-grid-margin: UIkit's row gap above the details when they stack. With JavaScript UIkit's grid sets
+   and clears it itself; without it, it is cleared while the columns sit side by side
+   (partials/navbar-breakpoint.html.twig). #}
+  <div class="ws-product__info uk-width-1-3{{ columns }}{{ modal ? '' : ' uk-grid-margin' }}">
     <div class="ws-product__panel">
       {# The page's main heading on the product page; a section heading inside the products modal. #}
       {% set heading = modal ? 'h2' : 'h1' %}

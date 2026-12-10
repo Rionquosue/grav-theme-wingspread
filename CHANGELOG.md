@@ -1,3 +1,11 @@
+# v0.2.71
+## 12/09/2026
+
+1. [](#new)
+    * Product carousel works without JavaScript: swipe or scroll through the slides, use the arrows either side (they wrap around), or pick a thumbnail; the current thumbnail is highlighted
+2. [](#improved)
+    * The product page's details stay beside the carousel without JavaScript, and drop below it where the navigation bar collapses (with or without JavaScript) instead of at a fixed 960px
+
 # v0.2.70
 ## 12/09/2026
 

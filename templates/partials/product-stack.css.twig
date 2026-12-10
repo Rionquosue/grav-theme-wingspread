@@ -1,0 +1,5 @@
+{#- The product page stacks with the navigation bar: where the bar collapses, the details drop below
+    the carousel, which is centred again, and UIkit's large grid gap (uk-grid-margin) parts them.
+    `p` selects the collapsed header (the header and main are siblings). -#}
+{{ p }} ~ .ws-main .ws-product--page > * { width: 100%; }
+{{ p }} ~ .ws-main .ws-product--page .ws-product__carousel { margin-right: auto; }
