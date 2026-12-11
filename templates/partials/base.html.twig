@@ -1,5 +1,9 @@
 {% set theme_config = theme %}
-{% set nav_pages = pages.children.visible %}
+{#- The navigation bar's pages in the theme's Navigation Order, each with its sub-menu's pages (see
+    navMenu() in wingspread.php). -#}
+{% set nav_menu = nav_menu() %}
+{% set nav_pages = nav_menu|map(item => item.page) %}
+{% set nav_chevron = '<svg class="ws-sub-button__icon" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="1.5" points="1,4 6,9 11,4"/></svg>' %}
 <!DOCTYPE html>
 <html lang="{{ grav.language.getActive ?: theme_config.default_lang }}">
   <head>
@@ -39,8 +43,26 @@
           {% include 'partials/logo.html.twig' %}
           <div class="ws-header__nav">
             <ul class="uk-navbar-nav" data-afterdark-region="nav">
-              {% for p in nav_pages %}
-                <li class="{{ p.active or p.activeChild ? 'uk-active' }}"><a href="{{ p.url }}"><span class="ws-nav__label">{{ p.menu }}</span></a></li>
+              {#- A page with a sub-menu: its link, a chevron button (a label for a checkbox, like the menu
+                  button) and a dropdown of its sub-pages under it. The dropdown opens on hover, on keyboard
+                  focus, or with the button for touch; all CSS, see "Navigation sub-menus" in
+                  css/base.style.css. -#}
+              {% for item in nav_menu %}
+                {% set p = item.page %}
+                <li class="{{ p.active or p.activeChild ? 'uk-active' }}{{ item.children ? ' ws-nav__parent' }}">
+                  <a href="{{ p.url }}"><span class="ws-nav__label">{{ p.menu }}</span></a>
+                  {%- if item.children %}
+                    <input class="ws-sub-toggle" type="checkbox" id="ws-sub-{{ loop.index }}" aria-controls="ws-sub-menu-{{ loop.index }}" aria-label="{{ 'THEME_WINGSPREAD.SUBMENU'|t(p.menu) }}">
+                    <label class="ws-sub-button" for="ws-sub-{{ loop.index }}" aria-hidden="true">{{ nav_chevron|raw }}</label>
+                    <div class="ws-nav__dropdown" id="ws-sub-menu-{{ loop.index }}">
+                      <ul class="uk-nav">
+                        {% for c in item.children %}
+                          <li class="{{ c.active or c.activeChild ? 'uk-active' }}"><a href="{{ c.url }}">{{ c.menu }}</a></li>
+                        {% endfor %}
+                      </ul>
+                    </div>
+                  {%- endif %}
+                </li>
               {% endfor %}
             </ul>
             <label class="uk-navbar-toggle ws-burger" for="ws-nav-toggle" aria-hidden="true">
@@ -55,8 +77,22 @@
                shows, at the end of the navigation bar. All CSS: css/base.style.css. #}
             <div id="ws-mobile-nav" class="ws-mobile-nav">
               <ul class="uk-nav uk-nav-default" data-afterdark-region="mobile-nav">
-                {% for p in nav_pages %}
-                  <li class="{{ p.active or p.activeChild ? 'uk-active' }}"><a href="{{ p.url }}">{{ p.menu }}</a></li>
+                {#- A page with a sub-menu: its link with a chevron button beside it, and its sub-pages rolling
+                    out below; open from the start on one of its pages. -#}
+                {% for item in nav_menu %}
+                  {% set p = item.page %}
+                  <li class="{{ p.active or p.activeChild ? 'uk-active' }}{{ item.children ? ' ws-nav__parent' }}">
+                    <a href="{{ p.url }}">{{ p.menu }}</a>
+                    {%- if item.children %}
+                      <input class="ws-sub-toggle" type="checkbox" id="ws-msub-{{ loop.index }}" aria-controls="ws-msub-menu-{{ loop.index }}" aria-label="{{ 'THEME_WINGSPREAD.SUBMENU'|t(p.menu) }}"{{ p.activeChild ? ' checked' }}>
+                      <label class="ws-sub-button" for="ws-msub-{{ loop.index }}" aria-hidden="true">{{ nav_chevron|raw }}</label>
+                      <ul class="uk-nav-sub" id="ws-msub-menu-{{ loop.index }}">
+                        {% for c in item.children %}
+                          <li class="{{ c.active or c.activeChild ? 'uk-active' }}"><a href="{{ c.url }}">{{ c.menu }}</a></li>
+                        {% endfor %}
+                      </ul>
+                    {%- endif %}
+                  </li>
                 {% endfor %}
               </ul>
               {% if config.plugins.afterdark.enabled %}

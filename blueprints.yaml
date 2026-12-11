@@ -53,6 +53,16 @@ form:
       validate:
         type: bool
       help: 'Links to other pages of the site swap in the new page''s content instead of loading the whole page, so a live background such as Constellation Background keeps running. Back and forward work as usual.'
+    nav_order:
+      type: list
+      label: 'Navigation Order'
+      help: 'The order of the pages in the navigation bar, top to bottom for left to right. Sub-pages listed here set the order of their parent''s sub-menu the same way. Pages left off the list follow the listed ones, in folder order; only visible pages show.'
+      btnLabel: 'Add Page'
+      fields:
+        .route:
+          type: pages
+          label: Page
+          show_root: false
     logo:
       type: media
       label: 'Logo Override'

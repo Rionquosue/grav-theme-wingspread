@@ -32,7 +32,9 @@ class Wingspread extends Theme
     private const array SIZE_TARGETS = [
         'h1' => 'h1, .uk-h1, .uk-article-title, .ws-chapter h1',
         // Prefixed to outrank the bar's own em sizes in css/base.style.css.
-        'navbar' => '.ws-header .ws-header__bar :is(.uk-navbar-nav > li > a, .uk-navbar-toggle), .ws-mobile-nav .uk-nav > li > a, .ws-header .ws-header__bar .ws-afterdark .afterdark-toggle',
+        // Sub-menus: their chevron buttons, the bar's dropdowns and the collapsed menu's roll-outs (whose
+        // links are a step smaller, in em; css/base.style.css).
+        'navbar' => '.ws-header .ws-header__bar :is(.uk-navbar-nav > li > a, .uk-navbar-toggle, .ws-nav__parent > .ws-sub-button, .ws-nav__dropdown), .ws-mobile-nav .uk-nav > li > a, .ws-mobile-nav .ws-nav__parent > :is(.ws-sub-button, .uk-nav-sub), .ws-header .ws-header__bar .ws-afterdark .afterdark-toggle',
         'logo' => '.ws-header__bar .uk-logo',
         'footer' => '.ws-footer, .ws-footer .uk-subnav > * > :first-child',
     ];
@@ -121,7 +123,7 @@ class Wingspread extends Theme
         'h5' => 'h5, .uk-h5',
         'h6' => 'h6, .uk-h6',
         'code' => 'code, kbd, pre, samp, pre code, :not(pre) > code, :not(pre) > kbd, :not(pre) > samp',
-        'navbar' => '.uk-navbar-nav > li > a, .uk-navbar-item, .uk-navbar-toggle, .ws-mobile-nav .uk-nav > li > a',
+        'navbar' => '.uk-navbar-nav > li > a, .uk-navbar-item, .uk-navbar-toggle, .ws-mobile-nav .uk-nav > li > a, .ws-nav__dropdown, .ws-mobile-nav .uk-nav-sub',
         'logo' => '.uk-navbar-item.uk-logo',
         'footer' => '.ws-footer',
         'buttons' => '.uk-button',
@@ -344,6 +346,7 @@ class Wingspread extends Theme
         $twig->addFunction(new TwigFunction('page_media', $this->pageMedia(...)));
         $twig->addFunction(new TwigFunction('gallery_media', $this->galleryMedia(...)));
         $twig->addFunction(new TwigFunction('gallery_subcategories', $this->gallerySubcategories(...)));
+        $twig->addFunction(new TwigFunction('nav_menu', $this->navMenu(...)));
         $twig->addFunction(new TwigFunction('media_item', $this->mediaItem(...)));
         $twig->addFunction(new TwigFunction('theme_fonts_css', $this->fontsCss(...)));
         $twig->addFunction(new TwigFunction('theme_colors_css', $this->colorsCss(...)));
@@ -510,6 +513,58 @@ class Wingspread extends Theme
         }
 
         return $deleted;
+    }
+
+    /**
+     * The navigation bar's pages: the site's top-level pages, each with the sub-pages of its menu (empty
+     * unless its frontmatter turns on nav_submenu).
+     *
+     * @return list<array{page: PageInterface, children: list<PageInterface>}>
+     */
+    public function navMenu(): array
+    {
+        $menu = [];
+        foreach ($this->navChildren($this->grav['pages']->root()) as $page) {
+            $header = (array) $page->header();
+            $menu[] = [
+                'page' => $page,
+                'children' => !empty($header['nav_submenu']) ? $this->navChildren($page) : [],
+            ];
+        }
+
+        return $menu;
+    }
+
+    /**
+     * A page's published, visible children in the theme's Navigation Order: listed pages first, in the
+     * list's order, then the rest in folder order. The list holds page routes, and orders sub-pages
+     * among their siblings the same way.
+     *
+     * @return list<PageInterface>
+     */
+    private function navChildren(PageInterface $parent): array
+    {
+        $children = [];
+        $routes = [];
+        foreach ($parent->children()->published()->visible() as $child) {
+            $children[$child->path()] = $child;
+            // The home page answers to / as well as its own route.
+            foreach ([$child->route(), $child->rawRoute()] as $route) {
+                $routes['/' . trim((string) $route, '/')] = $child->path();
+            }
+        }
+
+        $ordered = [];
+        foreach ((array) $this->grav['config']->get('themes.wingspread.nav_order', []) as $row) {
+            $route = '/' . trim((string) (is_array($row) ? ($row['route'] ?? '') : $row), " /");
+            $path = $routes[$route] ?? null;
+            if ($path !== null && isset($children[$path])) {
+                $ordered[] = $children[$path];
+                unset($children[$path]);
+            }
+        }
+
+        return [...$ordered, ...array_values($children)];
     }
 
     public function gallerySubcategories(PageInterface $page): array

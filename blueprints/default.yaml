@@ -7,6 +7,17 @@ form:
       fields:
         options:
           fields:
+            header.nav_submenu:
+              type: toggle
+              label: 'Navigation Sub-menu'
+              help: 'Enabled gives this page a menu of its visible sub-pages in the navigation bar: a dropdown under it, or a roll-out in the collapsed menu. Applies to top-level pages. The theme''s Navigation Order sets the order of the sub-pages.'
+              default: false
+              highlight: 1
+              options:
+                1: Enabled
+                0: Disabled
+              validate:
+                type: bool
             header.background:
               type: select
               label: Background
