@@ -1,3 +1,12 @@
+# v0.2.72
+## 12/11/2026
+
+1. [](#new)
+    * **Navigation Order** theme setting: pick pages with the page picker and drag them into order. The navigation bar shows them first, then the other visible top-level pages in folder order; sub-pages on the list order their parent's sub-menu the same way
+    * **Navigation Sub-menu** page option (`nav_submenu: true`): the page's visible sub-pages open in a dropdown under it on the navigation bar (on hover, keyboard focus or its chevron button) and roll out under it in the collapsed menu, open on its own pages. Works without JavaScript; with it, Escape and an outside click close it
+2. [](#improved)
+    * The navigation bar's fit estimate counts the sub-menu buttons, and the Navbar font settings apply to the sub-menus
+
 # v0.2.71
 ## 12/09/2026
 
