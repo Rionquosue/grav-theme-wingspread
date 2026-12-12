@@ -1,3 +1,15 @@
+# v0.2.73
+## 12/12/2026
+
+1. [](#new)
+    * Seven font settings: **Logo Font** and **Navbar Font** (with the logo settings), and **Body**, **Heading**, **Code**, **Card Name** and **Card Subtext** fonts (in Fonts). An empty font falls back: Logo and Card Name to Heading, then Body; Heading, Navbar and Card Subtext to Body
+    * Each font size shows a preview beside it, "Lorem Ipsum Dolor Amet..." in the font the site uses for that setting, at that size, updating as the size or font changes
+    * **Navigation Spacing** setting: the space in px between the navigation bar's links (default 30)
+2. [](#improved)
+    * **Heading Font Size** sets Heading 1, and Headings 2 to 6 keep the theme's proportions to it
+3. [](#bugfix)
+    * Breaking: the old font settings (Default, Headings 1 to 6, Navigation Bar, Logo Text, Footer, Buttons, Product Cards) are no longer read; pick fonts again in the new settings
+
 # v0.2.72
 ## 12/11/2026
 

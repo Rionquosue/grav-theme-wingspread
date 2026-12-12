@@ -25,18 +25,52 @@ class Wingspread extends Theme
     private const array DOCS_TEMPLATES = ['docs', 'chapter'];
 
     /**
-     * Font settings, in the order they are written to the page, with the elements each applies to.
-     * `default` is the fallback for every other setting.
+     * Font settings, in the order they are written to the page, with the elements each sets the font of.
+     * A setting with no font uses the first setting in FONT_FALLBACK that has one; with none, the theme font.
      */
+    private const array FONT_TARGETS = [
+        'body' => 'html',
+        'heading' => 'h1, h2, h3, h4, h5, h6, .uk-h1, .uk-h2, .uk-h3, .uk-h4, .uk-h5, .uk-h6, .uk-heading-small, .uk-heading-medium, .uk-heading-large, .uk-heading-xlarge, .uk-heading-2xlarge, .uk-heading-3xlarge',
+        'code' => 'code, kbd, pre, samp, pre code, :not(pre) > code, :not(pre) > kbd, :not(pre) > samp',
+        'navbar' => '.uk-navbar-nav > li > a, .uk-navbar-item, .uk-navbar-toggle, .ws-mobile-nav .uk-nav > li > a, .ws-nav__dropdown, .ws-mobile-nav .uk-nav-sub',
+        'logo' => '.uk-navbar-item.uk-logo',
+        'card_subtext' => '.card',
+        'card_name' => '.card .card__title',
+    ];
+
+    /** Where a font setting with no font of its own takes its font from, nearest first. */
+    private const array FONT_FALLBACK = [
+        'body' => [],
+        'heading' => ['body'],
+        'code' => [],
+        'navbar' => ['body'],
+        'logo' => ['heading', 'body'],
+        'card_subtext' => ['body'],
+        'card_name' => ['heading', 'body'],
+    ];
+
     /** Selectors for a setting's font size where they differ from FONT_TARGETS (elements that set their own size). */
     private const array SIZE_TARGETS = [
-        'h1' => 'h1, .uk-h1, .uk-article-title, .ws-chapter h1',
+        'body' => 'body',
         // Prefixed to outrank the bar's own em sizes in css/base.style.css.
         // Sub-menus: their chevron buttons, the bar's dropdowns and the collapsed menu's roll-outs (whose
         // links are a step smaller, in em; css/base.style.css).
         'navbar' => '.ws-header .ws-header__bar :is(.uk-navbar-nav > li > a, .uk-navbar-toggle, .ws-nav__parent > .ws-sub-button, .ws-nav__dropdown), .ws-mobile-nav .uk-nav > li > a, .ws-mobile-nav .ws-nav__parent > :is(.ws-sub-button, .uk-nav-sub), .ws-header .ws-header__bar .ws-afterdark .afterdark-toggle',
         'logo' => '.ws-header__bar .uk-logo',
-        'footer' => '.ws-footer, .ws-footer .uk-subnav > * > :first-child',
+        'card_subtext' => '.card .card__subtitle',
+    ];
+
+    /**
+     * Heading levels and their selectors, with each level's size as a share of Heading 1's (the theme's
+     * desktop sizes: 2.625, 2, 1.5, 1.25, 1 and 0.875rem). Heading Size is Heading 1's size.
+     */
+    private const array HEADING_SIZES = [
+        'h1, .uk-h1, .uk-article-title, .ws-chapter h1' => 1,
+        'h2, .uk-h2' => 2 / 2.625,
+        'h3, .uk-h3' => 1.5 / 2.625,
+        'h4, .uk-h4' => 1.25 / 2.625,
+        'h5, .uk-h5' => 1 / 2.625,
+        'h6, .uk-h6' => 0.875 / 2.625,
     ];
 
     /**
@@ -113,23 +147,6 @@ class Wingspread extends Theme
     /** The resolved palette, worked out once a request. */
     private static ?array $palette = null;
 
-    private const array FONT_TARGETS = [
-        'default' => 'html',
-        'body' => 'body',
-        'h1' => 'h1, .uk-h1',
-        'h2' => 'h2, .uk-h2',
-        'h3' => 'h3, .uk-h3',
-        'h4' => 'h4, .uk-h4',
-        'h5' => 'h5, .uk-h5',
-        'h6' => 'h6, .uk-h6',
-        'code' => 'code, kbd, pre, samp, pre code, :not(pre) > code, :not(pre) > kbd, :not(pre) > samp',
-        'navbar' => '.uk-navbar-nav > li > a, .uk-navbar-item, .uk-navbar-toggle, .ws-mobile-nav .uk-nav > li > a, .ws-nav__dropdown, .ws-mobile-nav .uk-nav-sub',
-        'logo' => '.uk-navbar-item.uk-logo',
-        'footer' => '.ws-footer',
-        'buttons' => '.uk-button',
-        'cards' => '.card',
-    ];
-
     /** Font file formats by extension. */
     private const array FONT_FORMATS = ['woff2' => 'woff2', 'woff' => 'woff', 'ttf' => 'truetype', 'otf' => 'opentype'];
 
@@ -154,7 +171,42 @@ class Wingspread extends Theme
             'onTwigInitialized' => ['onTwigInitialized', 0],
             'onAdminSave' => ['onAdminSave', 0],
             'onAdminAfterSave'=> ['onAdminAfterSave',0],
+            'onApiBlueprintResolved' => ['onApiBlueprintResolved', 0],
         ];
+    }
+
+    /**
+     * Gives the theme settings' font size fields (admin-next/fields/font_size.js) the site Media library's
+     * URL, so their previews can load the picked font files.
+     */
+    public function onApiBlueprintResolved(Event $event): void
+    {
+        if (($event['context'] ?? null) !== 'theme' || ($event['theme'] ?? null) !== 'wingspread'
+            || !\is_array($event['fields'] ?? null)) {
+            return;
+        }
+        $path = $this->grav['locator']->findResource('user://media', false);
+        $url = \is_string($path) ? rtrim((string) Utils::url('/'), '/') . '/' . trim($path, '/') : '';
+        $event['fields'] = self::withMediaUrl($event['fields'], $url);
+    }
+
+    /** The fields, with `media_url` on each `font_size` field, however deep. */
+    private static function withMediaUrl(array $fields, string $url): array
+    {
+        foreach ($fields as $key => $field) {
+            if (!\is_array($field)) {
+                continue;
+            }
+            if (($field['type'] ?? null) === 'font_size') {
+                $field['media_url'] = $url;
+            }
+            if (\is_array($field['fields'] ?? null)) {
+                $field['fields'] = self::withMediaUrl($field['fields'], $url);
+            }
+            $fields[$key] = $field;
+        }
+
+        return $fields;
     }
 
     /** Lets the product blueprint's Store dropdown read its options from storeOptions(). */
@@ -923,17 +975,16 @@ public function backgroundCss(): string
     }
 
     /**
-     * CSS for the Fonts settings: an @font-face for each picked file, a font-family rule for each setting,
-     * and a font-size rule (in pt) for each setting with a size.
-     * A setting with no font uses Default; with Default empty too, the only setting that has a font;
-     * otherwise the theme's own font.
+     * CSS for the Fonts settings: an @font-face for each picked file, a font-family rule for each setting
+     * that has a font or a fallback with one (FONT_FALLBACK), and a font-size rule (in pt) for each
+     * setting with a size. Also the Navigation Spacing between the bar's links.
      */
     public function fontsCss(): string
     {
-        $config = (array) $this->grav['config']->get('themes.wingspread.fonts', []);
-        $sizes = (array) $this->grav['config']->get('themes.wingspread.font_size', []);
+        $theme = $this->grav['config']->get('themes.wingspread', []);
+        $config = (array) ($theme['fonts'] ?? []);
+        $sizes = (array) ($theme['font_size'] ?? []);
         $faces = [];
-        $sizeRules = [];
         $set = [];
         foreach (array_keys(self::FONT_TARGETS) as $name) {
             $files = $config[$name] ?? [];
@@ -947,34 +998,50 @@ public function backgroundCss(): string
             }
             if ($sources !== []) {
                 $faces[] = implode("\n", $sources);
-                $set[] = $name;
+                $set[$name] = true;
             }
         }
+
         $rules = [];
         foreach (self::FONT_TARGETS as $name => $selector) {
-            $size = $sizes[$name] ?? null;
-            if (is_numeric($size) && $size > 0 && $size <= 500) {
-                // Text outside the navigation bar gets --ws-size-step on top (cards add it per part, and
-                // Default sizes the rem that body and the other sizes build on).
-                $value = (0 + $size) . 'pt';
-                if (!\in_array($name, ['default', 'navbar', 'logo', 'cards'], true)) {
-                    $value = "calc({$value} + var(--ws-size-step))";
+            $font = null;
+            foreach ([$name, ...self::FONT_FALLBACK[$name]] as $candidate) {
+                if (isset($set[$candidate])) {
+                    $font = $candidate;
+                    break;
                 }
-                $sizeRules[] = (self::SIZE_TARGETS[$name] ?? $selector) . " { font-size: {$value}; }";
             }
-            if ($set === []) {
-                continue;
-            }
-            $font = match (true) {
-                \in_array($name, $set, true) => $name,
-                \in_array('default', $set, true) => 'default',
-                \count($set) === 1 => $set[0],
-                default => null,
-            };
             if ($font !== null) {
                 $generic = $name === 'code' ? 'monospace' : 'sans-serif';
                 $rules[] = "{$selector} { font-family: \"ws-font-{$font}\", {$generic}; }";
             }
+        }
+
+        $sizeRules = [];
+        foreach (array_keys(self::FONT_TARGETS) as $name) {
+            $size = $sizes[$name] ?? null;
+            if (!is_numeric($size) || $size <= 0 || $size > 500) {
+                continue;
+            }
+            $size = 0 + $size;
+            // Text outside the navigation bar gets --ws-size-step on top.
+            $step = \in_array($name, ['navbar', 'logo'], true) ? '' : ' + var(--ws-size-step)';
+            if ($name === 'heading') {
+                foreach (self::HEADING_SIZES as $selector => $share) {
+                    $sizeRules[] = "{$selector} { font-size: calc(" . round($size * $share, 3) . "pt{$step}); }";
+                }
+                continue;
+            }
+            $sizeRules[] = (self::SIZE_TARGETS[$name] ?? self::FONT_TARGETS[$name]) . " { font-size: calc({$size}pt{$step}); }";
+            if ($name === 'card_subtext') {
+                // The price keeps its size beside the subtitle (1.125em to 1.1875em in css/card.style.css).
+                $sizeRules[] = '.card .card__price { font-size: calc(' . round($size * 1.125 / 1.1875, 3) . "pt{$step}); }";
+            }
+        }
+
+        $spacing = $theme['nav_spacing'] ?? null;
+        if (is_numeric($spacing) && $spacing >= 0 && $spacing <= 500) {
+            $sizeRules[] = '.ws-header__bar .uk-navbar-nav { gap: ' . (0 + $spacing) . 'px; }';
         }
 
         return trim(implode("\n", $faces) . "\n" . implode("\n", $rules) . "\n" . implode("\n", $sizeRules));

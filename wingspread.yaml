@@ -20,42 +20,29 @@ logo_size: ''               # desktop logo height in pt; empty uses the theme si
 logo_size_mobile: ''        # mobile logo height in pt; empty follows the desktop size
 logo_zoom: 100              # Logo Zoom Factor in %: enlarges the logo image without changing its space
 logo_underline: true        # underline the site title in the navigation bar
+nav_spacing: 30             # Navigation Spacing in px between the navigation bar's links
 
 # Colours: the shipped palette and the divider stops are defined once, in wingspread.php (PALETTE and
 # DIVIDER). The site's settings save palette.<key> and palette.divider (a list of { color, position },
 # position 0-100); unsaved ones use those defaults. Colours saved by earlier versions are ignored. See README.
 
 fonts:                      # media:// font files per setting; see README
-  default: []
-  body: []
-  h1: []
-  h2: []
-  h3: []
-  h4: []
-  h5: []
-  h6: []
-  code: []
-  navbar: []
   logo: []
-  footer: []
-  buttons: []
-  cards: []
+  navbar: []
+  body: []
+  heading: []
+  code: []
+  card_name: []
+  card_subtext: []
 
 font_size:                  # font size in pt per Fonts setting; empty uses the theme size
-  default: ''
-  body: ''
-  h1: ''
-  h2: ''
-  h3: ''
-  h4: ''
-  h5: ''
-  h6: ''
-  code: ''
-  navbar: ''
   logo: ''
-  footer: ''
-  buttons: ''
-  cards: ''
+  navbar: ''
+  body: ''
+  heading: ''
+  code: ''
+  card_name: ''
+  card_subtext: ''
 
 stores: []
 

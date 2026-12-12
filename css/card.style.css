@@ -15,7 +15,7 @@
   overflow: hidden;
   border-radius: var(--ws-radius);
   background: var(--ws-card-bg);
-  font-size: 16px;               /* card text sizes are in em of this, so the Product Cards size scales them */
+  font-size: 16px;               /* card text sizes are in em of this; Card Name and Card Subtext Size set their own */
   box-shadow: 0 2px 20px var(--ws-card-shadow);
   transition: box-shadow 0.75s var(--ws-ease), transform 0.75s var(--ws-ease);
 }
