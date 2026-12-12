@@ -1,6 +1,7 @@
 en:
   THEME_WINGSPREAD:
     MENU: Menu
+    SUBMENU: '%s: sub-pages'
     CONTACT: Contact Me
     TERMS: Terms & Conditions
     LICENCE: Licence
@@ -40,6 +41,7 @@ en:
 fr:
   THEME_WINGSPREAD:
     MENU: Menu
+    SUBMENU: '%s : sous-pages'
     CONTACT: Me contacter
     TERMS: Conditions générales
     LICENCE: Licence

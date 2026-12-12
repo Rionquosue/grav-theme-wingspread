@@ -29,6 +29,8 @@
 {%- set letters = 0 -%}
 {%- for p in nav_pages -%}{%- set letters = letters + p.menu|length -%}{%- endfor -%}
 {%- set nav_width = 1.25 * bar + letters * capitals * nav_size + max(nav_pages|length - 1, 0) * 1.875 * bar -%}
+{#- A page with a sub-menu adds its 24px chevron button, less the 11px its link gives up beside it. -#}
+{%- set nav_width = nav_width + (nav_menu ?? [])|filter(item => item.children)|length * (24 - 11) -%}
 
 {#- After Dark: 1.0714em padding, its label, a 0.7143em gap and the 2.75em switch. -#}
 {%- if config.plugins.afterdark.enabled -%}

@@ -565,6 +565,197 @@ form input {
   color: var(--ws-nav-active-text);
 }
 
+/* Navigation sub-menus (a page's Navigation Sub-menu; partials/base.html.twig). Beside the page's link,
+   a chevron button: a label for a checkbox, like the menu button, so it works without JavaScript; the
+   checkbox stays focusable for the keyboard. On the bar the sub-pages are a dropdown under the page,
+   open while it's hovered, while the keyboard is on it, or while the button is checked (for touch). In
+   the collapsed menu they roll out below the page while the button is checked. js/menu.js only adds
+   closing on Escape or a click outside, and the button's expanded state for screen readers. */
+.ws-sub-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  opacity: 0;
+}
+
+.ws-sub-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 24px; /* WCAG 2.2 target size */
+  min-height: 24px;
+  color: var(--ws-nav-text);
+  cursor: pointer;
+}
+
+.ws-sub-button:hover,
+.ws-sub-toggle:checked + .ws-sub-button {
+  color: var(--ws-nav-active-text);
+}
+
+.ws-sub-toggle:focus-visible + .ws-sub-button {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.ws-sub-button__icon {
+  width: 0.8571em; /* 12px at the links' 14px */
+  height: 0.8571em;
+  transition: transform var(--ws-duration) var(--ws-ease);
+}
+
+/* The chevron points up while its menu is open. */
+.ws-header .uk-navbar-nav > .ws-nav__parent:has(:focus-visible) .ws-sub-button__icon,
+.ws-sub-toggle:checked + .ws-sub-button .ws-sub-button__icon {
+  transform: rotate(180deg);
+}
+
+@media (hover: hover) {
+  .ws-header .uk-navbar-nav > .ws-nav__parent:hover .ws-sub-button__icon {
+    transform: rotate(180deg);
+  }
+}
+
+/* On the bar: the button sits close after the link's text (the link keeps 4px of its 15px padding, and
+   its underline follows), as tall as the bar, at the links' size. */
+.ws-header .uk-navbar-nav > .ws-nav__parent {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ws-header .uk-navbar-nav > .ws-nav__parent > a {
+  padding-right: 4px;
+}
+
+.ws-header .uk-navbar-nav > .ws-nav__parent > a::after {
+  right: 4px;
+}
+
+.ws-header .ws-header__bar .ws-nav__parent > .ws-sub-button {
+  align-self: stretch;
+  font-size: 0.875em;
+}
+
+/* The dropdown: right-aligned under the page's link and button, just below the link's underline, so it
+   opens out of them (from its top right corner) and the pointer passes straight from one to the other.
+   Laid over the page; the collapsed menu's box: the divider's gradient as a 3px outline, the banner's
+   colour inside, and 0.75em of the links' text around them. */
+.ws-header .ws-header__bar .ws-nav__dropdown {
+  /* Hidden a moment after it closes, so the keyboard can move from the button into it (the button
+     loses focus before the link gains it) and the pointer has a moment's grace. */
+  visibility: hidden;
+  transition: visibility 0s 0.1s;
+  position: absolute;
+  top: calc(50% + 1.05em);
+  right: 0;
+  z-index: 1;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 100%;
+  max-width: calc(100vw - 16px);
+  padding: 0.75em;
+  border: 3px solid transparent;
+  border-radius: 4px;
+  background: linear-gradient(var(--ws-banner-bottom), var(--ws-banner-bottom)) padding-box, var(--ws-divider-diagonal) border-box;
+  font-size: 0.875em;
+  transform-origin: top right;
+}
+
+/* Hover only where the pointer can hover: touch screens keep :hover on whatever was tapped last, so
+   there the button alone opens and closes it. */
+.ws-header .uk-navbar-nav > .ws-nav__parent:has(:focus-visible) > .ws-nav__dropdown,
+.ws-header .uk-navbar-nav .ws-sub-toggle:checked ~ .ws-nav__dropdown {
+  visibility: visible;
+  transition-delay: 0s;
+  animation: ws-menu-open 0.2s ease-out;
+}
+
+@media (hover: hover) {
+  .ws-header .uk-navbar-nav > .ws-nav__parent:hover > .ws-nav__dropdown {
+    visibility: visible;
+    transition-delay: 0s;
+    animation: ws-menu-open 0.2s ease-out;
+  }
+}
+
+/* Closed with Escape (js/menu.js) until the keyboard or pointer leaves the page's item. */
+.ws-header .uk-navbar-nav > .ws-nav__parent.ws-nav__parent--dismissed > .ws-nav__dropdown {
+  visibility: hidden;
+  transition: none;
+}
+
+.ws-header .uk-navbar-nav > .ws-nav__parent.ws-nav__parent--dismissed .ws-sub-button__icon {
+  transform: none;
+}
+
+.ws-nav__dropdown .uk-nav > li > a {
+  justify-content: flex-end;
+  padding: 5px 0;
+  color: var(--ws-nav-text);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ws-nav__dropdown .uk-nav > li > a:hover,
+.ws-nav__dropdown .uk-nav > li.uk-active > a {
+  color: var(--ws-nav-active-text);
+}
+
+/* In the collapsed menu: the page's link stays centred with the button after it, and its sub-pages roll
+   out below, centred, a step smaller. */
+.ws-mobile-nav .ws-nav__parent {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.ws-mobile-nav .ws-nav__parent > a {
+  grid-column: 2;
+}
+
+.ws-mobile-nav .ws-nav__parent > .ws-sub-button {
+  grid-column: 3;
+  justify-self: start;
+  min-width: 44px; /* room for a thumb beside the link */
+}
+
+.ws-mobile-nav .ws-nav__parent > .uk-nav-sub {
+  display: none;
+  grid-column: 1 / -1;
+  padding: 0 0 0.25em;
+}
+
+.ws-mobile-nav .ws-sub-toggle:checked ~ .uk-nav-sub {
+  display: block;
+  animation: ws-sub-open 0.2s ease-out;
+}
+
+.ws-mobile-nav .uk-nav-sub > li > a {
+  justify-content: center;
+  padding: 4px 0;
+  color: var(--ws-nav-text);
+  font-size: 0.875em;
+  text-align: center;
+}
+
+/* .uk-nav-default: outranks the documentation contents' colours for the same lists. */
+.ws-mobile-nav .uk-nav-default .uk-nav-sub > li > a:hover,
+.ws-mobile-nav .uk-nav-default .uk-nav-sub > li.uk-active > a {
+  color: var(--ws-nav-active-text);
+}
+
+@keyframes ws-sub-open {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5em);
+  }
+}
+
 /* After Dark toggle (grav-plugin-afterdark): Twig puts its container, a flexbox, at the end of the
    navigation bar, inside the menu box (the dropdown's last row when the bar is collapsed). Only the switch itself uses JavaScript (the plugin's). Its colours are the plugin's Toggle Colours settings (--afterdark-*); --ws-toggle-* are only set by
    switch colours saved in this theme before those settings existed. */
