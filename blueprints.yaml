@@ -107,6 +107,46 @@ form:
       validate:
         type: bool
       help: 'Underlines the site title in the navigation bar at all times. Disabled removes the underline, including on hover.'
+    fonts.logo:
+      type: media
+      label: 'Logo Font'
+      multiple: true
+      sources: [site]
+      help: 'The site title at the top left. Empty uses the Heading font, then the Body font.'
+    font_size.logo:
+      type: font_size
+      label: 'Logo Font Size'
+      append: pt
+      validate:
+        type: number
+        min: 1
+        max: 500
+      help: 'Font size in points. Empty uses the theme size.'
+    fonts.navbar:
+      type: media
+      label: 'Navbar Font'
+      multiple: true
+      sources: [site]
+      help: 'Navigation links, sub-menus and the menu button. Empty uses the Body font.'
+    font_size.navbar:
+      type: font_size
+      label: 'Navbar Font Size'
+      append: pt
+      validate:
+        type: number
+        min: 1
+        max: 500
+      help: 'Font size in points. Empty uses the theme size.'
+    nav_spacing:
+      type: number
+      label: 'Navigation Spacing'
+      append: px
+      default: 30
+      validate:
+        type: number
+        min: 0
+        max: 500
+      help: 'The space between links in the navigation bar. Empty uses 30.'
     backdrop_blur:
       type: number
       label: 'Backdrop Blur'
@@ -117,21 +157,6 @@ form:
         min: 0
         max: 200
       help: 'How far the backdrop behind text (the fade over a background image) softens out at its edges. 0 gives it hard edges. Empty uses 40.'
-    fonts.logo:
-      type: media
-      label: 'Logo Text'
-      multiple: true
-      sources: [site]
-      help: 'The site title at the top left.'
-    font_size.logo:
-      type: number
-      label: 'Logo Text Size'
-      append: pt
-      validate:
-        type: number
-        min: 1
-        max: 500
-      help: 'Font size in points. Empty uses the theme size.'
     colors_section:
       type: section
       title: 'Colours'
@@ -394,197 +419,85 @@ form:
       type: section
       title: Fonts
       underline: true
-      text: 'Font files (WOFF2, WOFF, TTF or OTF) from the Media library. Add one file per weight and style; the weight and style are read from the file name, such as Inter-Bold.woff2 or Inter-Italic.woff2. A setting left empty uses Default; with Default empty too, it uses the only setting that has a font, otherwise the theme font.'
+      text: 'Font files (WOFF2, WOFF, TTF or OTF) from the Media library. Add one file per weight and style; the weight and style are read from the file name, such as Inter-Bold.woff2 or Inter-Italic.woff2. A font left empty uses the font named in its help, otherwise the theme font. Logo and Navbar fonts are with the logo settings.'
       collapsible: true
       collapsed: true
       fields:
-        fonts.default:
-          type: media
-          label: 'Default'
-          multiple: true
-          sources: [site]
-          help: 'Used by every setting below that has no font of its own.'
-        font_size.default:
-          type: number
-          label: 'Default Size'
-          append: pt
-          validate:
-            type: number
-            min: 1
-            max: 500
-          help: 'Font size in points. Empty uses the theme size.'
         fonts.body:
           type: media
-          label: 'Body'
+          label: 'Body Font'
           multiple: true
           sources: [site]
-          help: 'Body text.'
+          help: 'Paragraphs and other normal text, the footer and buttons.'
         font_size.body:
-          type: number
-          label: 'Body Size'
+          type: font_size
+          label: 'Body Font Size'
           append: pt
           validate:
             type: number
             min: 1
             max: 500
           help: 'Font size in points. Empty uses the theme size.'
-        fonts.h1:
+        fonts.heading:
           type: media
-          label: 'Heading 1'
+          label: 'Heading Font'
           multiple: true
           sources: [site]
-        font_size.h1:
-          type: number
-          label: 'Heading 1 Size'
+          help: 'Headings 1 to 6. Empty uses the Body font.'
+        font_size.heading:
+          type: font_size
+          label: 'Heading Font Size'
           append: pt
           validate:
             type: number
             min: 1
             max: 500
-          help: 'Font size in points. Empty uses the theme size.'
-        fonts.h2:
-          type: media
-          label: 'Heading 2'
-          multiple: true
-          sources: [site]
-        font_size.h2:
-          type: number
-          label: 'Heading 2 Size'
-          append: pt
-          validate:
-            type: number
-            min: 1
-            max: 500
-          help: 'Font size in points. Empty uses the theme size.'
-        fonts.h3:
-          type: media
-          label: 'Heading 3'
-          multiple: true
-          sources: [site]
-        font_size.h3:
-          type: number
-          label: 'Heading 3 Size'
-          append: pt
-          validate:
-            type: number
-            min: 1
-            max: 500
-          help: 'Font size in points. Empty uses the theme size.'
-        fonts.h4:
-          type: media
-          label: 'Heading 4'
-          multiple: true
-          sources: [site]
-        font_size.h4:
-          type: number
-          label: 'Heading 4 Size'
-          append: pt
-          validate:
-            type: number
-            min: 1
-            max: 500
-          help: 'Font size in points. Empty uses the theme size.'
-        fonts.h5:
-          type: media
-          label: 'Heading 5'
-          multiple: true
-          sources: [site]
-        font_size.h5:
-          type: number
-          label: 'Heading 5 Size'
-          append: pt
-          validate:
-            type: number
-            min: 1
-            max: 500
-          help: 'Font size in points. Empty uses the theme size.'
-        fonts.h6:
-          type: media
-          label: 'Heading 6'
-          multiple: true
-          sources: [site]
-        font_size.h6:
-          type: number
-          label: 'Heading 6 Size'
-          append: pt
-          validate:
-            type: number
-            min: 1
-            max: 500
-          help: 'Font size in points. Empty uses the theme size.'
+          help: 'Size of Heading 1 in points; Headings 2 to 6 keep their sizes in proportion to it. Empty uses the theme sizes.'
         fonts.code:
           type: media
-          label: 'Code'
+          label: 'Code Font'
           multiple: true
           sources: [site]
-          help: 'Code and preformatted text.'
+          help: 'Code and preformatted text. Empty uses the theme code font.'
         font_size.code:
-          type: number
-          label: 'Code Size'
+          type: font_size
+          label: 'Code Font Size'
           append: pt
           validate:
             type: number
             min: 1
             max: 500
           help: 'Font size in points. Empty uses the theme size.'
-        fonts.navbar:
+        fonts.card_name:
           type: media
-          label: 'Navigation Bar'
+          label: 'Card Name Font'
           multiple: true
           sources: [site]
-          help: 'Navigation links and the burger menu.'
-        font_size.navbar:
-          type: number
-          label: 'Navigation Bar Size'
+          help: 'Product names on product cards. Empty uses the Heading font, then the Body font.'
+        font_size.card_name:
+          type: font_size
+          label: 'Card Name Font Size'
           append: pt
           validate:
             type: number
             min: 1
             max: 500
           help: 'Font size in points. Empty uses the theme size.'
-        fonts.footer:
+        fonts.card_subtext:
           type: media
-          label: 'Footer'
+          label: 'Card Subtext Font'
           multiple: true
           sources: [site]
-        font_size.footer:
-          type: number
-          label: 'Footer Size'
+          help: 'Subtitles and prices on product cards. Empty uses the Body font.'
+        font_size.card_subtext:
+          type: font_size
+          label: 'Card Subtext Font Size'
           append: pt
           validate:
             type: number
             min: 1
             max: 500
-          help: 'Font size in points. Empty uses the theme size.'
-        fonts.buttons:
-          type: media
-          label: 'Buttons'
-          multiple: true
-          sources: [site]
-        font_size.buttons:
-          type: number
-          label: 'Buttons Size'
-          append: pt
-          validate:
-            type: number
-            min: 1
-            max: 500
-          help: 'Font size in points. Empty uses the theme size.'
-        fonts.cards:
-          type: media
-          label: 'Product Cards'
-          multiple: true
-          sources: [site]
-          help: 'Text on product cards.'
-        font_size.cards:
-          type: number
-          label: 'Product Cards Size'
-          append: pt
-          validate:
-            type: number
-            min: 1
-            max: 500
-          help: 'Base font size in points; card title, subtitle and price scale from it. Empty uses 12pt.'
+          help: 'Size of card subtitles in points; the price keeps its size in proportion. Empty uses the theme size.'
     link_section:
       type: section
       title: Product Tile Columns

@@ -25,10 +25,12 @@
 
 {%- set title_width = site.title|length * mixed * logo_size -%}
 
-{#- Links: their text, with 1.875em of the bar's font between them; the box starts with 1.25em padding. -#}
+{#- Links: their text, with Navigation Spacing (else 1.875em of the bar's font) between them; the box starts
+    with 1.25em padding. -#}
+{%- set spacing = (theme_config.nav_spacing ?? '') is not same as('') and theme_config.nav_spacing >= 0 ? theme_config.nav_spacing : 1.875 * bar -%}
 {%- set letters = 0 -%}
 {%- for p in nav_pages -%}{%- set letters = letters + p.menu|length -%}{%- endfor -%}
-{%- set nav_width = 1.25 * bar + letters * capitals * nav_size + max(nav_pages|length - 1, 0) * 1.875 * bar -%}
+{%- set nav_width = 1.25 * bar + letters * capitals * nav_size + max(nav_pages|length - 1, 0) * spacing -%}
 {#- A page with a sub-menu adds its 24px chevron button, less the 11px its link gives up beside it. -#}
 {%- set nav_width = nav_width + (nav_menu ?? [])|filter(item => item.children)|length * (24 - 11) -%}
 

@@ -54,6 +54,7 @@ logo_size: 36                     # desktop logo height in pt (Logo Override ima
 logo_size_mobile: ''              # mobile logo height in pt; empty follows the desktop size
 logo_zoom: 100                    # Logo Zoom Factor in %: enlarges the logo image without changing its space
 logo_underline: true              # underline the site title in the navigation bar
+nav_spacing: 30                   # Navigation Spacing: px between the navigation bar's links
 palette:                          # see Colours below; unset colours use the shipped palette
   accent: '#EAB308'
   link_text: '#C5ADD2'
@@ -66,10 +67,10 @@ text_outline:                     # width in px of the edge on white text; see C
   body: 0.6
 fonts:                            # font files from the Media library; see Fonts below
   body: ['media://fonts/Inter-Regular.woff2', 'media://fonts/Inter-Bold.woff2']
-  h1: ['media://fonts/Display-Black.woff2']
+  heading: ['media://fonts/Display-Black.woff2']
 font_size:                        # font sizes in pt; see Fonts below
   body: 12
-  h1: 30
+  heading: 30
 cardview:
   columns:                        # product tiles per row at each UIkit breakpoint
     small: 1
@@ -86,23 +87,23 @@ The theme's scripts (gallery lightbox, product views, Products filters) start ag
 
 ## Fonts
 
-The **Fonts** section of the theme settings picks font files (WOFF2, WOFF, TTF or OTF) from the Media library with Admin2's media picker. Upload them on the Media screen first. There is one setting for each kind of text:
+The theme settings pick font files (WOFF2, WOFF, TTF or OTF) from the Media library with Admin2's media picker. Upload them on the Media screen first. There are seven font settings. **Logo Font** and **Navbar Font** are with the logo settings; the rest are in the **Fonts** section:
 
-* **Default**
-* **Body**
-* **Heading 1** to **Heading 6**
-* **Code**
-* **Navigation Bar** (links, the After Dark toggle and the mobile menu)
-* **Logo Text**
-* **Footer**
-* **Buttons**
-* **Product Cards**
+| Setting | Text | Empty uses |
+| --- | --- | --- |
+| **Logo Font** | the site title | Heading Font, then Body Font |
+| **Navbar Font** | navigation links, sub-menus, the menu button and the mobile menu | Body Font |
+| **Body Font** | paragraphs and all other text, including the footer and buttons | the theme font |
+| **Heading Font** | Headings 1 to 6 | Body Font |
+| **Code Font** | code and preformatted text | the theme's code font |
+| **Card Name Font** | product names on product cards | Heading Font, then Body Font |
+| **Card Subtext Font** | subtitles and prices on product cards | Body Font |
 
 Add one file per weight and style. The weight and style come from the file name: `Thin` 100, `ExtraLight` 200, `Light` 300, `Regular` 400, `Medium` 500, `SemiBold` 600, `Bold` 700, `ExtraBold` 800, `Black` 900, and `Italic` for italics (for example `Inter-SemiBoldItalic.woff2`). A name with `Variable` or `[wght` covers weights 100 to 900. Other names are read as regular weight.
 
-A setting left empty uses **Default**. With Default empty too, it uses the only setting that has a font, and with more than one set it keeps the theme's own font.
+Each font has a **Size** in points (pt), with a preview beside it: "Lorem Ipsum Dolor Amet..." in the font the site uses for that setting (its own, or the one it falls back to), at that size. Sizes don't fall back: an empty size keeps the theme's size for that kind of text. **Heading Font Size** is the size of Heading 1 (page and chapter titles too); Headings 2 to 6 keep the theme's proportions to it. **Card Subtext Font Size** sets the card subtitle; the price keeps its proportion to it. All text outside the navigation bar is 2pt larger than its size, set or not (`--ws-size-step` in `css/base.style.css`); Logo and Navbar sizes are used as given, and on the Front page the social link labels are 2pt smaller instead.
 
-Each setting also has a **Size** in points (pt). Sizes don't fall back: an empty size keeps the theme's size for that kind of text. **Default Size** sets the root size, which every size given in `rem` scales from. **Heading 1 Size** also covers page titles and chapter titles. **Product Cards Size** is the card's base size; the card title, subtitle and price scale from it. All text outside the navigation bar is 2pt larger than its size, set or not (`--ws-size-step` in `css/base.style.css`); Navigation Bar Size and Logo Size are used as given, and on the Front page the social link labels are 2pt smaller instead.
+**Navigation Spacing** (with the logo settings) is the space in px between the navigation bar's links. Empty uses 30.
 
 ## Colours
 
